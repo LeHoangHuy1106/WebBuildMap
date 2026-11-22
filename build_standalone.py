@@ -44,6 +44,11 @@ def build() -> None:
         person['files']=[inline(path) for path in person.get('files',[])]
         for direction,paths in person['frames'].items():
             person['frames'][direction]=[inline(p) for p in paths]
+    for character in manifest.get('mainCharacters',[]):
+        character['sourceFiles']=list(character.get('files',[]))
+        character['files']=[inline(path) for path in character.get('files',[])]
+        character['frames']={direction:[inline(path) for path in paths] for direction,paths in character.get('frames',{}).items()}
+        character['idle']={direction:([inline(path) for path in value] if isinstance(value,list) else inline(value)) for direction,value in character.get('idle',{}).items()}
     for group in ('roads','deco','constructions'):
         for entries in manifest[group].values():
             for asset in entries:
@@ -78,6 +83,8 @@ def build() -> None:
     source=source.replace('<script src="wm38_ground.js"></script>', '<script>'+(ROOT/'wm38_ground.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm30_menu.js"></script>','<script>'+(ROOT/'wm30_menu.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm45_library.js"></script>','<script>'+(ROOT/'wm45_library.js').read_text(encoding='utf-8')+'</script>',1)
+    source=source.replace('<script src="main_character_settings.js"></script>','<script>'+(ROOT/'main_character_settings.js').read_text(encoding='utf-8')+'</script>',1)
+    source=source.replace('<script src="game_sim.js"></script>','<script>'+(ROOT/'game_sim.js').read_text(encoding='utf-8')+'</script>',1)
     OUT.write_text(source,encoding='utf-8')
     print(f'Wrote {OUT} ({OUT.stat().st_size/1024/1024:.2f} MiB)')
 

@@ -50,7 +50,7 @@ class Handler(SimpleHTTPRequestHandler):
         if PUBLIC:
             if endpoint=='/':
                 self.send_response(302);self.send_header('Location','/view/');self.end_headers();return
-            allowed_scripts={'/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/view/index.html','/api/state'}
+            allowed_scripts={'/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/contact_zones.js','/view/index.html','/api/state'}
             decoded=unquote(endpoint)
             allowed_data=decoded in {'/Data/'+f for f in ALLOWED}
             allowed_image=decoded.startswith('/Asset/Sprites/') and '..' not in decoded.split('/') and Path(decoded).suffix.lower() in {'.png','.jpg','.jpeg','.webp'}
@@ -111,7 +111,7 @@ if __name__=='__main__':
     args=parser.parse_args();PUBLIC=args.public
     port=args.port or (8080 if PUBLIC else 8000)
     host='0.0.0.0' if PUBLIC else '127.0.0.1'
-    print(f'World Map Builder v45: http://localhost:{port}/'+('view/' if PUBLIC else 'index.html'))
+    print(f'World Map Builder v51: http://localhost:{port}/'+('view/' if PUBLIC else 'index.html'))
     server=ThreadingHTTPServer((host,port),Handler)
     if not PUBLIC:Timer(0.6,lambda:webbrowser.open(f'http://127.0.0.1:{port}/index.html')).start()
     try: server.serve_forever()

@@ -39,6 +39,8 @@ def scan() -> dict:
         'root': 'Asset/Sprites',
         'vehicles': {'bikes': [], 'cars': []},
         'pedestrians': [],
+        'mainCharacters': [],
+        'invalidMainCharacters': [],
         'invalidPedestrians': [],
         'invalidBikes': [],
         'invalidCars': [],
@@ -116,6 +118,31 @@ def scan() -> dict:
                 dirs=dict(zip(('down','right','top'),paths))
             manifest['vehicles']['cars'].append({'id':folder.name,'assetId':stable_id('car',rel(folder)),
                 'category':'car','files':paths,**dirs})
+    # v46: independent playable Main Character library. Each folder contains 20 visible
+    # PNG frames: walk up 5, down 5, right 5, idle front/front/back/right/left.
+    # Ignore tiny placeholder sprites instead of letting them blank animation.
+    from struct import unpack
+    char_root=ASSET/'MainCharacters'
+    if char_root.is_dir():
+        for folder in sorted((p for p in char_root.iterdir() if p.is_dir()),key=lambda p:natural_key(p.name)):
+            raw=sorted(folder.glob('*.png'),key=lambda p:natural_key(p.name))
+            visible=[]
+            for img in raw:
+                try:
+                    with img.open('rb') as handle: header=handle.read(24)
+                    if header[:8]!=b'\x89PNG\r\n\x1a\n':continue
+                    w,h=unpack('>II',header[16:24])
+                    if w<12 or h<12:continue
+                    visible.append(rel(img))
+                except (OSError,ValueError):pass
+            if len(visible)!=20:
+                manifest['invalidMainCharacters'].append({'id':folder.name,'found':len(visible),'reason':'Cần đúng 20 frame có ảnh hợp lệ: 5 up, 5 down, 5 right, 5 idle'})
+                continue
+            manifest['mainCharacters'].append({'id':folder.name,'assetId':stable_id('main',rel(folder)),'name':folder.name,
+                'frames':{'up':visible[:5],'down':visible[5:10],'right':visible[10:15]},
+                'idle':{'down':visible[15:17],'up':visible[17],'right':visible[18],'left':visible[19]},
+                'files':visible})
+
     # Road codes follow xab (x=level-1); images are named 000.png .. 412.png.
     for group, target in [('Roads', 'roads'), ('Constructions', 'constructions')]:
         for level in range(1, 6):

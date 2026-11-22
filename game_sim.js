@@ -1,0 +1,364 @@
+'use strict';
+// v46 Game Simulation. Separate from traffic simulation and all map editing.
+// Game positions are in WORLD pixels (TS=120); character images are plain PNGs.
+const wm46Game = {
+ active:false, switching:false, paused:false, character:null, imgs:{up:[],down:[],right:[],idle:{}},
+ x:0,y:0,waypoints:[],blockedTime:0,facing:'down',moving:false,elapsed:0,animTime:0,raf:0,lastFrame:0,
+ speed:82,height:38,walkFps:8.5,idleFps:.8,sortY:.97,shadow:{enabled:true,opacity:.74,width:.84},marker:null,resumeTraffic:false,previousSimPaused:false,selected:null,lastEditorGrid:true,lastEditorTool:'paint',lastZoom:1,lastCamera:{x:0,y:0},
+ sceneItem(){return {worldY:this.y+(this.sortY-1)*this.height,draw:()=>this.drawCharacter(),drawGroundShadow:(c)=>this.drawFeet(c),drawShadow:()=>this.drawCastShadow()};},
+ centerCamera(){cam.x=this.x;cam.y=this.y-this.height*.5;},
+ frame(){
+  if(!this.character)return null;
+  const id=this.facing;
+  if(!this.moving){
+   const v=this.imgs.idle[id];
+   if(Array.isArray(v))return v[Math.floor(this.elapsed*this.idleFps)%v.length]||v[0]||null;
+   return v||this.imgs.idle.down?.[0]||null;
+  }
+  const track=this.imgs[id==='left'?'right':id]||this.imgs.down;
+  return track[Math.floor(this.animTime*this.walkFps)%Math.max(1,track.length)]||null;
+ },
+ drawCharacter(){
+  const img=this.frame();if(!img?.complete||!img.naturalWidth)return;
+  const h=this.height*zoom, w=h*(img.naturalWidth/img.naturalHeight);
+  const s=toScreen(this.x,this.y);
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  if(this.moving&&this.facing==='left'){
+   ctx.translate(s.x,s.y);ctx.scale(-1,1);ctx.drawImage(img,-w*.5,-h,w,h);
+  }else ctx.drawImage(img,s.x-w*.5,s.y-h,w,h);
+  ctx.restore();
+ },
+ drawFeet(g){
+  if(this.shadow?.enabled===false)return;
+  const s=toScreen(this.x,this.y);
+  wm49PaintMainContactShadow(g,s.x,s.y,this.height*zoom,this.shadow?.opacity??.74,this.shadow?.width??.84);
+ },
+ drawCastShadow(){
+  if(this.shadow?.enabled===false||!simConfig.shadows)return;
+  const img=this.frame();if(!img?.complete||!img.naturalWidth)return;
+  const h=this.height*zoom,w=h*(img.naturalWidth/img.naturalHeight);
+  castFullSpriteShadow(img,this.x,this.y,w,h,.5,1,this.moving&&this.facing==='left',.85*(this.shadow?.opacity??.74)/.74);
+ },
+ update(ts){
+  if(!this.active)return;
+  const dt=this.lastFrame?Math.min(.07,(ts-this.lastFrame)/1000):0;this.lastFrame=ts;
+  if(!this.paused){
+   this.elapsed+=dt;
+   let touchingObstacle=false;
+   if(this.waypoints.length){
+    let available=dt*this.speed;
+    // Main alone collides with configured contact zones; vehicles still overlap.
+    const contacts=typeof wm51HasZones==='function'&&wm51HasZones()?wm51Obstacles():null;
+    while(available>.00001&&this.waypoints.length){
+     const p=this.waypoints[0],dx=p.x-this.x,dy=p.y-this.y,d=Math.hypot(dx,dy);
+     if(d<.2){this.x=p.x;this.y=p.y;this.waypoints.shift();continue;}
+     if(Math.abs(dx)>=Math.abs(dy))this.facing=dx>0?'right':'left';
+     else this.facing=dy>0?'down':'up';
+     const travel=Math.min(available,d),nx=this.x+dx*travel/d,ny=this.y+dy*travel/d;
+     if(contacts&&!wm51LineFree({x:this.x,y:this.y},{x:nx,y:ny},contacts,6,6)){
+      touchingObstacle=true;available=0;break;
+     }
+     this.x=nx;this.y=ny;this.animTime+=travel/this.speed;
+     if(travel>=d-.000001){this.waypoints.shift();available-=travel;}
+     else available=0;
+    }
+    if(touchingObstacle){
+     this.blockedTime=(this.blockedTime||0)+dt;
+     if(this.blockedTime>.7&&this.marker?.valid){
+      this.blockedTime=0;
+      const route=wm51FindRoute({x:this.x,y:this.y},{x:this.marker.x,y:this.marker.y});
+      if(route?.length)this.waypoints=route;
+     }
+    }else this.blockedTime=0;
+   }else this.blockedTime=0;
+   this.moving=this.waypoints.length>0;
+   if(!this.moving&&this.marker?.valid&&this.marker.arrivedAt==null)this.marker.arrivedAt=this.elapsed+.65;
+   this.centerCamera();
+   if($('gamePosInfo'))$('gamePosInfo').textContent=`X: ${Math.round(this.x)} • Y: ${Math.round(this.y)}`;
+   if($('gameMotionInfo'))$('gameMotionInfo').textContent=touchingObstacle?'Đang chờ vật cản':this.moving?'Đang đi bộ':'Đứng yên';
+   requestDraw();
+  }
+  this.raf=requestAnimationFrame(t=>this.update(t));
+ }
+};
+window.wm46Game=wm46Game;
+function wm46Chars(){return ASSET_MANIFEST?.mainCharacters||[];}
+function wm46CanWalk(x,y){
+ const t=map.get(key(x,y));if(!t)return false;
+ const code=String(t.code||''),n=Number(code)%100;
+ // Paths include sidewalks, roads, crossings, junctions and bridges; exclude rivers.
+ return (n>=0&&n<=5)||(n===11||n===12)||(n===13||n===14);
+}
+function wm46WorldWalkable(x,y){return wm46CanWalk(Math.floor(x/TS),Math.floor(y/TS));}
+function wm46NearestSpawn(){
+ if(!map.size)return null;
+ let best=null,bestD=Infinity;
+ for(const [coord,t] of map){
+  const [ix,iy]=coord.split(',').map(Number);if(!wm46CanWalk(ix,iy))continue;
+  const d=Math.hypot((ix+.5)*TS-cam.x,(iy+.5)*TS-cam.y);
+  const boost=Number(t.code)%100===5?-10:0;
+  if(d+boost<bestD){
+   const center={x:(ix+.5)*TS,y:(iy+.5)*TS};
+   const offsets=[[0,0],[22,0],[-22,0],[0,22],[0,-22],[30,30],[-30,-30]];
+   for(const [ox,oy] of offsets){
+    const pos={x:center.x+ox,y:center.y+oy};
+    if(typeof wm51HasZones==='function'&&wm51HasZones()&&!wm51CanStand(pos.x,pos.y,6))continue;
+    bestD=d+boost;best=pos;break;
+   }
+  }
+ }
+ return best;
+}
+function wm46LineOpen(a,b){
+ const steps=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)/12));
+ for(let i=0;i<=steps;i++)if(!wm46WorldWalkable(a.x+(b.x-a.x)*i/steps,a.y+(b.y-a.y)*i/steps))return false;
+ return true;
+}
+function wm46AStar(start,goal){
+ const sx=Math.floor(start.x/TS),sy=Math.floor(start.y/TS),gx=Math.floor(goal.x/TS),gy=Math.floor(goal.y/TS);
+ if(!wm46CanWalk(sx,sy)||!wm46CanWalk(gx,gy))return null;
+ const dest=key(gx,gy),origin=key(sx,sy),open=[{x:sx,y:sy,g:0,f:Math.abs(gx-sx)+Math.abs(gy-sy)}];
+ const score=new Map([[origin,0]]),previous=new Map(),closed=new Set();
+ let count=0;
+ while(open.length&&count++<14000){
+  // Dense map sizes are typically a few hundred cells; use a bounded A* search.
+  let bi=0;for(let i=1;i<open.length;i++)if(open[i].f<open[bi].f)bi=i;
+  const c=open.splice(bi,1)[0],ck=key(c.x,c.y);
+  if(closed.has(ck))continue;if(ck===dest){
+   const route=[];let cur=dest;
+   while(cur!==origin){const [x,y]=cur.split(',').map(Number);route.push({x:(x+.5)*TS,y:(y+.5)*TS});cur=previous.get(cur);if(!cur)return null;}
+   route.reverse();return route;
+  }
+  closed.add(ck);
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const nx=c.x+dx,ny=c.y+dy,nk=key(nx,ny);
+   if(!wm46CanWalk(nx,ny)||closed.has(nk))continue;
+   const ng=c.g+1;
+   if(ng<(score.get(nk)??Infinity)){score.set(nk,ng);previous.set(nk,ck);open.push({x:nx,y:ny,g:ng,f:ng+Math.abs(gx-nx)+Math.abs(gy-ny)});}
+  }
+ }
+ return null;
+}
+function wm46Smoothed(points){
+ if(points.length<3)return points;
+ const result=[];let origin={x:wm46Game.x,y:wm46Game.y},i=0;
+ while(i<points.length){let j=points.length-1;while(j>i&&!wm46LineOpen(origin,points[j]))j--;
+  result.push(points[j]);origin=points[j];i=j+1;}
+ return result;
+}
+function wm46SetDestination(px,py){
+ const g=wm46Game;
+ if(!g.active||g.paused)return;
+ const pos={x:(px-vw/2)/zoom+cam.x,y:(py-vh/2)/zoom+cam.y};
+ // Always acknowledge a tap. Invalid spots display a short red crossed target.
+ if(!wm46WorldWalkable(pos.x,pos.y)||(typeof wm51HasZones==='function'&&wm51HasZones()&&!wm51CanStand(pos.x,pos.y,6))){
+  g.marker={...pos,valid:false,arrivedAt:g.elapsed+.85};
+  notify('Điểm đến phải nằm trên đường, cầu hoặc vỉa hè.');requestDraw();return;
+ }
+ const origin={x:g.x,y:g.y};
+ let route;
+ if(typeof wm51HasZones==='function'&&wm51HasZones()){
+  route=wm51FindRoute(origin,pos);
+ }else if(wm46LineOpen(origin,pos))route=[pos];
+ else{
+  const tiles=wm46AStar(origin,pos);
+  if(tiles)route=wm46Smoothed(tiles.concat(pos));
+ }
+ if(!route?.length){
+  g.marker={...pos,valid:false,arrivedAt:g.elapsed+.85};
+  notify('Chưa tìm được lối đi đến điểm đã chọn.');requestDraw();return;
+ }
+ g.waypoints=route;g.moving=true;g.animTime=0;g.blockedTime=0;
+ g.marker={...pos,valid:true,arrivedAt:null};
+ requestDraw();
+}
+// Draw last in the map canvas, above terrain and props, but never into stored Map data.
+function wm47DrawClickMarker(c){
+ const g=wm46Game,m=g.marker;if(!g.active||!m)return;
+ if(m.arrivedAt!=null&&g.elapsed>m.arrivedAt){g.marker=null;return;}
+ const p=toScreen(m.x,m.y),pulse=(Math.sin(g.elapsed*11)+1)*.5;
+ const remain=m.arrivedAt==null?1:Math.max(0,Math.min(1,(m.arrivedAt-g.elapsed)/.85));
+ const radius=9+pulse*3;
+ c.save();c.globalAlpha=remain;
+ c.lineWidth=2.4;c.strokeStyle=m.valid?'#ffe4a5':'#ff7373';
+ c.fillStyle=m.valid?'rgba(35,135,97,.24)':'rgba(170,36,48,.20)';
+ c.shadowColor=m.valid?'#173b30':'#5d1c22';c.shadowBlur=6;
+ c.beginPath();c.arc(p.x,p.y,radius,0,Math.PI*2);c.fill();c.stroke();
+ c.shadowBlur=0;
+ c.beginPath();
+ if(m.valid){
+  c.moveTo(p.x-5,p.y);c.lineTo(p.x-1,p.y+4);c.lineTo(p.x+6,p.y-5);
+ }else{
+  c.moveTo(p.x-5,p.y-5);c.lineTo(p.x+5,p.y+5);c.moveTo(p.x+5,p.y-5);c.lineTo(p.x-5,p.y+5);
+ }
+ c.stroke();c.restore();
+}
+
+function wm46ShowCharacters(){
+ if(wm46Game.active){wm46Stop();return;}
+ if(!map.size){notify('Map chưa có tile. Tạo hoặc mở bản đồ trước khi mô phỏng Game.');return;}
+ const list=$('gameCharList');list.replaceChildren();const chars=wm46Chars();
+ wm46Game.selected=chars.find(x=>x.id===wm46Game.selected?.id)||chars[0]||null;
+ for(const char of chars){
+  const b=document.createElement('button');b.type='button';b.className='game-char-card'+(wm46Game.selected?.id===char.id?' selected':'');
+  const im=document.createElement('img');im.alt=char.name||char.id;im.src=char.idle?.down?.[0]||char.frames?.down?.[0]||'';
+  const label=document.createElement('span');label.textContent=char.name||char.id;b.append(im,label);
+  b.onclick=()=>{wm46Game.selected=char;wm48UseCharacterDefaults(char);for(const card of list.children)card.classList.toggle('selected',card===b);};
+  list.append(b);
+ }
+ if(wm46Game.selected)wm48UseCharacterDefaults(wm46Game.selected);
+ $('gameCharHint').textContent=chars.length?'Click một nhân vật, sau đó Vào Game.':'Không tìm thấy Main Character. Kiểm tra Asset/Sprites/MainCharacters/<tên>/20 PNG.';
+ $('gameCharStart').disabled=!chars.length;
+ wm47DockGameModal();
+ $('gameCharacterModal').hidden=false;
+}
+function wm48UseCharacterDefaults(char){
+ const settings=wm48SettingsFor(char);
+ $('gameCharHeight').value=settings.height;
+ $('gameCharHeightLabel').textContent=settings.height+' px';
+ $('gameCharSpeed').value=settings.speed;
+ $('gameCharSpeedLabel').textContent=settings.speed+' px/giây';
+}
+function wm46LoadCharacter(char){
+ const g=wm46Game;g.character=char;g.imgs={up:[],down:[],right:[],idle:{}};
+ const settings=wm48SettingsFor(char);
+ for(const [dir,paths] of Object.entries(settings.frames||{})){
+  g.imgs[dir]=(paths||[]).map(p=>{const i=new Image();i.onload=()=>requestDraw();i.src=p;return i;});
+ }
+ for(const [dir,paths] of Object.entries(settings.idle||{})){
+  const load=p=>{const i=new Image();i.onload=()=>requestDraw();i.src=p;return i;};
+  g.imgs.idle[dir]=Array.isArray(paths)?paths.map(load):load(paths);
+ }
+}
+function wm46Start(){
+ const g=wm46Game,selected=g.selected,origin=wm46NearestSpawn();
+ if(!selected||!origin){notify('Không có đường hoặc vỉa hè để đặt Main.');return;}
+ // Game Simulation must be an extension of the full running traffic world.
+ // Preserve the existing cars, pedestrians and world clock if traffic already runs.
+ g.resumeTraffic=simMode;
+ g.previousSimPaused=simMode?simPaused:false;
+ g.lastEditorGrid=showGrid;g.lastEditorTool=tool;g.lastZoom=zoom;g.lastCamera={...cam};
+ if(!simMode){toggleSimulation(true);if(!simMode){notify('Chưa bật được mô phỏng thế giới. Kiểm tra các ô Map lỗi trước khi chơi.');return;}}
+ // A live game starts the shared world clock; restore the old paused state on exit.
+ simPaused=false;simLast=0;
+ g.x=origin.x;g.y=origin.y;g.waypoints=[];g.blockedTime=0;g.marker=null;g.facing='down';g.moving=false;g.paused=false;g.elapsed=0;g.animTime=0;g.lastFrame=0;
+ const charSettings=wm48SettingsFor(selected);
+ g.height=Math.max(18,Math.min(90,Number($('gameCharHeight').value)||charSettings.height));
+ g.speed=Math.max(35,Math.min(160,Number($('gameCharSpeed').value)||charSettings.speed));
+ g.walkFps=charSettings.walkFps;g.idleFps=charSettings.idleFps;g.sortY=charSettings.sortY;g.shadow={...charSettings.shadow};
+ wm46LoadCharacter(selected);
+ g.active=true;if(typeof wm51ResetCache==='function')wm51ResetCache();showGrid=false;document.body.classList.add('game-sim-active');
+ wm48DockGameInspector(true);document.body.classList.remove('game-config-open');
+ $('gameCharacterModal').hidden=true;$('gameHud').hidden=false;
+ $('gameSimToggle').textContent='■ Thoát Game';$('gamePause').textContent='⏸ Tạm dừng';
+ $('gameLiveHeight').value=String(g.height);$('gameLiveHeightLabel').textContent=g.height+' px';
+ // Unlike traffic simulation, camera follows the PLAYER, never the mouse.
+ g.centerCamera();zoom=1;$('zoomLabel').textContent='100%';$('gameZoom').value=100;$('gameZoomLabel').textContent='100%';
+ // Static editor objects are rendered as a Y-sorted world scene with the player inserted.
+ g.raf=requestAnimationFrame(t=>g.update(t));requestDraw();
+ notify('Game Simulation: click trên đường/vỉa hè để di chuyển.');
+}
+function wm46Stop(){
+ const g=wm46Game;if(!g.active)return;
+ g.active=false;if(typeof wm51ResetCache==='function')wm51ResetCache();cancelAnimationFrame(g.raf);g.raf=0;g.waypoints=[];g.marker=null;g.moving=false;g.character=null;
+ wm48DockGameInspector(false);
+ document.body.classList.remove('game-sim-active','game-config-open');$('gameHud').hidden=true;
+ $('gameSimToggle').textContent='🎮 Mô phỏng Game';
+ // Exit game without destroying the existing traffic world. If game was
+ // launched from the editor, tear down only the simulation it started.
+ if(!g.resumeTraffic&&!window.WM45_VIEW&&simMode){
+  g.switching=true;try{toggleSimulation(false);}finally{g.switching=false;}
+ }else if(g.resumeTraffic&&simMode){
+  simPaused=g.previousSimPaused;simLast=0;
+ }
+ cam.x=g.lastCamera.x;cam.y=g.lastCamera.y;zoom=g.lastZoom;
+ showGrid=!simMode&&g.lastEditorGrid;
+ $('zoomLabel').textContent=Math.round(zoom*100)+'%';requestDraw();
+ g.resumeTraffic=false;
+}
+$('gameSimToggle').onclick=wm46ShowCharacters;
+$('gameCharClose').onclick=()=>{$('gameCharacterModal').hidden=true;};
+$('gameCharStart').onclick=wm46Start;
+$('gameExit').onclick=wm46Stop;
+// The full traffic configuration also remains available in Game, including /view/fullscreen.
+let wm48InspectorParent=null;
+function wm48DockGameInspector(inGame){
+ const inspector=document.querySelector('.inspector');if(!inspector)return;
+ if(inGame){if(!wm48InspectorParent)wm48InspectorParent=inspector.parentElement;viewport.appendChild(inspector);}
+ else if(wm48InspectorParent){wm48InspectorParent.appendChild(inspector);}
+}
+$('gameSimControls').onclick=()=>{document.body.classList.toggle('game-config-open');};
+$('gamePause').onclick=()=>{const g=wm46Game;g.paused=!g.paused;simPaused=g.paused;simLast=0;g.lastFrame=0;$('gamePause').textContent=g.paused?'▶ Tiếp tục':'⏸ Tạm dừng';};
+$('gameCancelMove').onclick=()=>{wm46Game.waypoints=[];wm46Game.moving=false;if(wm46Game.marker?.valid)wm46Game.marker.arrivedAt=wm46Game.elapsed+.6;};
+$('gameCharHeight').oninput=e=>$('gameCharHeightLabel').textContent=e.target.value+' px';
+$('gameLiveHeight').oninput=e=>{wm46Game.height=Number(e.target.value);wm46Game.centerCamera();$('gameCharHeight').value=e.target.value;$('gameCharHeightLabel').textContent=e.target.value+' px';$('gameLiveHeightLabel').textContent=e.target.value+' px';requestDraw();};
+$('gameCharSpeed').oninput=e=>$('gameCharSpeedLabel').textContent=e.target.value+' px/giây';
+$('gameZoom').oninput=e=>{
+ zoom=Math.max(.35,Math.min(2.5,Number(e.target.value)/100));
+ wm46Game.centerCamera();$('zoomLabel').textContent=Math.round(zoom*100)+'%';$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';requestDraw();
+};
+// Capture clicks before the map editor's paint/drag handlers. No map writes in Game Simulation.
+canvas.addEventListener('pointerdown',e=>{
+ if(!wm46Game.active)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(e.button!==0)return;
+ const rect=canvas.getBoundingClientRect(),p={x:e.clientX-rect.left,y:e.clientY-rect.top};
+ wm46SetDestination(p.x,p.y);
+},true);
+canvas.addEventListener('pointermove',e=>{
+ if(!wm46Game.active)return;e.stopImmediatePropagation();
+},true);
+canvas.addEventListener('wheel',e=>{
+ if(!wm46Game.active)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ zoom=Math.max(.35,Math.min(2.5,zoom*Math.exp(-e.deltaY*.0012)));
+ wm46Game.centerCamera();$('zoomLabel').textContent=Math.round(zoom*100)+'%';$('gameZoom').value=Math.round(zoom*100/5)*5;$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';requestDraw();
+},{capture:true,passive:false});
+// Stop editor drag/drop from accidentally placing tiles in game mode.
+canvas.addEventListener('drop',e=>{if(!wm46Game.active)return;e.preventDefault();e.stopImmediatePropagation();},true);
+$('fitBtn').addEventListener('click',e=>{if(!wm46Game.active)return;e.preventDefault();e.stopImmediatePropagation();wm46Game.centerCamera();},true);
+$('zoomIn').addEventListener('click',()=>{if(wm46Game.active){wm46Game.centerCamera();$('gameZoom').value=Math.round(zoom*100);$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';}},false);
+$('zoomOut').addEventListener('click',()=>{if(wm46Game.active){wm46Game.centerCamera();$('gameZoom').value=Math.round(zoom*100);$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';}},false);
+// Internal switch from game to traffic sim is opt-in; the two buttons remain independent.
+$('simToggle').addEventListener('click',()=>{if(wm46Game.active)wm46Stop();},true);
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&wm46Game.active){e.stopImmediatePropagation();wm46Stop();}
+ else if(e.key==='Escape'&&!$('gameCharacterModal').hidden){e.stopImmediatePropagation();$('gameCharacterModal').hidden=true;}
+},true);
+// Fullscreen renders only the fullscreen element and its descendants.
+function wm47DockGameModal(){
+ const dialog=$('gameCharacterModal');
+ const parent=document.fullscreenElement===viewport?viewport:document.body;
+ if(dialog.parentElement!==parent)parent.appendChild(dialog);
+}
+document.addEventListener('fullscreenchange',wm47DockGameModal);
+$('hudPlayGame').onclick=()=>wm46ShowCharacters();
+$('publicFullscreenBtn').onclick=()=>{$('fullscreenBtn').click();};
+// v50: gameFullscreen is optional. v49 referenced it unconditionally, throwing
+// before the Main Character asset browser could register.
+if($('gameFullscreen'))$('gameFullscreen').onclick=()=>{$('fullscreenBtn').click();};
+const wm46ViewStyle=document.createElement('style');wm46ViewStyle.textContent='.wm45-public.game-sim-active .inspector{display:none!important}.wm45-public.game-sim-active .sidebar{display:none!important}';document.head.append(wm46ViewStyle);
+
+// Main Character is also a first-class Asset category in the editor library.
+const wm46PreviousAssetBrowser=renderAssetBrowser;
+renderAssetBrowser=function(...args){
+ if(assetCategory!=='mainCharacters')return wm46PreviousAssetBrowser(...args);
+ const target=$('assetCards');if(!target)return;
+ document.querySelectorAll('[data-asset-category]').forEach(btn=>btn.classList.toggle('chosen',btn.dataset.assetCategory==='mainCharacters'));
+ $('vehicleTypeWrap').hidden=true;$('assetLevelWrap').hidden=true;$('assetBulkActions').hidden=true;
+ target.replaceChildren();$('assetErrors').hidden=true;
+ const chars=wm46Chars();$('assetCount').textContent=chars.length+' Main Character';
+ if(!chars.length){const empty=document.createElement('p');empty.textContent='Thêm Asset/Sprites/MainCharacters/<tên nhân vật>/20 PNG, rồi mở lại editor.';target.append(empty);return;}
+ for(const ch of chars){
+  const card=document.createElement('div');card.className='asset-generic-card';
+  const img=document.createElement('img');img.src=ch.idle?.down?.[0]||ch.frames?.down?.[0]||'';img.alt=ch.name||ch.id;img.loading='lazy';
+  const title=document.createElement('strong');title.textContent=ch.name||ch.id;
+  const detail=document.createElement('span');detail.className='asset-badge';detail.textContent='20 frame · một bộ walk / idle · không có Level';
+  const start=document.createElement('button');start.type='button';start.className='btn primary';start.textContent='🎮 Chơi bằng nhân vật này';
+  start.onclick=()=>{wm46Game.selected=ch;wm46ShowCharacters();};
+  const setting=document.createElement('button');setting.type='button';setting.className='btn';setting.textContent='⚙ Setting · Animation';
+  setting.title='Sort Y, kéo thả hướng đi/Idle, FPS, kích thước, tốc độ';
+  setting.onclick=()=>wm48OpenMainSettings(ch);
+  card.append(img,title,detail,setting,start);target.append(card);
+ }
+};

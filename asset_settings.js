@@ -120,6 +120,7 @@ function openAssetSettings(category,record,preferredLevel=null){
  st.dragging=false;st.image=null;st.rect=null;st.key='';st.pendingY={};
  const isCar=category==='Vehicles/Cars';
  $('assetCarSizeWrap').hidden=!isCar;
+ if($('wm51AssetBtn'))$('wm51AssetBtn').hidden=!['Deco','Vehicles/Cars','Vehicles/Bikes'].includes(category);
  $('assetCarWheelWrap').hidden=!isCar;
  if(isCar){
   const id='Vehicles/Cars/'+st.sourceRecord.id;

@@ -78,7 +78,9 @@ function decoSceneItems(){
 function drawStaticWorldObjects(){
  const objects=[];
  if(typeof constructionSceneItems==='function')objects.push(...constructionSceneItems());
- objects.push(...decoSceneItems());objects.sort((a,b)=>a.worldY-b.worldY);
+ objects.push(...decoSceneItems());
+ if(window.wm46Game?.active){const player=window.wm46Game.sceneItem();if(player)objects.push(player);}
+ objects.sort((a,b)=>a.worldY-b.worldY);
  for(const item of objects)if(typeof item.drawGroundShadow==='function')item.drawGroundShadow(ctx);
  for(const item of objects)item.draw(ctx);
 }

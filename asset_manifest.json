@@ -908,6 +908,68 @@
       }
     }
   ],
+  "mainCharacters": [
+    {
+      "id": "main",
+      "assetId": "main_19fbe8edf422",
+      "name": "main",
+      "frames": {
+        "up": [
+          "Asset/Sprites/MainCharacters/main/main_001.png",
+          "Asset/Sprites/MainCharacters/main/main_002.png",
+          "Asset/Sprites/MainCharacters/main/main_003.png",
+          "Asset/Sprites/MainCharacters/main/main_004.png",
+          "Asset/Sprites/MainCharacters/main/main_005.png"
+        ],
+        "down": [
+          "Asset/Sprites/MainCharacters/main/main_006.png",
+          "Asset/Sprites/MainCharacters/main/main_007.png",
+          "Asset/Sprites/MainCharacters/main/main_009.png",
+          "Asset/Sprites/MainCharacters/main/main_010.png",
+          "Asset/Sprites/MainCharacters/main/main_011.png"
+        ],
+        "right": [
+          "Asset/Sprites/MainCharacters/main/main_012.png",
+          "Asset/Sprites/MainCharacters/main/main_013.png",
+          "Asset/Sprites/MainCharacters/main/main_014.png",
+          "Asset/Sprites/MainCharacters/main/main_015.png",
+          "Asset/Sprites/MainCharacters/main/main_016.png"
+        ]
+      },
+      "idle": {
+        "down": [
+          "Asset/Sprites/MainCharacters/main/main_017.png",
+          "Asset/Sprites/MainCharacters/main/main_018.png"
+        ],
+        "up": "Asset/Sprites/MainCharacters/main/main_019.png",
+        "right": "Asset/Sprites/MainCharacters/main/main_020.png",
+        "left": "Asset/Sprites/MainCharacters/main/main_021.png"
+      },
+      "files": [
+        "Asset/Sprites/MainCharacters/main/main_001.png",
+        "Asset/Sprites/MainCharacters/main/main_002.png",
+        "Asset/Sprites/MainCharacters/main/main_003.png",
+        "Asset/Sprites/MainCharacters/main/main_004.png",
+        "Asset/Sprites/MainCharacters/main/main_005.png",
+        "Asset/Sprites/MainCharacters/main/main_006.png",
+        "Asset/Sprites/MainCharacters/main/main_007.png",
+        "Asset/Sprites/MainCharacters/main/main_009.png",
+        "Asset/Sprites/MainCharacters/main/main_010.png",
+        "Asset/Sprites/MainCharacters/main/main_011.png",
+        "Asset/Sprites/MainCharacters/main/main_012.png",
+        "Asset/Sprites/MainCharacters/main/main_013.png",
+        "Asset/Sprites/MainCharacters/main/main_014.png",
+        "Asset/Sprites/MainCharacters/main/main_015.png",
+        "Asset/Sprites/MainCharacters/main/main_016.png",
+        "Asset/Sprites/MainCharacters/main/main_017.png",
+        "Asset/Sprites/MainCharacters/main/main_018.png",
+        "Asset/Sprites/MainCharacters/main/main_019.png",
+        "Asset/Sprites/MainCharacters/main/main_020.png",
+        "Asset/Sprites/MainCharacters/main/main_021.png"
+      ]
+    }
+  ],
+  "invalidMainCharacters": [],
   "invalidPedestrians": [],
   "invalidBikes": [],
   "invalidCars": [],
