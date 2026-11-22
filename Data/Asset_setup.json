@@ -1,0 +1,2264 @@
+{
+  "format": "tnvq-asset-setup",
+  "schemaVersion": 5,
+  "assets": {
+    "deco_046e559b8ed5": {
+      "id": "deco_046e559b8ed5",
+      "kind": "Deco",
+      "name": "tree_01",
+      "path": "Asset/Sprites/Deco/Trees/tree_01.png",
+      "group": "Trees",
+      "frames": [
+        {
+          "id": "frame_4196f0e00a01",
+          "path": "Asset/Sprites/Deco/Trees/tree_01.png",
+          "level": null,
+          "order": 0
+        }
+      ]
+    },
+    "Road_300": {
+      "id": "Road_300",
+      "kind": "Road",
+      "name": "300",
+      "path": "Asset/Sprites/Roads/Level_4/300.png",
+      "level": 4,
+      "code": "300"
+    },
+    "Road_301": {
+      "id": "Road_301",
+      "kind": "Road",
+      "name": "301",
+      "path": "Asset/Sprites/Roads/Level_4/301.png",
+      "level": 4,
+      "code": "301"
+    },
+    "Road_302": {
+      "id": "Road_302",
+      "kind": "Road",
+      "name": "302",
+      "path": "Asset/Sprites/Roads/Level_4/302.png",
+      "level": 4,
+      "code": "302"
+    },
+    "Road_303": {
+      "id": "Road_303",
+      "kind": "Road",
+      "name": "303",
+      "path": "Asset/Sprites/Roads/Level_4/303.png",
+      "level": 4,
+      "code": "303"
+    },
+    "Road_304": {
+      "id": "Road_304",
+      "kind": "Road",
+      "name": "304",
+      "path": "Asset/Sprites/Roads/Level_4/304.png",
+      "level": 4,
+      "code": "304"
+    },
+    "Road_305": {
+      "id": "Road_305",
+      "kind": "Road",
+      "name": "305",
+      "path": "Asset/Sprites/Roads/Level_4/305.png",
+      "level": 4,
+      "code": "305"
+    },
+    "Road_306": {
+      "id": "Road_306",
+      "kind": "Road",
+      "name": "306",
+      "path": "Asset/Sprites/Roads/Level_4/306.png",
+      "level": 4,
+      "code": "306"
+    },
+    "Road_307": {
+      "id": "Road_307",
+      "kind": "Road",
+      "name": "307",
+      "path": "Asset/Sprites/Roads/Level_4/307.png",
+      "level": 4,
+      "code": "307"
+    },
+    "Road_308": {
+      "id": "Road_308",
+      "kind": "Road",
+      "name": "308",
+      "path": "Asset/Sprites/Roads/Level_4/308.png",
+      "level": 4,
+      "code": "308"
+    },
+    "Road_309": {
+      "id": "Road_309",
+      "kind": "Road",
+      "name": "309",
+      "path": "Asset/Sprites/Roads/Level_4/309.png",
+      "level": 4,
+      "code": "309"
+    },
+    "Road_310": {
+      "id": "Road_310",
+      "kind": "Road",
+      "name": "310",
+      "path": "Asset/Sprites/Roads/Level_4/310.png",
+      "level": 4,
+      "code": "310"
+    },
+    "Road_311": {
+      "id": "Road_311",
+      "kind": "Road",
+      "name": "311",
+      "path": "Asset/Sprites/Roads/Level_4/311.png",
+      "level": 4,
+      "code": "311"
+    },
+    "Road_312": {
+      "id": "Road_312",
+      "kind": "Road",
+      "name": "312",
+      "path": "Asset/Sprites/Roads/Level_4/312.png",
+      "level": 4,
+      "code": "312"
+    },
+    "Road_313": {
+      "id": "Road_313",
+      "kind": "Road",
+      "name": "313",
+      "path": "Asset/Sprites/Roads/Level_4/313.png",
+      "level": 4,
+      "code": "313"
+    },
+    "houses_3a3d72b626d2": {
+      "id": "houses_3a3d72b626d2",
+      "kind": "houses",
+      "name": "house_01",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_01.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_9c01e001d027": {
+      "id": "houses_9c01e001d027",
+      "kind": "houses",
+      "name": "house_02",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_02.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_8fce3ac298e5": {
+      "id": "houses_8fce3ac298e5",
+      "kind": "houses",
+      "name": "house_03",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_03.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_f0835a22c88c": {
+      "id": "houses_f0835a22c88c",
+      "kind": "houses",
+      "name": "house_04",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_04.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_3cadff49491b": {
+      "id": "houses_3cadff49491b",
+      "kind": "houses",
+      "name": "house_05",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_05.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_2f6e2ac711ea": {
+      "id": "houses_2f6e2ac711ea",
+      "kind": "houses",
+      "name": "house_06",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_06.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_65d70b61873f": {
+      "id": "houses_65d70b61873f",
+      "kind": "houses",
+      "name": "house_07",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_07.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_da477e38cf15": {
+      "id": "houses_da477e38cf15",
+      "kind": "houses",
+      "name": "house_08",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_08.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_72c3808ed170": {
+      "id": "houses_72c3808ed170",
+      "kind": "houses",
+      "name": "house_09",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_09.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_8da00a683dd1": {
+      "id": "houses_8da00a683dd1",
+      "kind": "houses",
+      "name": "house_10",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_10.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_d19a1cb78168": {
+      "id": "houses_d19a1cb78168",
+      "kind": "houses",
+      "name": "house_11",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_11.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_f11162fb2f2d": {
+      "id": "houses_f11162fb2f2d",
+      "kind": "houses",
+      "name": "house_12",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_12.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_44ccfe259022": {
+      "id": "houses_44ccfe259022",
+      "kind": "houses",
+      "name": "house_13",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_13.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_becaeb82fb56": {
+      "id": "houses_becaeb82fb56",
+      "kind": "houses",
+      "name": "house_14",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_14.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_a049f59e8dba": {
+      "id": "houses_a049f59e8dba",
+      "kind": "houses",
+      "name": "house_15",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/house_15.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_0acca15807bc": {
+      "id": "houses_0acca15807bc",
+      "kind": "houses",
+      "name": "house_01",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_01.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_7d195fa316ac": {
+      "id": "houses_7d195fa316ac",
+      "kind": "houses",
+      "name": "house_02",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_02.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_4551bd99d0c7": {
+      "id": "houses_4551bd99d0c7",
+      "kind": "houses",
+      "name": "house_03",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_03.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_eee208325558": {
+      "id": "houses_eee208325558",
+      "kind": "houses",
+      "name": "house_04",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_04.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_5d3a2cf5a271": {
+      "id": "houses_5d3a2cf5a271",
+      "kind": "houses",
+      "name": "house_05",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_05.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_57c5c41e4914": {
+      "id": "houses_57c5c41e4914",
+      "kind": "houses",
+      "name": "house_06",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_06.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_fd6d37ace345": {
+      "id": "houses_fd6d37ace345",
+      "kind": "houses",
+      "name": "house_07",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_07.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_84de1fb44bee": {
+      "id": "houses_84de1fb44bee",
+      "kind": "houses",
+      "name": "house_08",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_08.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_4f6106964c58": {
+      "id": "houses_4f6106964c58",
+      "kind": "houses",
+      "name": "house_09",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_09.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_6c40e4fbdd84": {
+      "id": "houses_6c40e4fbdd84",
+      "kind": "houses",
+      "name": "house_10",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_10.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_b7f6d4c86380": {
+      "id": "houses_b7f6d4c86380",
+      "kind": "houses",
+      "name": "house_11",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_11.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_fe6f684b1964": {
+      "id": "houses_fe6f684b1964",
+      "kind": "houses",
+      "name": "house_12",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_12.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_74863135202e": {
+      "id": "houses_74863135202e",
+      "kind": "houses",
+      "name": "house_13",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_13.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_971479b0f342": {
+      "id": "houses_971479b0f342",
+      "kind": "houses",
+      "name": "house_14",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_14.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_b7339474f266": {
+      "id": "houses_b7339474f266",
+      "kind": "houses",
+      "name": "house_15",
+      "path": "Asset/Sprites/Constructions/Level_2/Houses/house_15.png",
+      "level": 2,
+      "industry": null
+    },
+    "houses_30cdb8c7a423": {
+      "id": "houses_30cdb8c7a423",
+      "kind": "houses",
+      "name": "house_01",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_01.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_c2633c2e169b": {
+      "id": "houses_c2633c2e169b",
+      "kind": "houses",
+      "name": "house_02",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_02.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_fed1339ad6a9": {
+      "id": "houses_fed1339ad6a9",
+      "kind": "houses",
+      "name": "house_03",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_03.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_e3296076b05c": {
+      "id": "houses_e3296076b05c",
+      "kind": "houses",
+      "name": "house_04",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_04.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_f336697f260c": {
+      "id": "houses_f336697f260c",
+      "kind": "houses",
+      "name": "house_05",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_05.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_da8a0e8388fb": {
+      "id": "houses_da8a0e8388fb",
+      "kind": "houses",
+      "name": "house_06",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_06.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_48ce25efbc95": {
+      "id": "houses_48ce25efbc95",
+      "kind": "houses",
+      "name": "house_07",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_07.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_58d58480a579": {
+      "id": "houses_58d58480a579",
+      "kind": "houses",
+      "name": "house_08",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_08.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_cc7b67496822": {
+      "id": "houses_cc7b67496822",
+      "kind": "houses",
+      "name": "house_09",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_09.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_2aa1acec97f7": {
+      "id": "houses_2aa1acec97f7",
+      "kind": "houses",
+      "name": "house_10",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_10.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_86b83b67c433": {
+      "id": "houses_86b83b67c433",
+      "kind": "houses",
+      "name": "house_11",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_11.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_d8bce1691c2e": {
+      "id": "houses_d8bce1691c2e",
+      "kind": "houses",
+      "name": "house_12",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_12.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_de12ddde7972": {
+      "id": "houses_de12ddde7972",
+      "kind": "houses",
+      "name": "house_13",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_13.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_b48b16bb7f6c": {
+      "id": "houses_b48b16bb7f6c",
+      "kind": "houses",
+      "name": "house_14",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_14.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_27e37fe7293d": {
+      "id": "houses_27e37fe7293d",
+      "kind": "houses",
+      "name": "house_15",
+      "path": "Asset/Sprites/Constructions/Level_3/Houses/house_15.png",
+      "level": 3,
+      "industry": null
+    },
+    "houses_69ca7a2ee797": {
+      "id": "houses_69ca7a2ee797",
+      "kind": "houses",
+      "name": "house_01",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_01.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_bedee9a73093": {
+      "id": "houses_bedee9a73093",
+      "kind": "houses",
+      "name": "house_02",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_02.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_a774c8e82163": {
+      "id": "houses_a774c8e82163",
+      "kind": "houses",
+      "name": "house_03",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_03.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_338f1182b7d9": {
+      "id": "houses_338f1182b7d9",
+      "kind": "houses",
+      "name": "house_04",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_ff32a3331267": {
+      "id": "houses_ff32a3331267",
+      "kind": "houses",
+      "name": "house_04_01",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_01.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_c901cc7a9ea9": {
+      "id": "houses_c901cc7a9ea9",
+      "kind": "houses",
+      "name": "house_04_02",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_02.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_7b78e0c60d1c": {
+      "id": "houses_7b78e0c60d1c",
+      "kind": "houses",
+      "name": "house_04_03",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_03.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_4806713ccbad": {
+      "id": "houses_4806713ccbad",
+      "kind": "houses",
+      "name": "house_04_04",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_04.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_76e743f26cf1": {
+      "id": "houses_76e743f26cf1",
+      "kind": "houses",
+      "name": "house_04_05",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_05.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_c59ab5c32caa": {
+      "id": "houses_c59ab5c32caa",
+      "kind": "houses",
+      "name": "house_04_06",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_06.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_25745166b7fe": {
+      "id": "houses_25745166b7fe",
+      "kind": "houses",
+      "name": "house_05",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_05.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_d5ba30f0394d": {
+      "id": "houses_d5ba30f0394d",
+      "kind": "houses",
+      "name": "house_06",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_06.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_3e2e56b32539": {
+      "id": "houses_3e2e56b32539",
+      "kind": "houses",
+      "name": "house_07",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_07.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_28a13439a79a": {
+      "id": "houses_28a13439a79a",
+      "kind": "houses",
+      "name": "house_08",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_08.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_dea6b727491c": {
+      "id": "houses_dea6b727491c",
+      "kind": "houses",
+      "name": "house_09",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_09.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_2d5004556739": {
+      "id": "houses_2d5004556739",
+      "kind": "houses",
+      "name": "house_10",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_10.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_43b362057726": {
+      "id": "houses_43b362057726",
+      "kind": "houses",
+      "name": "house_11",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_11.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_129b8215d67a": {
+      "id": "houses_129b8215d67a",
+      "kind": "houses",
+      "name": "house_12",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_12.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_893e8d07a230": {
+      "id": "houses_893e8d07a230",
+      "kind": "houses",
+      "name": "house_13",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_13.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_ff8904597513": {
+      "id": "houses_ff8904597513",
+      "kind": "houses",
+      "name": "house_14",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_14.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_fa361e2089a4": {
+      "id": "houses_fa361e2089a4",
+      "kind": "houses",
+      "name": "house_15",
+      "path": "Asset/Sprites/Constructions/Level_4/Houses/house_15.png",
+      "level": 4,
+      "industry": null
+    },
+    "houses_58172fbd5f73": {
+      "id": "houses_58172fbd5f73",
+      "kind": "houses",
+      "name": "house_01",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_01.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_e368e7a4a4db": {
+      "id": "houses_e368e7a4a4db",
+      "kind": "houses",
+      "name": "house_02",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_02.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_89314a8ac5d0": {
+      "id": "houses_89314a8ac5d0",
+      "kind": "houses",
+      "name": "house_03",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_03.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_934a376c8cf6": {
+      "id": "houses_934a376c8cf6",
+      "kind": "houses",
+      "name": "house_04",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_04.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_1998a27be34e": {
+      "id": "houses_1998a27be34e",
+      "kind": "houses",
+      "name": "house_05",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_05.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_09dc0337965e": {
+      "id": "houses_09dc0337965e",
+      "kind": "houses",
+      "name": "house_06",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_06.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_355c8e6422b7": {
+      "id": "houses_355c8e6422b7",
+      "kind": "houses",
+      "name": "house_07",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_07.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_db225eef26bf": {
+      "id": "houses_db225eef26bf",
+      "kind": "houses",
+      "name": "house_08",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_08.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_c9c382be2722": {
+      "id": "houses_c9c382be2722",
+      "kind": "houses",
+      "name": "house_09",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_09.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_e0b64af57d80": {
+      "id": "houses_e0b64af57d80",
+      "kind": "houses",
+      "name": "house_10",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_10.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_619aa0d3196c": {
+      "id": "houses_619aa0d3196c",
+      "kind": "houses",
+      "name": "house_11",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_11.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_5a5bf37282bc": {
+      "id": "houses_5a5bf37282bc",
+      "kind": "houses",
+      "name": "house_12",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_12.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_0bab42ddea2a": {
+      "id": "houses_0bab42ddea2a",
+      "kind": "houses",
+      "name": "house_13",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_13.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_618077ea60d8": {
+      "id": "houses_618077ea60d8",
+      "kind": "houses",
+      "name": "house_14",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_14.png",
+      "level": 5,
+      "industry": null
+    },
+    "houses_0dbb4f86e588": {
+      "id": "houses_0dbb4f86e588",
+      "kind": "houses",
+      "name": "house_15",
+      "path": "Asset/Sprites/Constructions/Level_5/Houses/house_15.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_57b6f12867a6": {
+      "id": "doors_57b6f12867a6",
+      "kind": "doors",
+      "name": "door_01",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_01.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_bc99c017ef62": {
+      "id": "doors_bc99c017ef62",
+      "kind": "doors",
+      "name": "door_02",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_02.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_b5cb3e3e62bd": {
+      "id": "doors_b5cb3e3e62bd",
+      "kind": "doors",
+      "name": "door_03",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_03.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_abb0d43c1cd5": {
+      "id": "doors_abb0d43c1cd5",
+      "kind": "doors",
+      "name": "door_04",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_04.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_701d96191771": {
+      "id": "doors_701d96191771",
+      "kind": "doors",
+      "name": "door_05",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_05.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_3a852e6ea6a6": {
+      "id": "doors_3a852e6ea6a6",
+      "kind": "doors",
+      "name": "door_06",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_06.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_dcb39d69d032": {
+      "id": "doors_dcb39d69d032",
+      "kind": "doors",
+      "name": "door_07",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_07.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_1f064260bec0": {
+      "id": "doors_1f064260bec0",
+      "kind": "doors",
+      "name": "door_08",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_08.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_ecace4a11836": {
+      "id": "doors_ecace4a11836",
+      "kind": "doors",
+      "name": "door_09",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_09.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_1cdbfc0ff210": {
+      "id": "doors_1cdbfc0ff210",
+      "kind": "doors",
+      "name": "door_10",
+      "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_10.png",
+      "level": 1,
+      "industry": null
+    },
+    "doors_1452768eb2f5": {
+      "id": "doors_1452768eb2f5",
+      "kind": "doors",
+      "name": "door_01",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_01.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_afa6a89e9352": {
+      "id": "doors_afa6a89e9352",
+      "kind": "doors",
+      "name": "door_02",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_02.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_9bdd5c4e012e": {
+      "id": "doors_9bdd5c4e012e",
+      "kind": "doors",
+      "name": "door_03",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_03.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_179d74d9c874": {
+      "id": "doors_179d74d9c874",
+      "kind": "doors",
+      "name": "door_04",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_04.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_865830661f06": {
+      "id": "doors_865830661f06",
+      "kind": "doors",
+      "name": "door_05",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_05.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_8c1f1b51d88f": {
+      "id": "doors_8c1f1b51d88f",
+      "kind": "doors",
+      "name": "door_06",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_06.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_d27c523fb518": {
+      "id": "doors_d27c523fb518",
+      "kind": "doors",
+      "name": "door_07",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_07.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_359253886c76": {
+      "id": "doors_359253886c76",
+      "kind": "doors",
+      "name": "door_08",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_08.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_4da74ceb0c3f": {
+      "id": "doors_4da74ceb0c3f",
+      "kind": "doors",
+      "name": "door_09",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_09.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_9402f33ac8f2": {
+      "id": "doors_9402f33ac8f2",
+      "kind": "doors",
+      "name": "door_10",
+      "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_10.png",
+      "level": 2,
+      "industry": null
+    },
+    "doors_532b9370f316": {
+      "id": "doors_532b9370f316",
+      "kind": "doors",
+      "name": "door_01",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_01.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_728b38d674f1": {
+      "id": "doors_728b38d674f1",
+      "kind": "doors",
+      "name": "door_02",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_02.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_8ae1f1a15cc7": {
+      "id": "doors_8ae1f1a15cc7",
+      "kind": "doors",
+      "name": "door_03",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_03.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_82604152aee5": {
+      "id": "doors_82604152aee5",
+      "kind": "doors",
+      "name": "door_04",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_04.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_260b4dd06c40": {
+      "id": "doors_260b4dd06c40",
+      "kind": "doors",
+      "name": "door_05",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_05.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_782149acfa2b": {
+      "id": "doors_782149acfa2b",
+      "kind": "doors",
+      "name": "door_06",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_06.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_baf611778022": {
+      "id": "doors_baf611778022",
+      "kind": "doors",
+      "name": "door_07",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_07.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_eeeb76e28a78": {
+      "id": "doors_eeeb76e28a78",
+      "kind": "doors",
+      "name": "door_08",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_08.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_71f4afed6992": {
+      "id": "doors_71f4afed6992",
+      "kind": "doors",
+      "name": "door_09",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_09.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_02f9af22ae43": {
+      "id": "doors_02f9af22ae43",
+      "kind": "doors",
+      "name": "door_10",
+      "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_10.png",
+      "level": 3,
+      "industry": null
+    },
+    "doors_a4cd9b4e1a22": {
+      "id": "doors_a4cd9b4e1a22",
+      "kind": "doors",
+      "name": "door_01",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_01.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_3ff5b1450942": {
+      "id": "doors_3ff5b1450942",
+      "kind": "doors",
+      "name": "door_02",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_02.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_3df632638693": {
+      "id": "doors_3df632638693",
+      "kind": "doors",
+      "name": "door_03",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_03.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_be010848ceff": {
+      "id": "doors_be010848ceff",
+      "kind": "doors",
+      "name": "door_04",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_bd4ec9800542": {
+      "id": "doors_bd4ec9800542",
+      "kind": "doors",
+      "name": "door_04_01",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_01.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_898443cecdee": {
+      "id": "doors_898443cecdee",
+      "kind": "doors",
+      "name": "door_04_02",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_02.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_86f35253b03d": {
+      "id": "doors_86f35253b03d",
+      "kind": "doors",
+      "name": "door_04_03",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_03.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_09fb9108e305": {
+      "id": "doors_09fb9108e305",
+      "kind": "doors",
+      "name": "door_04_04",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_04.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_63aa6b41539e": {
+      "id": "doors_63aa6b41539e",
+      "kind": "doors",
+      "name": "door_04_05",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_05.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_89082e1aab73": {
+      "id": "doors_89082e1aab73",
+      "kind": "doors",
+      "name": "door_05",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_05.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_7d207d61538e": {
+      "id": "doors_7d207d61538e",
+      "kind": "doors",
+      "name": "door_06",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_06.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_462408fad492": {
+      "id": "doors_462408fad492",
+      "kind": "doors",
+      "name": "door_07",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_07.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_9b7d4a52af92": {
+      "id": "doors_9b7d4a52af92",
+      "kind": "doors",
+      "name": "door_08",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_08.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_cf58bff87a17": {
+      "id": "doors_cf58bff87a17",
+      "kind": "doors",
+      "name": "door_09",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_09.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_9cedbd37e126": {
+      "id": "doors_9cedbd37e126",
+      "kind": "doors",
+      "name": "door_10",
+      "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_10.png",
+      "level": 4,
+      "industry": null
+    },
+    "doors_e006ab862095": {
+      "id": "doors_e006ab862095",
+      "kind": "doors",
+      "name": "door_01",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_01.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_6e793bab4203": {
+      "id": "doors_6e793bab4203",
+      "kind": "doors",
+      "name": "door_02",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_02.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_9b6bbe72b87e": {
+      "id": "doors_9b6bbe72b87e",
+      "kind": "doors",
+      "name": "door_03",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_03.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_23304a41de44": {
+      "id": "doors_23304a41de44",
+      "kind": "doors",
+      "name": "door_04",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_04.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_a49ebd7cfc92": {
+      "id": "doors_a49ebd7cfc92",
+      "kind": "doors",
+      "name": "door_05",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_05.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_0d075a2ed9f4": {
+      "id": "doors_0d075a2ed9f4",
+      "kind": "doors",
+      "name": "door_06",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_06.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_5890ddc9c2b9": {
+      "id": "doors_5890ddc9c2b9",
+      "kind": "doors",
+      "name": "door_07",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_07.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_8a26e506c1dc": {
+      "id": "doors_8a26e506c1dc",
+      "kind": "doors",
+      "name": "door_08",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_08.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_84c32e770012": {
+      "id": "doors_84c32e770012",
+      "kind": "doors",
+      "name": "door_09",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_09.png",
+      "level": 5,
+      "industry": null
+    },
+    "doors_f24509d04328": {
+      "id": "doors_f24509d04328",
+      "kind": "doors",
+      "name": "door_10",
+      "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_10.png",
+      "level": 5,
+      "industry": null
+    },
+    "interiors_15b189312014": {
+      "id": "interiors_15b189312014",
+      "kind": "interiors",
+      "name": "01_01",
+      "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_01.png",
+      "level": 1,
+      "industry": 1
+    },
+    "interiors_9ceb3f985911": {
+      "id": "interiors_9ceb3f985911",
+      "kind": "interiors",
+      "name": "01_02",
+      "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_02.png",
+      "level": 1,
+      "industry": 2
+    },
+    "interiors_e5345a5c2090": {
+      "id": "interiors_e5345a5c2090",
+      "kind": "interiors",
+      "name": "01_03",
+      "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_03.png",
+      "level": 1,
+      "industry": 3
+    },
+    "interiors_1fcb040c84de": {
+      "id": "interiors_1fcb040c84de",
+      "kind": "interiors",
+      "name": "01_04",
+      "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_04.png",
+      "level": 1,
+      "industry": 4
+    },
+    "interiors_787c686375b0": {
+      "id": "interiors_787c686375b0",
+      "kind": "interiors",
+      "name": "01_05",
+      "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_05.png",
+      "level": 1,
+      "industry": 5
+    },
+    "interiors_09671bd6c671": {
+      "id": "interiors_09671bd6c671",
+      "kind": "interiors",
+      "name": "04_01",
+      "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_01.png",
+      "level": 4,
+      "industry": 1
+    },
+    "interiors_3705cb1d7d76": {
+      "id": "interiors_3705cb1d7d76",
+      "kind": "interiors",
+      "name": "04_02",
+      "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_02.png",
+      "level": 4,
+      "industry": 2
+    },
+    "interiors_c029188aa7a5": {
+      "id": "interiors_c029188aa7a5",
+      "kind": "interiors",
+      "name": "04_03",
+      "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_03.png",
+      "level": 4,
+      "industry": 3
+    },
+    "interiors_0d07b6c49644": {
+      "id": "interiors_0d07b6c49644",
+      "kind": "interiors",
+      "name": "04_04",
+      "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_04.png",
+      "level": 4,
+      "industry": 4
+    },
+    "interiors_8f2a5daf3b78": {
+      "id": "interiors_8f2a5daf3b78",
+      "kind": "interiors",
+      "name": "04_05",
+      "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_05.png",
+      "level": 4,
+      "industry": 5
+    },
+    "interiors_0ada1f559451": {
+      "id": "interiors_0ada1f559451",
+      "kind": "interiors",
+      "name": "04_06",
+      "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_06.png",
+      "level": 4,
+      "industry": 6
+    },
+    "bike_7d49eec6add8": {
+      "id": "bike_7d49eec6add8",
+      "kind": "Bike",
+      "name": "2.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/2.xe/Chibi Eco Scooter Animation Sheet-3_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/2.xe/Chibi Eco Scooter Animation Sheet-3_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/2.xe/Chibi Eco Scooter Animation Sheet-3_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/2.xe/Chibi Eco Scooter Animation Sheet-3_r01_c03.png"
+      ]
+    },
+    "bike_d003f76aa821": {
+      "id": "bike_d003f76aa821",
+      "kind": "Bike",
+      "name": "4.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/4.xe/Chibi fisherman motorcycle sprite sheet-4_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/4.xe/Chibi fisherman motorcycle sprite sheet-4_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/4.xe/Chibi fisherman motorcycle sprite sheet-4_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/4.xe/Chibi fisherman motorcycle sprite sheet-4_r01_c03.png"
+      ]
+    },
+    "bike_6552dc3b3459": {
+      "id": "bike_6552dc3b3459",
+      "kind": "Bike",
+      "name": "5.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/5.xe/Chibi Forest Ranger Motorcycle Sprite Sheet-1_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/5.xe/Chibi Forest Ranger Motorcycle Sprite Sheet-1_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/5.xe/Chibi Forest Ranger Motorcycle Sprite Sheet-1_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/5.xe/Chibi Forest Ranger Motorcycle Sprite Sheet-1_r01_c03.png"
+      ]
+    },
+    "bike_2d08b31981a2": {
+      "id": "bike_2d08b31981a2",
+      "kind": "Bike",
+      "name": "8.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/8.xe/Chibi Mint Motorcycle Sprite Sheet-6_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/8.xe/Chibi Mint Motorcycle Sprite Sheet-6_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/8.xe/Chibi Mint Motorcycle Sprite Sheet-6_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/8.xe/Chibi Mint Motorcycle Sprite Sheet-6_r01_c03.png"
+      ]
+    },
+    "bike_272a82c83676": {
+      "id": "bike_272a82c83676",
+      "kind": "Bike",
+      "name": "9.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/9.xe/Chibi Rice Farmer Motorcycle Sprite Sheet-5_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/9.xe/Chibi Rice Farmer Motorcycle Sprite Sheet-5_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/9.xe/Chibi Rice Farmer Motorcycle Sprite Sheet-5_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/9.xe/Chibi Rice Farmer Motorcycle Sprite Sheet-5_r01_c03.png"
+      ]
+    },
+    "bike_b02238b8323e": {
+      "id": "bike_b02238b8323e",
+      "kind": "Bike",
+      "name": "15.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/15.xe/Farmer’s Chicken-Loaded Motorcycle Sprite Sheet-2_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/15.xe/Farmer’s Chicken-Loaded Motorcycle Sprite Sheet-2_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/15.xe/Farmer’s Chicken-Loaded Motorcycle Sprite Sheet-2_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/15.xe/Farmer’s Chicken-Loaded Motorcycle Sprite Sheet-2_r01_c03.png"
+      ]
+    },
+    "bike_06758d33c572": {
+      "id": "bike_06758d33c572",
+      "kind": "Bike",
+      "name": "16.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/16.xe/Mint green homecoming motorbike sprite sheet-1_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/16.xe/Mint green homecoming motorbike sprite sheet-1_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/16.xe/Mint green homecoming motorbike sprite sheet-1_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/16.xe/Mint green homecoming motorbike sprite sheet-1_r01_c03.png"
+      ]
+    },
+    "bike_fb2456f2d836": {
+      "id": "bike_fb2456f2d836",
+      "kind": "Bike",
+      "name": "18.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/18.xe/Nine-frame chibi milk delivery motorcycle-5_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/18.xe/Nine-frame chibi milk delivery motorcycle-5_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/18.xe/Nine-frame chibi milk delivery motorcycle-5_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/18.xe/Nine-frame chibi milk delivery motorcycle-5_r01_c03.png"
+      ]
+    },
+    "bike_fd8fd20e97a8": {
+      "id": "bike_fd8fd20e97a8",
+      "kind": "Bike",
+      "name": "19.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/19.xe/Nine-frame chibi seedling motorcycle sprite sheet-3_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/19.xe/Nine-frame chibi seedling motorcycle sprite sheet-3_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/19.xe/Nine-frame chibi seedling motorcycle sprite sheet-3_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/19.xe/Nine-frame chibi seedling motorcycle sprite sheet-3_r01_c03.png"
+      ]
+    },
+    "bike_85d3e3af0cc9": {
+      "id": "bike_85d3e3af0cc9",
+      "kind": "Bike",
+      "name": "24.xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/24.xe/Chibi coffee seller motorcycle sprite sheet-4_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/24.xe/Chibi coffee seller motorcycle sprite sheet-4_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/24.xe/Chibi coffee seller motorcycle sprite sheet-4_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/24.xe/Chibi coffee seller motorcycle sprite sheet-4_r01_c03.png"
+      ]
+    },
+    "bike_1d0a01f78c28": {
+      "id": "bike_1d0a01f78c28",
+      "kind": "Bike",
+      "name": "bike_1",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_1/bike_1_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_1/bike_1_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_1/bike_1_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_1/bike_1_top.png"
+      ]
+    },
+    "bike_0c3b322d4911": {
+      "id": "bike_0c3b322d4911",
+      "kind": "Bike",
+      "name": "bike_2",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_2/bike_2_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_2/bike_2_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_2/bike_2_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_2/bike_2_top.png"
+      ]
+    },
+    "bike_89da60dfbac7": {
+      "id": "bike_89da60dfbac7",
+      "kind": "Bike",
+      "name": "bike_3",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_3/bike_3_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_3/bike_3_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_3/bike_3_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_3/bike_3_top.png"
+      ]
+    },
+    "bike_d3fa640c8a80": {
+      "id": "bike_d3fa640c8a80",
+      "kind": "Bike",
+      "name": "bike_4",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_4/bike_4_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_4/bike_4_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_4/bike_4_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_4/bike_4_top.png"
+      ]
+    },
+    "bike_48db09fef542": {
+      "id": "bike_48db09fef542",
+      "kind": "Bike",
+      "name": "bike_5",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_5/bike_5_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_5/bike_5_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_5/bike_5_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_5/bike_5_top.png"
+      ]
+    },
+    "bike_2e6a3fc77e7e": {
+      "id": "bike_2e6a3fc77e7e",
+      "kind": "Bike",
+      "name": "bike_6",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_6/bike_6_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_6/bike_6_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_6/bike_6_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_6/bike_6_top.png"
+      ]
+    },
+    "bike_7fa6fbe37258": {
+      "id": "bike_7fa6fbe37258",
+      "kind": "Bike",
+      "name": "bike_7",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_7/bike_7_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_7/bike_7_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_7/bike_7_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_7/bike_7_top.png"
+      ]
+    },
+    "bike_7b9fbfa06f6b": {
+      "id": "bike_7b9fbfa06f6b",
+      "kind": "Bike",
+      "name": "bike_8",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_8/bike_8_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_8/bike_8_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_8/bike_8_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_8/bike_8_top.png"
+      ]
+    },
+    "bike_7dd48252c773": {
+      "id": "bike_7dd48252c773",
+      "kind": "Bike",
+      "name": "bike_9",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_9/bike_9_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_9/bike_9_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_9/bike_9_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_9/bike_9_top.png"
+      ]
+    },
+    "bike_66500c3cce54": {
+      "id": "bike_66500c3cce54",
+      "kind": "Bike",
+      "name": "bike_10",
+      "path": "Asset/Sprites/Vehicles/Bikes/bike_10/bike_10_down.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/bike_10/bike_10_down.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_10/bike_10_right.png",
+        "Asset/Sprites/Vehicles/Bikes/bike_10/bike_10_top.png"
+      ]
+    },
+    "bike_7ea466a0b308": {
+      "id": "bike_7ea466a0b308",
+      "kind": "Bike",
+      "name": "xe",
+      "path": "Asset/Sprites/Vehicles/Bikes/xe/Chibi Bánh Mì Vendor Motorcycle Sprite Sheet-2_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Bikes/xe/Chibi Bánh Mì Vendor Motorcycle Sprite Sheet-2_r01_c01.png",
+        "Asset/Sprites/Vehicles/Bikes/xe/Chibi Bánh Mì Vendor Motorcycle Sprite Sheet-2_r01_c02.png",
+        "Asset/Sprites/Vehicles/Bikes/xe/Chibi Bánh Mì Vendor Motorcycle Sprite Sheet-2_r01_c03.png"
+      ]
+    },
+    "car_ab45c3afa60a": {
+      "id": "car_ab45c3afa60a",
+      "kind": "Car",
+      "name": "1.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/1.xe/Chibi country bus sprite sheet-10_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/1.xe/Chibi country bus sprite sheet-10_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/1.xe/Chibi country bus sprite sheet-10_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/1.xe/Chibi country bus sprite sheet-10_r01_c03.png"
+      ]
+    },
+    "car_5e8d4a192c7e": {
+      "id": "car_5e8d4a192c7e",
+      "kind": "Car",
+      "name": "3.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/3.xe/Chibi Fire Truck Sprite Sheet-15_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/3.xe/Chibi Fire Truck Sprite Sheet-15_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/3.xe/Chibi Fire Truck Sprite Sheet-15_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/3.xe/Chibi Fire Truck Sprite Sheet-15_r01_c03.png"
+      ]
+    },
+    "car_def6c75346a7": {
+      "id": "car_def6c75346a7",
+      "kind": "Car",
+      "name": "6.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/6.xe/Chibi Green Angkot Sprite Sheet-9_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/6.xe/Chibi Green Angkot Sprite Sheet-9_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/6.xe/Chibi Green Angkot Sprite Sheet-9_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/6.xe/Chibi Green Angkot Sprite Sheet-9_r01_c03.png"
+      ]
+    },
+    "car_03e64d0b0a53": {
+      "id": "car_03e64d0b0a53",
+      "kind": "Car",
+      "name": "7.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/7.xe/Chibi Green Vegetable Truck Sprite Sheet-7_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/7.xe/Chibi Green Vegetable Truck Sprite Sheet-7_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/7.xe/Chibi Green Vegetable Truck Sprite Sheet-7_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/7.xe/Chibi Green Vegetable Truck Sprite Sheet-7_r01_c03.png"
+      ]
+    },
+    "car_30481a2a397f": {
+      "id": "car_30481a2a397f",
+      "kind": "Car",
+      "name": "10.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/10.xe/Chibi Vietnamese electric micro taxi sprite sheet-5_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/10.xe/Chibi Vietnamese electric micro taxi sprite sheet-5_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/10.xe/Chibi Vietnamese electric micro taxi sprite sheet-5_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/10.xe/Chibi Vietnamese electric micro taxi sprite sheet-5_r01_c03.png"
+      ]
+    },
+    "car_d3206f648686": {
+      "id": "car_d3206f648686",
+      "kind": "Car",
+      "name": "11.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/11.xe/Chibi Vietnamese minibus sprite sheet-4_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/11.xe/Chibi Vietnamese minibus sprite sheet-4_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/11.xe/Chibi Vietnamese minibus sprite sheet-4_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/11.xe/Chibi Vietnamese minibus sprite sheet-4_r01_c03.png"
+      ]
+    },
+    "car_af728eceab4d": {
+      "id": "car_af728eceab4d",
+      "kind": "Car",
+      "name": "12.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/12.xe/Chibi Vietnamese police sedan sprite sheet-13_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/12.xe/Chibi Vietnamese police sedan sprite sheet-13_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/12.xe/Chibi Vietnamese police sedan sprite sheet-13_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/12.xe/Chibi Vietnamese police sedan sprite sheet-13_r01_c03.png"
+      ]
+    },
+    "car_5c4ad90bb57a": {
+      "id": "car_5c4ad90bb57a",
+      "kind": "Car",
+      "name": "13.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/13.xe/Colorful Filipino jeepney sprite sheet-6_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/13.xe/Colorful Filipino jeepney sprite sheet-6_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/13.xe/Colorful Filipino jeepney sprite sheet-6_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/13.xe/Colorful Filipino jeepney sprite sheet-6_r01_c03.png"
+      ]
+    },
+    "car_1dec38e0989c": {
+      "id": "car_1dec38e0989c",
+      "kind": "Car",
+      "name": "14.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/14.xe/Cozy chibi family SUV sprite sheet-2_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/14.xe/Cozy chibi family SUV sprite sheet-2_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/14.xe/Cozy chibi family SUV sprite sheet-2_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/14.xe/Cozy chibi family SUV sprite sheet-2_r01_c03.png"
+      ]
+    },
+    "car_6fb616515492": {
+      "id": "car_6fb616515492",
+      "kind": "Car",
+      "name": "17.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/17.xe/Nine Black Taxis, Clean Roofs-16_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/17.xe/Nine Black Taxis, Clean Roofs-16_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/17.xe/Nine Black Taxis, Clean Roofs-16_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/17.xe/Nine Black Taxis, Clean Roofs-16_r01_c03.png"
+      ]
+    },
+    "car_d3da2df0e669": {
+      "id": "car_d3da2df0e669",
+      "kind": "Car",
+      "name": "20.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/20.xe/Nine-view chibi ambulance sprite sheet-12_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/20.xe/Nine-view chibi ambulance sprite sheet-12_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/20.xe/Nine-view chibi ambulance sprite sheet-12_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/20.xe/Nine-view chibi ambulance sprite sheet-12_r01_c03.png"
+      ]
+    },
+    "car_6efc8a3fa285": {
+      "id": "car_6efc8a3fa285",
+      "kind": "Car",
+      "name": "21.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/21.xe/Pastel chibi coffee van sprite sheet-11_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/21.xe/Pastel chibi coffee van sprite sheet-11_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/21.xe/Pastel chibi coffee van sprite sheet-11_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/21.xe/Pastel chibi coffee van sprite sheet-11_r01_c03.png"
+      ]
+    },
+    "car_78886a538d7a": {
+      "id": "car_78886a538d7a",
+      "kind": "Car",
+      "name": "22.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/22.xe/Retro black taxi sprite sheet-1_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/22.xe/Retro black taxi sprite sheet-1_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/22.xe/Retro black taxi sprite sheet-1_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/22.xe/Retro black taxi sprite sheet-1_r01_c03.png"
+      ]
+    },
+    "car_778c07fc103b": {
+      "id": "car_778c07fc103b",
+      "kind": "Car",
+      "name": "23.xe",
+      "path": "Asset/Sprites/Vehicles/Cars/23.xe/Rust Orange Country Pickup Sprite Sheet-8_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/23.xe/Rust Orange Country Pickup Sprite Sheet-8_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/23.xe/Rust Orange Country Pickup Sprite Sheet-8_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/23.xe/Rust Orange Country Pickup Sprite Sheet-8_r01_c03.png"
+      ]
+    },
+    "car_c35159f700f5": {
+      "id": "car_c35159f700f5",
+      "kind": "Car",
+      "name": "xe1",
+      "path": "Asset/Sprites/Vehicles/Cars/xe1/Canary Yellow Chibi Dump Truck Sprite Sheet-14_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/xe1/Canary Yellow Chibi Dump Truck Sprite Sheet-14_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/xe1/Canary Yellow Chibi Dump Truck Sprite Sheet-14_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/xe1/Canary Yellow Chibi Dump Truck Sprite Sheet-14_r01_c03.png"
+      ]
+    },
+    "car_a5fc4d53698f": {
+      "id": "car_a5fc4d53698f",
+      "kind": "Car",
+      "name": "xe3",
+      "path": "Asset/Sprites/Vehicles/Cars/xe3/Cherry-red Thai songthaew sprite sheet-3_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Vehicles/Cars/xe3/Cherry-red Thai songthaew sprite sheet-3_r01_c01.png",
+        "Asset/Sprites/Vehicles/Cars/xe3/Cherry-red Thai songthaew sprite sheet-3_r01_c02.png",
+        "Asset/Sprites/Vehicles/Cars/xe3/Cherry-red Thai songthaew sprite sheet-3_r01_c03.png"
+      ]
+    },
+    "pedestrian_729aec3ec04c": {
+      "id": "pedestrian_729aec3ec04c",
+      "kind": "Pedestrian",
+      "name": "1.nguoi",
+      "path": "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r01_c01.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r01_c02.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r01_c03.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r02_c01.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r02_c02.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r02_c03.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r03_c01.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r03_c02.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r03_c03.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r04_c01.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r04_c02.png",
+        "Asset/Sprites/Pedestrians/1.nguoi/Chibi Vietnamese Barista Walk Cycle-10_r04_c03.png"
+      ]
+    },
+    "pedestrian_87cba7ac638d": {
+      "id": "pedestrian_87cba7ac638d",
+      "kind": "Pedestrian",
+      "name": "2.nguoi",
+      "path": "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r01_c01.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r01_c02.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r01_c03.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r02_c01.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r02_c02.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r02_c03.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r03_c01.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r03_c02.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r03_c03.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r04_c01.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r04_c02.png",
+        "Asset/Sprites/Pedestrians/2.nguoi/Chibi Vietnamese Farmer Walk Cycle-1_r04_c03.png"
+      ]
+    },
+    "pedestrian_acb3485cf1ad": {
+      "id": "pedestrian_acb3485cf1ad",
+      "kind": "Pedestrian",
+      "name": "3.nguoi",
+      "path": "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r01_c01.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r01_c02.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r01_c03.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r02_c01.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r02_c02.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r02_c03.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r03_c01.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r03_c02.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r03_c03.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r04_c01.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r04_c02.png",
+        "Asset/Sprites/Pedestrians/3.nguoi/Chibi Vietnamese Grandpa Walk Cycle-8_r04_c03.png"
+      ]
+    },
+    "pedestrian_276948bffcae": {
+      "id": "pedestrian_276948bffcae",
+      "kind": "Pedestrian",
+      "name": "4.nguoi",
+      "path": "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r01_c01.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r01_c02.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r01_c03.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r02_c01.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r02_c02.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r02_c03.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r03_c01.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r03_c02.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r03_c03.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r04_c01.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r04_c02.png",
+        "Asset/Sprites/Pedestrians/4.nguoi/Chibi Vietnamese Mechanic Walk Cycle-9_r04_c03.png"
+      ]
+    },
+    "pedestrian_da66a1782f6c": {
+      "id": "pedestrian_da66a1782f6c",
+      "kind": "Pedestrian",
+      "name": "5.nguoi",
+      "path": "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r01_c01.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r01_c02.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r01_c03.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r02_c01.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r02_c02.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r02_c03.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r03_c01.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r03_c02.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r03_c03.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r04_c01.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r04_c02.png",
+        "Asset/Sprites/Pedestrians/5.nguoi/Chibi village doctor walk cycle-7_r04_c03.png"
+      ]
+    },
+    "pedestrian_e9a3d7076947": {
+      "id": "pedestrian_e9a3d7076947",
+      "kind": "Pedestrian",
+      "name": "6.nguoi",
+      "path": "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r01_c01.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r01_c02.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r01_c03.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r02_c01.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r02_c02.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r02_c03.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r03_c01.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r03_c02.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r03_c03.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r04_c01.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r04_c02.png",
+        "Asset/Sprites/Pedestrians/6.nguoi/Chibi village officer 12-frame walk cycle-11_r04_c03.png"
+      ]
+    },
+    "pedestrian_e08526db85e7": {
+      "id": "pedestrian_e08526db85e7",
+      "kind": "Pedestrian",
+      "name": "7.nguoi",
+      "path": "Asset/Sprites/Pedestrians/7.nguoi/1.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/7.nguoi/1.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/2.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/3.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/4.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/5.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/6.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/7.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/8.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/9.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/10.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/11.png",
+        "Asset/Sprites/Pedestrians/7.nguoi/12.png"
+      ]
+    },
+    "pedestrian_febe7372ba28": {
+      "id": "pedestrian_febe7372ba28",
+      "kind": "Pedestrian",
+      "name": "8.nguoi",
+      "path": "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r01_c01.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r01_c02.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r01_c03.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r02_c01.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r02_c02.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r02_c03.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r03_c01.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r03_c02.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r03_c03.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r04_c01.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r04_c02.png",
+        "Asset/Sprites/Pedestrians/8.nguoi/Vietnamese chibi builder walking sprite sheet-2_r04_c03.png"
+      ]
+    },
+    "pedestrian_492eea7f2d2a": {
+      "id": "pedestrian_492eea7f2d2a",
+      "kind": "Pedestrian",
+      "name": "9.nguoi",
+      "path": "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r01_c01.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r01_c02.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r01_c03.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r02_c01.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r02_c02.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r02_c03.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r03_c01.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r03_c02.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r03_c03.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r04_c01.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r04_c02.png",
+        "Asset/Sprites/Pedestrians/9.nguoi/Vietnamese Chibi Courier Walking Cycle-6_r04_c03.png"
+      ]
+    },
+    "pedestrian_91e48c97dada": {
+      "id": "pedestrian_91e48c97dada",
+      "kind": "Pedestrian",
+      "name": "10.nguoi",
+      "path": "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r01_c01.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r01_c02.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r01_c03.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r02_c01.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r02_c02.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r02_c03.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r03_c01.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r03_c02.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r03_c03.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r04_c01.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r04_c02.png",
+        "Asset/Sprites/Pedestrians/10.nguoi/Vietnamese chibi tourist walking cycle-5_r04_c03.png"
+      ]
+    },
+    "pedestrian_fefd9014d150": {
+      "id": "pedestrian_fefd9014d150",
+      "kind": "Pedestrian",
+      "name": "11.nguoi",
+      "path": "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r01_c01.png",
+      "files": [
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r01_c01.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r01_c02.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r01_c03.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r02_c01.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r02_c02.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r02_c03.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r03_c01.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r03_c02.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r03_c03.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r04_c01.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r04_c02.png",
+        "Asset/Sprites/Pedestrians/11.nguoi/Vietnamese schoolgirl walking cycle sprite sheet-4_r04_c03.png"
+      ]
+    },
+    "traffic_8c62839c214b": {
+      "id": "traffic_8c62839c214b",
+      "kind": "Traffic",
+      "name": "traffic_light_green",
+      "path": "Asset/Sprites/Traffic/level4/traffic_light_green.png",
+      "level": 4
+    },
+    "traffic_4c8327b0636a": {
+      "id": "traffic_4c8327b0636a",
+      "kind": "Traffic",
+      "name": "traffic_light_red",
+      "path": "Asset/Sprites/Traffic/level4/traffic_light_red.png",
+      "level": 4
+    },
+    "traffic_d91a54aeab73": {
+      "id": "traffic_d91a54aeab73",
+      "kind": "Traffic",
+      "name": "traffic_light_yellow",
+      "path": "Asset/Sprites/Traffic/level4/traffic_light_yellow.png",
+      "level": 4
+    }
+  },
+  "decoFrames": {},
+  "vehicleFrames": {},
+  "pedestrianFrames": {},
+  "assetSortY": {
+    "Deco/Trees/tree_01": 1
+  },
+  "decoLights": {},
+  "decoMesh": {
+    "Deco/Trees/tree_01": {
+      "enabled": true,
+      "grid": 5,
+      "points": [
+        {
+          "id": "canopy_left",
+          "x": 0.28,
+          "y": 0.3,
+          "radius": 4.3,
+          "influence": 28,
+          "speed": 0.8,
+          "randomness": 0.86
+        },
+        {
+          "id": "canopy_top",
+          "x": 0.52,
+          "y": 0.19,
+          "radius": 3.7,
+          "influence": 27,
+          "speed": 1.15,
+          "randomness": 0.92
+        },
+        {
+          "id": "canopy_right",
+          "x": 0.77,
+          "y": 0.37,
+          "radius": 4.5,
+          "influence": 26,
+          "speed": 0.95,
+          "randomness": 0.88
+        }
+      ]
+    }
+  },
+  "houseConfigs": {
+    "house_01": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_02": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_03": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_04": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_05": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_06": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_07": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_08": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_09": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_10": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_11": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_12": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_13": {
+      "rect": {
+        "x": 103.00002113963134,
+        "y": 261.9210913344285,
+        "width": 309.8026578139024,
+        "height": 221.01316919537427
+      },
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": false,
+        "x": 10,
+        "y": 100,
+        "width": 80,
+        "height": 13,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "house_14": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_15": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_04_01": {
+      "rect": {
+        "x": 43.9,
+        "y": 126.5,
+        "width": 205.1,
+        "height": 86.6
+      },
+      "imageWidth": 293,
+      "imageHeight": 222,
+      "calibrated": false
+    },
+    "house_04_02": {
+      "rect": {
+        "x": 42.6,
+        "y": 161.3,
+        "width": 198.8,
+        "height": 110.4
+      },
+      "imageWidth": 284,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "house_04_03": {
+      "rect": {
+        "x": 43.9,
+        "y": 163,
+        "width": 205.1,
+        "height": 111.5
+      },
+      "imageWidth": 293,
+      "imageHeight": 286,
+      "calibrated": false
+    },
+    "house_04_04": {
+      "rect": {
+        "x": 42,
+        "y": 154.5,
+        "width": 196,
+        "height": 105.7
+      },
+      "imageWidth": 280,
+      "imageHeight": 271,
+      "calibrated": false
+    },
+    "house_04_05": {
+      "rect": {
+        "x": 41.7,
+        "y": 157.3,
+        "width": 194.6,
+        "height": 107.6
+      },
+      "imageWidth": 278,
+      "imageHeight": 276,
+      "calibrated": false
+    },
+    "house_04_06": {
+      "rect": {
+        "x": 43.5,
+        "y": 155.6,
+        "width": 203,
+        "height": 106.5
+      },
+      "imageWidth": 290,
+      "imageHeight": 273,
+      "calibrated": false
+    }
+  },
+  "shadowSettings": {
+    "sunX": 0.2,
+    "sunY": 0.18,
+    "alpha": 0.34,
+    "blur": 2,
+    "length": 1.15,
+    "pivot": 0.28,
+    "inset": 0.12,
+    "debug": false,
+    "sunWorldX": -158.14286499023436,
+    "sunWorldY": -111.36000976562501
+  },
+  "constructionSettings": {
+    "widthPercent": 110,
+    "offsetY": 30,
+    "randomHouseOnBuild": false
+  },
+  "fixedInteriorIndustryCount": 35,
+  "groundShadows": {},
+  "updatedAt": "2026-11-22T05:25:30.794Z"
+}

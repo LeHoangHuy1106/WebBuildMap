@@ -23,7 +23,7 @@ function restoreAllDecorations(rows){
   const tx=Number(row.tileX),ty=Number(row.tileY),w=Number(row.width),h=Number(row.height);
   if(!Number.isInteger(tx)||!Number.isInteger(ty)||!map.has(key(tx,ty))||!Number.isFinite(w)||!Number.isFinite(h)||w<2||h<2)continue;
   if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(String(row.group||''))||!String(row.assetId||''))continue;
-  const item={id:String(row.id||decoNewId()),tileX:tx,tileY:ty,x:Number(row.x)||0,y:Number(row.y)||0,width:Math.min(2500,w),height:Math.min(2500,h),group:row.group,assetId:String(row.assetId),rotation:safeRotation(row.rotation||0)};
+  const item={id:String(row.id||decoNewId()),tileX:tx,tileY:ty,x:Number(row.x)||0,y:Number(row.y)||0,width:Math.min(2500,w),height:Math.min(2500,h),group:row.group,assetId:String(row.assetId),rotation:safeRotation(row.rotation||0),variantPath:row.variantPath||null};
   const k=key(tx,ty);if(!decoObjects.has(k))decoObjects.set(k,[]);decoObjects.get(k).push(item);
  }requestDraw();
 }
@@ -31,22 +31,31 @@ function decoDataFile(){return{format:'tnvq-decorations',schemaVersion:1,tileSiz
 function saveDecorationsLocal(){try{localStorage.setItem(DECO_STORAGE,JSON.stringify(decoDataFile()))}catch(err){console.warn('Deco save error:',err)}}
 function refreshDecoManifest(){
  if(typeof mergeDecoLightManifest==='function')mergeDecoLightManifest();
+ if(typeof meshMergeManifest==='function')meshMergeManifest();
  // Clear obsolete blob URLs on scan: Image instances belonging to removed paths must be rebuilt.
  decoImageCache.clear();
  for(const list of Object.values(ASSET_MANIFEST.decoGroups||{}))for(const row of list){
-  if(!row.path)continue;const im=new Image();im.onload=()=>{requestDraw();if(!$('decoModal').hidden)drawDecoPreview()};
-  im.onerror=()=>console.warn('Missing Deco PNG',row.group,row.id,row.path);im.src=row.path;decoImageCache.set(row.path,im);
+  for(const frame of (row.frames?.length?row.frames:[{path:row.path}])){if(!frame.path)continue;const im=new Image();im.onload=()=>{requestDraw();if(!$('decoModal').hidden)drawDecoPreview()};
+  im.onerror=()=>console.warn('Missing Deco PNG',row.group,row.id,frame.path);im.src=frame.path;decoImageCache.set(frame.path,im);}
  }
  if(!$('decoModal').hidden){updateDecoGroupOptions();renderDecoAssets();drawDecoPreview()}
  requestDraw();
 }
 function decoAsset(group,id){return(ASSET_MANIFEST.decoGroups?.[group]||[]).find(a=>a.id===id)}
-function decoImage(item){const a=decoAsset(item.group,item.assetId);return a&&decoImageCache.get(a.path)}
-// Sort point comes ONLY from Asset Settings; (X=0) means the image horizontal center.
-function decoSortPoint(group,id){return{x:.5,y:assetSortY('Deco/'+group+'/'+id,1)};}
+function decoImage(item){const a=decoAsset(item.group,item.assetId);return decoImageCache.get(item.variantPath||(a&&a.path))}
+// v33: Sort point follows the actual placed sprite's assigned Level, not the map Level.
+// Each Deco asset has independent Sort Y keys .../Level_1 through .../Level_5.
+// Legacy asset-level Sort Y remains the fallback for old maps and unsorted frames.
+function decoSortPoint(group,id,variantPath){
+ const asset=decoAsset(group,id);
+ const frame=(asset?.frames||[]).find(f=>f.path===variantPath||f.sourcePath===variantPath);
+ const shared='Deco/'+group+'/'+id,defaultValue=assetSortY(shared,1);
+ const level=Number(frame?.level);
+ return{x:.5,y:Number.isInteger(level)&&level>=1&&level<=5?assetSortY(shared+'/Level_'+level,defaultValue):defaultValue};
+}
 function decoSortWorldPosition(item){
  const wy=(item.tileY+.5)*TS+item.y;
- const point=decoSortPoint(item.group,item.assetId);
+ const point=decoSortPoint(item.group,item.assetId,item.variantPath);
  const angle=(item.rotation||0)*Math.PI/180,dy=(point.y-1)*item.height;
  // X is always centered; rotated sprites use the transformed Y offset.
  return{y:wy+Math.cos(angle)*dy};
@@ -59,7 +68,8 @@ function decoSceneItems(){
    if(s.x+sizeW<-100||s.x-sizeW>vw+100||s.y+sizeH<0||s.y-sizeH>vh+100)continue;
    const sortPos=decoSortWorldPosition(item);
    out.push({worldY:sortPos.y,worldX:wx,worldYAnchor:sortPos.y,image:im,castsShadow:true,
-    draw(){ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.translate(s.x,s.y);ctx.rotate((item.rotation||0)*Math.PI/180);ctx.drawImage(im,-sizeW/2,-sizeH,sizeW,sizeH);ctx.restore()},
+    draw(){ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.translate(s.x,s.y);ctx.rotate((item.rotation||0)*Math.PI/180);if(typeof meshDrawDeco==='function')meshDrawDeco(ctx,im,item,sizeW,sizeH);else ctx.drawImage(im,-sizeW/2,-sizeH,sizeW,sizeH);ctx.restore()},
+    drawGroundShadow(c){if(typeof wm38PaintGround==='function')wm38PaintGround(c,s.x,s.y,sizeW,sizeH,wm38DecoGround(item))},
     drawShadow(){castFullSpriteShadow(im,wx,wy,sizeW,sizeH,.5,1,false,.66)}
    });
   }
@@ -69,6 +79,7 @@ function drawStaticWorldObjects(){
  const objects=[];
  if(typeof constructionSceneItems==='function')objects.push(...constructionSceneItems());
  objects.push(...decoSceneItems());objects.sort((a,b)=>a.worldY-b.worldY);
+ for(const item of objects)if(typeof item.drawGroundShadow==='function')item.drawGroundShadow(ctx);
  for(const item of objects)item.draw(ctx);
 }
 function renderDecoAssetBrowser(target){
@@ -95,18 +106,26 @@ function decoCurrent(){return decoDraft.find(o=>o.id===decoSelectedId)}
 function updateDecoGroupOptions(){
  const sel=$('decoGroup'),prev=sel.value,groups=Object.keys(ASSET_MANIFEST.decoGroups||{}).sort();
  sel.replaceChildren();if(!groups.length){sel.add(new Option('Chưa có nhóm', ''));return}
+ sel.add(new Option('All · Tất cả nhóm','all'));
  for(const group of groups)sel.add(new Option(group+' · '+ASSET_MANIFEST.decoGroups[group].length,group));
- sel.value=groups.includes(prev)?prev:groups[0];
+ sel.value=groups.includes(prev)?prev:'all';
 }
 function renderDecoAssets(){
- const parent=$('decoSpriteList');parent.replaceChildren();const list=ASSET_MANIFEST.decoGroups?.[$('decoGroup').value]||[];
+ const parent=$('decoSpriteList');parent.replaceChildren();
+ const chosen=$('decoGroup').value;
+ const list=chosen==='all'?Object.values(ASSET_MANIFEST.decoGroups||{}).flat():ASSET_MANIFEST.decoGroups?.[chosen]||[];
+ const filter=$('wm29DecoFilter')?.value||'all';
  if(!list.length){const hint=document.createElement('small');hint.textContent='Nhóm rỗng. Thêm PNG rồi quét lại thư mục Sprites.';parent.append(hint)}
- for(const a of list){const button=document.createElement('button');button.type='button';button.className='deco-sprite';button.title='Thêm '+a.id+' vào ô';const img=document.createElement('img');img.src=a.path;const label=document.createElement('small');label.textContent=a.id;button.append(img,label);button.onclick=()=>addDecoFromAsset(a);parent.append(button)}
+ for(const asset of list)for(const frame of (asset.frames?.length?asset.frames:[{path:asset.path,level:null}])){
+  if(filter!=='all'&&String(frame.level)!==filter)continue;
+  const a={...asset,path:frame.path};const button=document.createElement('button');button.type='button';button.className='deco-sprite';button.title='Thêm '+a.id+' / L'+(frame.level||'?')+' vào ô';
+  const img=document.createElement('img');img.src=a.path;const label=document.createElement('small');label.textContent=a.id+' · '+(frame.level?'L'+frame.level:'Chưa gán');button.append(img,label);button.onclick=()=>addDecoFromAsset(a);parent.append(button);
+ }
 }
 function addDecoFromAsset(a){
  if(!decoEditingCell)return;const im=decoImageCache.get(a.path),iw=im?.naturalWidth||64,ih=im?.naturalHeight||64;
  const w=Math.round(Math.min(84,iw)),h=Math.max(2,Math.round(w*ih/iw));
- const item={id:decoNewId(),tileX:decoEditingCell.x,tileY:decoEditingCell.y,x:0,y:0,width:w,height:h,rotation:0,group:a.group,assetId:a.id};
+ const item={id:decoNewId(),tileX:decoEditingCell.x,tileY:decoEditingCell.y,x:0,y:0,width:w,height:h,rotation:0,group:a.group,assetId:a.id,variantPath:a.path};
  decoDraft.push(item);decoSelectedId=item.id;refreshDecoObjectList();drawDecoPreview();
 }
 function refreshDecoObjectList(){
@@ -146,11 +165,12 @@ function drawDecoPreview(){
  const building=constructionObjects.get(key(cell.x,cell.y));
  if(building){const pos=constructionPlacement(building);if(pos){
   const lx=x+(pos.left-cell.x*TS)*scale,ty=y+(pos.top-cell.y*TS)*scale;
-  layers.push({sortY:pos.worldY+(assetSortY(`Constructions/Level_${building.level}/Houses/${building.houseId}`,1)-1)*pos.height,draw:()=>drawConstructionComposite(c,building,lx,ty,pos.width*scale,pos.height*scale,!shopIsOpen())});
+  layers.push({sortY:pos.worldY+(assetSortY(wm45HouseSortKey(building.houseId,building.level),1)-1)*pos.height,draw:()=>{const bw=pos.width*scale,bh=pos.height*scale;if(typeof wm38PaintGround==='function')wm38PaintGround(c,lx+bw/2,ty+bh,bw,bh,houseRects.get(building.houseId)?.groundShadow);drawConstructionComposite(c,building,lx,ty,bw,bh,!shopIsOpen())}});
  }}
  for(const item of decoDraft){const im=decoImage(item);if(!im?.naturalWidth)continue;
   const geom=decoGeometry(item);
   layers.push({sortY:decoSortWorldPosition(item).y,draw:()=>{
+   if(typeof wm38PaintGround==='function')wm38PaintGround(c,geom.ax,geom.ay,geom.w,geom.h,wm38DecoGround(item));
    c.save();c.imageSmoothingEnabled=true;c.translate(geom.ax,geom.ay);c.rotate((item.rotation||0)*Math.PI/180);
    c.drawImage(im,-geom.w/2,-geom.h,geom.w,geom.h);c.restore();
   }});
@@ -229,6 +249,7 @@ function initDecoEditor(){
  $('closeTileActions').onclick=()=>{$('tileActionModal').hidden=true};
  $('decoClose').onclick=$('decoCancel').onclick=closeDecoEditor;$('decoSave').onclick=commitDecoEditor;
  $('decoGroup').onchange=renderDecoAssets;
+ if($('wm29DecoFilter'))$('wm29DecoFilter').onchange=renderDecoAssets;
  $('decoObjectList').onchange=e=>{decoSelectedId=e.target.value;refreshDecoObjectList();drawDecoPreview()};
  for(const id of ['decoX','decoY','decoWidth','decoHeight','decoRotation'])$(id).addEventListener('change',()=>changeDecoField(id));
  $('decoRemove').onclick=()=>{decoDraft=decoDraft.filter(o=>o.id!==decoSelectedId);decoSelectedId=decoDraft.at(-1)?.id||null;refreshDecoObjectList();drawDecoPreview()};
@@ -241,7 +262,7 @@ function initDecoEditor(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('decoModal').hidden)closeDecoEditor();else if(!$('tileActionModal').hidden)$('tileActionModal').hidden=true}});
  const label=document.querySelector('label.deco-import');label.style.cssText='border:1px solid #b7cbd3;background:#ebf1f7;color:#34465b;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700';
  // A discoverable JSON export/import control also lives in the map inspector.
- const inspector=document.querySelector('.map-edit-inspector');if(inspector){const box=document.createElement('div');box.className='ins-card';box.innerHTML='<div class="ins-title">🌳 Trang trí trên Tile</div><p class="note">Chọn công cụ 🌳 Trang trí rồi click bất kỳ tile đã đặt. Các object gắn với ô, xóa ô sẽ xóa cả Deco.</p><button id="decoExportInspector" class="btn">⇩ Xuất decorations.json</button> <label id="decoImportInspectorLabel" class="btn" style="display:inline-block;cursor:pointer">⇧ Nhập JSON<input id="decoImportInspector" type="file" accept=".json" hidden></label>';inspector.append(box);$('decoExportInspector').onclick=exportDecoFile;$('decoImportInspector').onchange=importDecoFile}
+ const inspector=document.querySelector('.map-edit-inspector');if(inspector){const box=document.createElement('div');box.className='ins-card';box.innerHTML='<div class="ins-title">🌳 Trang trí trên Tile</div><p class="note">Chọn công cụ 🌳 Trang trí rồi click bất kỳ tile đã đặt. Các object gắn với ô, xóa ô sẽ xóa cả Deco.</p><button id="decoExportInspector" class="btn" hidden>⇩ Xuất decorations.json</button> <label id="decoImportInspectorLabel" class="btn" hidden style="display:inline-block;cursor:pointer">⇧ Nhập JSON<input id="decoImportInspector" type="file" accept=".json" hidden></label>';inspector.append(box);$('decoExportInspector').onclick=exportDecoFile;$('decoImportInspector').onchange=importDecoFile}
  requestDraw();
 }
 initDecoEditor();

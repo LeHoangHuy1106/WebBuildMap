@@ -1,21 +1,36 @@
 """Scan Asset/Sprites into asset_manifest.json and asset_manifest.js.
 
 Usage: python scan_assets.py
-Bikes must have exactly bike_N_top.png, bike_N_right.png and bike_N_down.png.
+Bikes: exactly 3 PNG of any filename in each vehicle folder; manual down/right/top mapping.
+Pedestrians: arbitrary number of PNG frames per direction, manual grouping supported.
+Deco: Group/Asset/*.png, independent per-frame level assignment in Data/Asset_setup.json.
 Right is the base horizontal facing; runtime flips it for left.
 """
 from __future__ import annotations
 import json
 import math
 import re
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ASSET = ROOT / 'Asset' / 'Sprites'
+DATA = ROOT / 'Data'
+try:
+    ASSET_SETUP = json.loads((DATA / 'Asset_setup.json').read_text(encoding='utf-8'))
+except (OSError, ValueError, TypeError):
+    ASSET_SETUP = {}
+
+def stable_id(kind: str, path: str) -> str:
+    return kind.lower() + '_' + hashlib.sha1(path.lower().encode('utf-8')).hexdigest()[:12]
+
+def natural_key(path):
+    return [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', str(path))]
+
 
 
 def rel(path: Path) -> str:
-    return path.relative_to(ROOT).as_posix()
+    return path.relative_to(ROOT).as_posix().replace('%','%25').replace('#','%23').replace('?','%3F')
 
 
 def scan() -> dict:
@@ -26,55 +41,83 @@ def scan() -> dict:
         'pedestrians': [],
         'invalidPedestrians': [],
         'invalidBikes': [],
+        'invalidCars': [],
         'roads': {str(i): [] for i in range(1, 6)},
         'deco': {str(i): [] for i in range(1, 6)},
         'decoGroups': {},
         'decoSortPoints': {},  # legacy v24 fallback only
         'decoLights': {},  # v27: asset-level nighttime lighting
+        'decoMesh': {},  # v28: shared per-asset deformation control points
         'assetSortY': {},  # single Y-only point for each shared sprite asset
         'constructions': {str(i): [] for i in range(1, 6)},
         'trafficLights': {},
         'constructionAssets': {'houses': [], 'interiors': [], 'doors': []},
         'houseConfigs': {},
     }
+    # v29: load EVERY valid folder, independent of PNG names. The owner can remap
+    # images to down/right/top and change pedestrian frame counts in Asset Setup.
     bike_root = ASSET / 'Vehicles' / 'Bikes'
-    for folder in sorted(bike_root.iterdir(), key=lambda p: int(p.name.split('_')[-1]) if p.name.split('_')[-1].isdigit() else 999999):
-        if not folder.is_dir():
-            continue
-        if not re.fullmatch(r'bike_[1-9][0-9]*', folder.name):
-            manifest['invalidBikes'].append({'id': folder.name, 'reason': 'Tên thư mục phải có dạng bike_1, bike_2...'})
-            continue
-        expected = {direction: f'{folder.name}_{direction}.png' for direction in ('top', 'right', 'down')}
-        present = {p.name.lower(): p for p in folder.iterdir() if p.is_file()}
-        missing = [v for v in expected.values() if v.lower() not in present]
-        extra = [p.name for p in folder.iterdir() if p.is_file() and p.name.lower() not in {n.lower() for n in expected.values()}]
-        if missing or extra:
-            manifest['invalidBikes'].append({'id': folder.name, 'missing': missing, 'extra': extra,
-                'reason': 'Thiếu/sai tên frame hoặc có file thừa'})
-            continue
-        manifest['vehicles']['bikes'].append({'id': folder.name, 'category': 'bike',
-            'top': rel(present[expected['top'].lower()]),
-            'right': rel(present[expected['right'].lower()]),
-            'down': rel(present[expected['down'].lower()]),})
-
-    # Pedestrians have exactly 12 pngs per person, left is a horizontal mirror of right.
-    person_root=ASSET/'Pedestrians'
-    if person_root.is_dir():
-        for folder in sorted((p for p in person_root.iterdir() if p.is_dir()),key=lambda p:p.name):
-            expected=[f'{folder.name}_{dir}_frame_{i}.png' for dir in ('down','right','up') for i in range(1,5)]
-            present={p.name.lower():p for p in folder.iterdir() if p.is_file()}
-            missing=[n for n in expected if n.lower() not in present]
-            extra=[n for n in present if n not in {e.lower() for e in expected}]
-            if missing or extra:
-                manifest['invalidPedestrians'].append({'id':folder.name,'reason':f'Thiếu {missing}, dư {extra}'})
+    if bike_root.is_dir():
+        for folder in sorted((p for p in bike_root.iterdir() if p.is_dir()), key=lambda p:natural_key(p.name)):
+            parts = sorted(folder.glob('*.png'), key=lambda p:natural_key(p.name))
+            if len(parts) != 3:
+                manifest['invalidBikes'].append({'id': folder.name, 'reason':f'Cần đúng 3 PNG, đang có {len(parts)}'})
                 continue
-            manifest['pedestrians'].append({'id':folder.name,
-                'frames':{dir:[rel(present[f'{folder.name}_{dir}_frame_{i}.png'.lower()]) for i in range(1,5)]
-                          for dir in ('down','right','up')}})
+            paths = [rel(p) for p in parts]
+            chosen = ASSET_SETUP.get('vehicleFrames', {}).get(folder.name, {})
+            def selected(direction, index):
+                for value in (chosen.get(direction), next((x for x in paths if re.search(rf'[_\-]{direction}(?:\.|[_\-])',x,re.I)), None), paths[index]):
+                    if value in paths: return value
+                return paths[index]
+            selected_frames = {d:selected(d,i) for i,d in enumerate(('down','right','top'))}
+            if len(set(selected_frames.values())) < 3:
+                unused=[v for v in paths if v not in selected_frames.values()]
+                for d in ('down','right','top'):
+                    if list(selected_frames.values()).count(selected_frames[d]) > 1:
+                        selected_frames[d] = unused.pop(0) if unused else paths[('down','right','top').index(d)]
+            manifest['vehicles']['bikes'].append({'id':folder.name,'assetId':stable_id('bike',rel(folder)),
+                'category':'bike', 'files':paths, **selected_frames})
+    person_root = ASSET / 'Pedestrians'
+    if person_root.is_dir():
+        for folder in sorted((p for p in person_root.iterdir() if p.is_dir()),key=lambda p:natural_key(p.name)):
+            parts=sorted(folder.glob('*.png'),key=lambda p:natural_key(p.name))
+            if not parts:
+                manifest['invalidPedestrians'].append({'id':folder.name,'reason':'Thư mục không có PNG'})
+                continue
+            paths=[rel(p) for p in parts]
+            saved=ASSET_SETUP.get('pedestrianFrames', {}).get(folder.name, {})
+            frames={}
+            for direction,words in [('down',('down',)),('right',('right',)),('up',('up','top'))]:
+                found=[x for x in paths if re.search(r'[_\-]('+ '|'.join(words)+r')[_\-]',Path(x).stem,re.I)]
+                frames[direction] = found
+            if any(not values for values in frames.values()):
+                count=len(paths)//3
+                frames={'down':paths[:count], 'right':paths[count:2*count], 'up':paths[2*count:]}
+            for direction in ('down','right','up'):
+                custom=saved.get(direction)
+                if isinstance(custom,list) and custom and all(v in paths for v in custom):
+                    frames[direction]=custom
+            manifest['pedestrians'].append({'id':folder.name,'assetId':stable_id('pedestrian',rel(folder)),
+                'files':paths, 'frames':frames})
 
-    # Cars: empty until car assets/specification are supplied. No invented frames.
+    car_root = ASSET / 'Vehicles' / 'Cars'
+    if car_root.is_dir():
+        for folder in sorted((p for p in car_root.iterdir() if p.is_dir()),key=lambda p:natural_key(p.name)):
+            sprites=sorted(folder.glob('*.png'),key=lambda p:natural_key(p.name))
+            if len(sprites)!=3:
+                manifest['invalidCars'].append({'id':folder.name,'reason':f'Cần đúng 3 PNG, đang có {len(sprites)}'})
+                continue
+            paths=[rel(p) for p in sprites]
+            chosen=ASSET_SETUP.get('vehicleFrames',{}).get('Cars/'+folder.name,{})
+            def choose(direction,ix):
+                return next((p for p in (chosen.get(direction),next((p for p in paths if re.search(rf'[_\-]{direction}(?:\.|[_\-])',p,re.I)),None),paths[ix]) if p in paths),paths[ix])
+            dirs={d:choose(d,i) for i,d in enumerate(('down','right','top'))}
+            if len(set(dirs.values()))!=3:
+                dirs=dict(zip(('down','right','top'),paths))
+            manifest['vehicles']['cars'].append({'id':folder.name,'assetId':stable_id('car',rel(folder)),
+                'category':'car','files':paths,**dirs})
     # Road codes follow xab (x=level-1); images are named 000.png .. 412.png.
-    for group, target in [('Roads', 'roads'), ('Deco', 'deco'), ('Constructions', 'constructions')]:
+    for group, target in [('Roads', 'roads'), ('Constructions', 'constructions')]:
         for level in range(1, 6):
             folder = ASSET / group / f'Level_{level}'
             for path in sorted(folder.rglob('*.png')):
@@ -84,8 +127,6 @@ def scan() -> dict:
                         continue
                     value['code'] = path.stem
                 manifest[target][str(level)].append(value)
-                if group == 'Deco' and path.stem in ('traffic_light_red', 'traffic_light_yellow', 'traffic_light_green'):
-                    manifest['trafficLights'][path.stem.split('_')[-1]] = rel(path)
 
     # One authoritative file in Asset/Sprites/Deco/ controls all Deco sorting anchors.
     # Keys use a stable Group/asset_id, values are normalized within the PNG.
@@ -158,34 +199,118 @@ def scan() -> dict:
         except (OSError,ValueError,TypeError) as exc:
             print(f'WARNING: Invalid deco_lights.json: {exc}')
 
-    # The new level-independent Deco groups are named after their folders.
-    # Example: Deco/Trees/tree_01.png, Deco/TrashBins/bin_green.png
+    # v28: Mesh control points are stored per Deco asset (never per map tile).
+    mesh_file = ASSET / 'deco_mesh.json'
+    if mesh_file.is_file():
+        try:
+            d = json.loads(mesh_file.read_text(encoding='utf-8'))
+            assets = d.get('assets', {})
+            if not isinstance(assets, dict):
+                raise ValueError('Mesh assets must be an object')
+            def clamped(val, default, lo, hi):
+                try:
+                    val = float(val)
+                    return max(lo, min(hi, val)) if math.isfinite(val) else default
+                except (TypeError, ValueError):
+                    return default
+            for asset_key, config in assets.items():
+                if not isinstance(asset_key, str) or not re.fullmatch(r'Deco/[A-Za-z][A-Za-z0-9_-]*/[^/]+', asset_key) or not isinstance(config, dict):
+                    continue
+                points = []
+                for i, p in enumerate(config.get('points', [])[:10] if isinstance(config.get('points'), list) else []):
+                    if not isinstance(p, dict):
+                        continue
+                    points.append(dict(id=str(p.get('id', f'p{i}'))[:50],
+                        x=clamped(p.get('x'), .5, 0, 1), y=clamped(p.get('y'), .35, 0, 1),
+                        radius=clamped(p.get('radius'), 9, 0, 100),
+                        influence=clamped(p.get('influence'), 36, 2, 250),
+                        speed=clamped(p.get('speed'), 1.2, .1, 4),
+                        randomness=clamped(p.get('randomness'), .8, 0, 1)))
+                manifest['decoMesh'][asset_key] = dict(enabled=config.get('enabled') is True,
+                                                       grid=round(clamped(config.get('grid'), 5, 3, 7)), points=points)
+        except (OSError, ValueError, TypeError) as exc:
+            print(f'WARNING: Invalid deco_mesh.json: {exc}')
+
+    # v45: flat Deco/<asset>/5 PNG alongside legacy Deco/<group>/<asset>.
+    # The physical group is a stable identity namespace, NOT the UI folder.
     deco_root = ASSET / 'Deco'
+    assignments = ASSET_SETUP.get('decoFrames', {})
+    def add_deco(group, aid, files):
+        if not files: return
+        asset_key=group+'/'+aid
+        chosen=assignments.get(asset_key,{})
+        frames=[]
+        for i,img in enumerate(files):
+            path=rel(img)
+            level=chosen.get(path,chosen.get(img.relative_to(ROOT).as_posix(),i+1 if len(files)==5 else None))
+            level=int(level) if str(level) in ('1','2','3','4','5') else None
+            frames.append({'id':stable_id('frame',path),'path':path,'level':level,'order':i})
+        manifest['decoGroups'].setdefault(group,[]).append({'id':aid,'assetId':stable_id('deco',asset_key),'group':group,'path':frames[0]['path'],'frames':frames})
     if deco_root.is_dir():
-        for group_dir in sorted(deco_root.iterdir()):
-            if not group_dir.is_dir() or re.fullmatch(r'Level_[1-5]', group_dir.name):
-                continue
-            if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', group_dir.name):
-                continue
-            for img in sorted(group_dir.glob('*.png')):
-                manifest['decoGroups'].setdefault(group_dir.name, []).append({
-                    'id': img.stem, 'group': group_dir.name, 'path': rel(img)})
+        for folder in sorted((x for x in deco_root.iterdir() if x.is_dir()),key=lambda x:natural_key(x.name)):
+            if re.fullmatch(r'Level_[1-5]',folder.name,re.I): continue
+            direct=sorted(folder.glob('*.png'),key=lambda x:natural_key(x.name))
+            if len(direct)==5:
+                add_deco('_flat',folder.name,direct)
+            else:
+                for img in direct: add_deco(folder.name,img.stem,[img])
+            for sub in sorted((x for x in folder.iterdir() if x.is_dir()),key=lambda x:natural_key(x.name)):
+                add_deco(folder.name,sub.name,sorted(sub.glob('*.png'),key=lambda x:natural_key(x.name)))
+
+    # Traffic lights are operational traffic assets, never Deco.
+    traffic_root=ASSET/'Traffic'
+    manifest['trafficLevels']={str(i):[] for i in range(1,6)}
+    if traffic_root.is_dir():
+        for level in range(1,6):
+            for dirname in (f'level{level}', f'Level_{level}'):
+                folder=traffic_root/dirname
+                if not folder.is_dir(): continue
+                for img in sorted(folder.rglob('*.png'),key=lambda x:natural_key(x.name)):
+                    row={'id':img.stem,'assetId':stable_id('traffic',rel(img)),
+                         'path':rel(img),'level':level}
+                    manifest['trafficLevels'][str(level)].append(row)
+                    if level == 4 and img.stem.startswith('traffic_light_'):
+                        manifest['trafficLights'][img.stem.split('_')[-1]]=rel(img)
 
     # Standardized modular construction assets, independent of generic Constructions cards.
     for level in range(1, 6):
         base=ASSET/'Constructions'/f'Level_{level}'
         for folder, destination in [('Houses','houses'),('Interiors','interiors'),('ClosedDoors','doors')]:
             for p in sorted((base/folder).glob('*.png')):
-                row={'id':p.stem,'path':rel(p),'level':level}
+                row={'id':p.stem,'assetId':stable_id(destination,rel(p)), 'path':rel(p),'level':level,'sourceLevel':level}
                 if destination=='interiors':
                     m=re.fullmatch(r'(\d{2})_(\d{2})',p.stem)
-                    if not m or int(m.group(1))!=level: continue
+                    if not m or int(m.group(1))!=level or not 1<=int(m.group(2))<=35: continue
                     row['industry']=int(m.group(2))
                 manifest['constructionAssets'][destination].append(row)
+    for folder,destination in [('Houses','houses'),('ClosedDoors','doors')]:
+        for p in sorted((ASSET/'Constructions'/folder).glob('*.png')):
+            aid=stable_id(destination,rel(p))
+            manifest['constructionAssets'][destination].append({'id':p.stem,'assetId':aid,'path':rel(p),'level':0,'sourceLevel':0})
+    for destination in ('houses','doors'):
+        levels=ASSET_SETUP.get('constructionLevels',{})
+        for row in manifest['constructionAssets'][destination]:
+            val=levels.get(row['assetId'],row['level'])
+            if str(val) in ('0','1','2','3','4','5'): row['level']=int(val)
+    # The industry registry is fixed in gameplay (01..35). Every level must have
+    # exactly one interior per category; missing images are reported, never fabricated.
+    manifest['interiorValidation']={}
+    for level in range(1,6):
+        items=[i for i in manifest['constructionAssets']['interiors'] if i['level']==level]
+        slots={k:0 for k in range(1,36)}
+        for i in items: slots[i.get('industry',0)]=slots.get(i.get('industry',0),0)+1
+        missing=[i for i in range(1,36) if slots[i]==0]
+        duplicates=[i for i in range(1,36) if slots[i]>1]
+        manifest['interiorValidation'][str(level)]={'expected':35,'found':len(items),'missing':missing,'duplicates':duplicates}
     house_file=ROOT/'houses.json'
     if house_file.exists():
         try: manifest['houseConfigs']=json.loads(house_file.read_text(encoding='utf-8')).get('houses',{})
         except (ValueError,OSError): manifest['houseConfigs']={}
+    # Unified Asset Setup is authoritative when present.
+    if isinstance(ASSET_SETUP.get('assetSortY'),dict): manifest['assetSortY'].update(ASSET_SETUP['assetSortY'])
+    if isinstance(ASSET_SETUP.get('decoLights'),dict): manifest['decoLights'].update(ASSET_SETUP['decoLights'])
+    if isinstance(ASSET_SETUP.get('decoMesh'),dict): manifest['decoMesh'].update(ASSET_SETUP['decoMesh'])
+    if isinstance(ASSET_SETUP.get('houseConfigs'),dict): manifest['houseConfigs'].update(ASSET_SETUP['houseConfigs'])
     return manifest
 
 

@@ -1,0 +1,41 @@
+{
+  "format": "tnvq-deco-mesh",
+  "schemaVersion": 1,
+  "coordinateSystem": "normalized-top-left",
+  "radiusUnits": "source-image-pixels",
+  "assets": {
+    "Deco/Trees/tree_01": {
+      "enabled": true,
+      "grid": 5,
+      "points": [
+        {
+          "id": "canopy_left",
+          "x": 0.28,
+          "y": 0.3,
+          "radius": 4.3,
+          "influence": 28,
+          "speed": 0.8,
+          "randomness": 0.86
+        },
+        {
+          "id": "canopy_top",
+          "x": 0.52,
+          "y": 0.19,
+          "radius": 3.7,
+          "influence": 27,
+          "speed": 1.15,
+          "randomness": 0.92
+        },
+        {
+          "id": "canopy_right",
+          "x": 0.77,
+          "y": 0.37,
+          "radius": 4.5,
+          "influence": 26,
+          "speed": 0.95,
+          "randomness": 0.88
+        }
+      ]
+    }
+  }
+}

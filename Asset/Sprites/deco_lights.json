@@ -1,0 +1,7 @@
+{
+  "format": "tnvq-deco-night-lights",
+  "schemaVersion": 1,
+  "coordinateSystem": "image-local-top-left-px",
+  "maxIntensity": 3,
+  "assets": {}
+}
