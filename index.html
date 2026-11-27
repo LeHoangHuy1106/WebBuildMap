@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>
+<script>if(location.hostname.endsWith('.github.io'))location.replace(new URL('view/?play=1',location.href));</script>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Thất Nghiệp Về Quê • World Map Builder</title>
 <style>
@@ -675,7 +676,7 @@ body.wm35-server .wm35-manual-folder{display:none}
  </div>
 </div>
 <div id="wm29FrameEditor" class="wm29-editor-backdrop" hidden><div class="wm29-editor-panel"><h3 id="wm29EditorTitle">Thiết lập Sprite</h3><p id="wm29EditorHint">Sắp xếp hoặc gán frame bằng tay, không cần đổi file PNG.</p><div class="wm29-assets" id="wm29FrameList"></div><button class="btn primary" id="wm29FrameApply">✓ Lưu cấu hình</button><button class="btn" id="wm29FrameClose">Đóng</button></div></div>
-<script src="asset_manifest.js"></script>
+<script src="asset_manifest.js?roads=2"></script>
 <script src="supplemental_tiles.js?ground=2"></script>
 <script src="map_edit_stroke.js?river=2"></script>
 <script>
@@ -2479,7 +2480,7 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="asset_settings.js"></script>
 <script src="deco_lights.js"></script>
 <script src="deco_mesh.js"></script>
-<script src="v29_data.js?ground=2"></script>
+<script src="v29_data.js?play=3"></script>
 <script src="wm38_ground.js"></script>
 <script src="wm30_menu.js"></script>
 <script src="wm45_library.js?v=50"></script>
@@ -2495,10 +2496,18 @@ playButton.addEventListener('click',async()=>{
  try{
   await window.wm45Ready;
   if(!map.size){notify('Hãy dựng hoặc mở một bản đồ trước.');return;}
-  if(!WM29.server){notify('Hãy mở bằng START_EDITOR_WINDOWS.bat để lưu và chơi map.');return;}
-  const saved=await wm29SaveWorld(true);
-  if(!saved){notify('Chưa lưu được dữ liệu. Kiểm tra trạng thái lưu rồi thử lại.');return;}
-  location.assign('/view/?play=1');
+  const playURL=new URL('view/?play=1',document.baseURI);
+  if(WM29.server){
+   const saved=await wm29SaveWorld(true);
+   if(!saved){notify('Chưa lưu được dữ liệu. Kiểm tra trạng thái lưu rồi thử lại.');return;}
+  }else{
+   if(!wm54StorePlayDraft()){
+    notify('Không lưu được bản nháp trong tab. Mở màn chơi bằng bản map đã deploy.');
+    return;
+   }
+   playURL.searchParams.set('draft','1');
+  }
+  location.assign(playURL);
  }catch(error){
   console.error(error);
   notify('Không mở được màn chơi.');

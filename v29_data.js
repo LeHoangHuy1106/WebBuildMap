@@ -5,6 +5,7 @@
 const WM29_KEY='tnvq_world_builder_v29_all';
 const WM29_ASSET_KEY='tnvq_asset_setup_v29';
 const WM29_HOUSE_KEY='tnvq_house_setup_v29';
+const WM54_PLAY_DRAFT_KEY='khoi_nghiep_play_draft_v1';
 const WM29_LEVELS=[1,2,3,4,5];
 const WM29={activeLevel:4,activeId:null,maps:{},houses:{},asset:{},busy:false,server:false,ready:false,saveQueue:new Map()};
 function wm29Clone(v){return JSON.parse(JSON.stringify(v))}
@@ -306,14 +307,54 @@ function wm29ApplyAssetFile(value){
  if(typeof refreshDecoManifest==='function')refreshDecoManifest();
  requestDraw();
 }
+function wm54StorePlayDraft(){
+ wm29FlushDraft();
+ const id=WM29.activeId,map=WM29.maps[id],house=WM29.houses[id];
+ const files={
+  'Map_setup.json':{activeMapId:id,activeLevel:WM29.activeLevel,maps:{[id]:map}},
+  'House_setup.json':{activeMapId:id,houses:house?{[id]:house}:{}},
+  'Asset_setup.json':wm29CacheAsset(),
+ };
+ try{
+  sessionStorage.setItem(WM54_PLAY_DRAFT_KEY,JSON.stringify(files));
+  return true;
+ }catch(error){
+  console.warn('Could not store gameplay draft',error);
+  return false;
+ }
+}
+function wm54ReadPlayDraft(){
+ if(!window.WM54_PLAY_ONLY||new URLSearchParams(location.search).get('draft')!=='1')return null;
+ try{
+  const files=JSON.parse(sessionStorage.getItem(WM54_PLAY_DRAFT_KEY)||'null');
+  const world=files?.['Map_setup.json'];
+  return world?.maps?.[world.activeMapId]?.topology?.length?files:null;
+ }catch{return null;}
+}
 async function wm29LoadData(){
  let localMap=null,localAsset=null,localHouse=null;
  try{localMap=JSON.parse(localStorage.getItem(WM29_KEY)||'null')}catch(e){}
  try{localAsset=JSON.parse(localStorage.getItem(WM29_ASSET_KEY)||'null')}catch(e){}
  try{localHouse=JSON.parse(localStorage.getItem(WM29_HOUSE_KEY)||'null')}catch(e){}
- let response={files:{}};
- try{const res=await fetch('/api/state',{cache:'no-store'});if(res.ok){response=await res.json();WM29.server=true;}}catch(e){}
- if(window.WM45_VIEW||!WM29.server){const names=['Asset_setup.json','Map_setup.json','House_setup.json'];if(location.protocol!=='file:')await Promise.all(names.map(async n=>{try{const r=await fetch('Data/'+n,{cache:'no-store'});if(r.ok&&!response.files[n])response.files[n]=await r.json()}catch(e){}}));}
+ const playDraft=wm54ReadPlayDraft();
+ let response={files:playDraft||{}};
+ if(!playDraft&&!location.hostname.endsWith('.github.io')&&location.protocol!=='file:'){
+  try{
+   const res=await fetch(new URL('api/state',document.baseURI),{cache:'no-store'});
+   const body=res.ok?await res.json():null;
+   if(body?.ok&&body.files){response=body;WM29.server=true;}
+  }catch{}
+ }
+ if(!playDraft&&(window.WM45_VIEW||!WM29.server)){
+  const names=['Asset_setup.json','Map_setup.json','House_setup.json'];
+  if(location.protocol!=='file:')await Promise.all(names.map(async name=>{
+   if(response.files[name])return;
+   try{
+    const res=await fetch(new URL('Data/'+name,document.baseURI),{cache:'no-store'});
+    if(res.ok)response.files[name]=await res.json();
+   }catch{}
+  }));
+ }
  if(window.WM45_VIEW){localMap=null;localAsset=null;localHouse=null;}
  const diskMap=response.files?.['Map_setup.json'];
  const diskAsset=response.files?.['Asset_setup.json'];

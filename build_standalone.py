@@ -70,7 +70,7 @@ def build() -> None:
         manifest['trafficLights'][color]=inline(asset)
 
     source=INDEX.read_text(encoding='utf-8')
-    marker='<script src="asset_manifest.js"></script>'
+    marker='<script src="asset_manifest.js?roads=2"></script>'
     assert marker in source, 'Missing manifest script tag'
     source=source.replace(marker, '<script>window.__ASSET_MANIFEST__='+json.dumps(manifest,ensure_ascii=False,separators=(',',':'))+';</script>',1)
     construction=(ROOT/'construction_extension.js').read_text(encoding='utf-8')
@@ -79,7 +79,7 @@ def build() -> None:
     source=source.replace('<script src="asset_settings.js"></script>', '<script>'+(ROOT/'asset_settings.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="deco_lights.js"></script>', '<script>'+(ROOT/'deco_lights.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="deco_mesh.js"></script>', '<script>'+(ROOT/'deco_mesh.js').read_text(encoding='utf-8')+'</script>',1)
-    source=source.replace('<script src="v29_data.js?ground=2"></script>','<script>'+(ROOT/'v29_data.js').read_text(encoding='utf-8')+'</script>',1)
+    source=source.replace('<script src="v29_data.js?play=3"></script>','<script>'+(ROOT/'v29_data.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm38_ground.js"></script>', '<script>'+(ROOT/'wm38_ground.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm30_menu.js"></script>','<script>'+(ROOT/'wm30_menu.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm45_library.js"></script>','<script>'+(ROOT/'wm45_library.js').read_text(encoding='utf-8')+'</script>',1)
