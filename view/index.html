@@ -790,6 +790,57 @@ function activeMapLevel(){
 function mapTileArtCode(tile){
  return typeof wm29FramePath==='function'?wm29FramePath(tile,activeMapLevel()):tile.artCode||tile.code;
 }
+// Only the player view queues images. A one-tile margin warms the next part of the scene.
+const wm54Sprites=new Map();
+let wm54SpriteLoads=0,wm54SpriteSweep=0;
+function wm54SpriteNear(x,y,pad=0){
+ const margin=TS*1.25+pad;
+ return Math.abs(x-cam.x)<=vw/(2*zoom)+margin&&Math.abs(y-cam.y)<=vh/(2*zoom)+margin;
+}
+function wm54PeekSprite(path){return wm54Sprites.get(path)?.image;}
+function wm54RequestSprite(path,priority=1){
+ if(!path)return;
+ let entry=wm54Sprites.get(path);
+ if(!entry){
+  entry={image:new Image(),state:'queued',priority};
+  wm54Sprites.set(path,entry);
+ }
+ entry.used=performance.now();
+ if(entry.state==='queued')entry.priority=Math.min(entry.priority,priority);
+ return entry.image;
+}
+function wm54LoadNearbySprites(){
+ const now=performance.now();
+ if(now-wm54SpriteSweep>=1000){
+  wm54SpriteSweep=now;
+  for(const [path,entry] of wm54Sprites){
+   if(entry.state==='queued'&&now-entry.used>1100||
+      (entry.state==='ready'||entry.state==='error')&&now-entry.used>15000)wm54Sprites.delete(path);
+  }
+ }
+ while(wm54SpriteLoads<6){
+  let selected=null;
+  for(const [path,entry] of wm54Sprites){
+   if(entry.state==='queued'&&now-entry.used<=1100&&(!selected||entry.priority<selected[1].priority))selected=[path,entry];
+  }
+  if(!selected)break;
+  const [path,entry]=selected;
+  entry.state='loading';
+  wm54SpriteLoads++;
+  const complete=state=>{
+   entry.state=state;wm54SpriteLoads--;
+   if(state==='ready'&&/\/Houses\//i.test(path))wm51ResetCache();
+   requestDraw();
+  };
+  entry.image.onload=()=>complete('ready');
+  entry.image.onerror=()=>complete('error');
+  entry.image.decoding='async';
+  entry.image.src=path;
+ }
+}
+function viewTileImage(code){
+ return window.WM54_PLAY_ONLY?wm54RequestSprite(TILE_SOURCES[code],0):tileImages[code];
+}
 function drawTerrainTile(tile,x,y){
  if(activeMapLevel()<=3&&isBridge(tile)){
   const waterCode=baseDirs(tile).includes(0)?'308':'309';
@@ -804,7 +855,7 @@ function drawTile(tile,x,y,alpha=1,grass=null){
  // Both sides of every shared edge use the same backing-pixel coordinate.
  const left=Math.round(start.x*dpr),top=Math.round(start.y*dpr);
  const width=Math.round(end.x*dpr)-left,height=Math.round(end.y*dpr)-top;
- const land=Number(tile.landType||0),img=grass||tileImages[mapTileArtCode(tile)];
+ const land=Number(tile.landType||0),img=grass||viewTileImage(mapTileArtCode(tile));
  ctx.save();
  ctx.globalAlpha=alpha;
  ctx.setTransform(1,0,0,1,left,top);
@@ -835,7 +886,7 @@ function drawTile(tile,x,y,alpha=1,grass=null){
  }
  ctx.restore();
 }
-function draw(){if(vw<1||vh<1)return;if(typeof meshBeginWorldFrame==='function')meshBeginWorldFrame();if(typeof placeSun==='function')placeSun();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=!sharpPixels;ctx.imageSmoothingQuality='high';ctx.fillStyle='#e8dac7';ctx.fillRect(0,0,vw,vh);const halfW=vw/(2*zoom),halfH=vh/(2*zoom),xmin=Math.floor((cam.x-halfW)/TS)-1,xmax=Math.ceil((cam.x+halfW)/TS)+1,ymin=Math.floor((cam.y-halfH)/TS)-1,ymax=Math.ceil((cam.y+halfH)/TS)+1;for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){const t=map.get(key(x,y));if(t)drawTerrainTile(t,x,y)}
+function draw(){if(vw<1||vh<1||window.WM54_PLAY_ONLY&&!window.wm46Game?.active)return;if(typeof meshBeginWorldFrame==='function')meshBeginWorldFrame();if(typeof placeSun==='function')placeSun();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=!sharpPixels;ctx.imageSmoothingQuality='high';ctx.fillStyle='#e8dac7';ctx.fillRect(0,0,vw,vh);const halfW=vw/(2*zoom),halfH=vh/(2*zoom),xmin=Math.floor((cam.x-halfW)/TS)-1,xmax=Math.ceil((cam.x+halfW)/TS)+1,ymin=Math.floor((cam.y-halfH)/TS)-1,ymax=Math.ceil((cam.y+halfH)/TS)+1;for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){const t=map.get(key(x,y));if(t)drawTerrainTile(t,x,y)}
 if(showGrid){ctx.strokeStyle='rgba(69,67,57,.21)';ctx.lineWidth=1;ctx.beginPath();for(let x=xmin;x<=xmax+1;x++){let sx=toScreen(x*TS,0).x+0.5;ctx.moveTo(sx,0);ctx.lineTo(sx,vh)}for(let y=ymin;y<=ymax+1;y++){let sy=toScreen(0,y*TS).y+0.5;ctx.moveTo(0,sy);ctx.lineTo(vw,sy)}ctx.stroke();const origin=toScreen(0,0);ctx.strokeStyle='rgba(207,124,55,.5)';ctx.lineWidth=2;ctx.setLineDash([8,7]);ctx.beginPath();ctx.moveTo(origin.x,0);ctx.lineTo(origin.x,vh);ctx.moveTo(0,origin.y);ctx.lineTo(vw,origin.y);ctx.stroke();ctx.setLineDash([])}
 const drawPlayingWorld=simMode||(window.WM54_PLAY_ONLY&&window.wm46Game?.active);
 if(!drawPlayingWorld&&typeof drawStaticWorldObjects==='function')drawStaticWorldObjects();else if(!drawPlayingWorld&&typeof drawConstructionObjectsOnly==='function')drawConstructionObjectsOnly();
@@ -847,13 +898,13 @@ if(drawPlayingWorld){
 if(window.WM54_PLAY_ONLY){if(typeof syncGameplayMinimap==='function')syncGameplayMinimap();}
 else drawValidationOverlay();
 if(pointerState&&pointerState.kind==='rect'){for(const c of rectCells(pointerState.start,pointerState.last))previewCell(c)}
-if(pointerState&&pointerState.kind==='line'){for(const c of mapEditPath(pointerState.start,pointerState.last,pointerState.stroke.brush.network))previewCell(c)}else if(hovering&&tool!=='pan'&&!pointerState?.pan&&!pointerState?.stroke?.brush.network){previewCell(hovering)}}
+if(pointerState&&pointerState.kind==='line'){for(const c of mapEditPath(pointerState.start,pointerState.last,pointerState.stroke.brush.network))previewCell(c)}else if(hovering&&tool!=='pan'&&!pointerState?.pan&&!pointerState?.stroke?.brush.network){previewCell(hovering)}if(window.WM54_PLAY_ONLY)wm54LoadNearbySprites()}
 function drawBridgeShadows(xmin,xmax,ymin,ymax){
  // Bridges are raised props, unlike background road, sidewalk and river tiles.
  const bridges=[];
  for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){
   const tile=map.get(key(x,y));if(tile?.code!=='311'&&tile?.code!=='312')continue;
-  const img=tileImages[mapTileArtCode(tile)];if(!img?.naturalWidth)continue;
+  const img=viewTileImage(mapTileArtCode(tile));if(!img?.naturalWidth)continue;
   bridges.push({x,y,tile,img});
   const worldX=(x+.5)*TS,worldY=(y+.84)*TS;
   castFullSpriteShadow(img,worldX,worldY,TS*zoom,TS*zoom,.5,.84,false,.36);
@@ -915,9 +966,9 @@ updateSpriteFilteringUI();
 $('gridBtn').onclick=()=>{showGrid=!showGrid;$('gridBtn').classList.toggle('active',showGrid);requestDraw()};
 function rotate(delta){selectedRotation=safeRotation(selectedRotation+delta);updateSelected();requestDraw()}
 $('rotateBtn').onclick=()=>rotate(90);$('rotateRight').onclick=()=>rotate(90);$('rotateLeft').onclick=()=>rotate(-90);
-function updateSelected(){$('selectedName').textContent=META_MAP[selectedCode]?.name||'Không có ảnh';$('selectedGroup').textContent=GROUP_LABEL[META_MAP[selectedCode]?.group]||'Ngoài bộ';$('selectedCode').textContent='Index '+selectedCode;$('selectedRot').textContent='Góc xoay: '+selectedRotation+'° · N S T P = '+portsBits({code:selectedCode,rotation:selectedRotation});$('selectedImg').src=TILE_SOURCES[selectedCode]||'';$('selectedImg').style.transform='rotate('+selectedRotation+'deg)';document.querySelectorAll('.tile-option').forEach(el=>el.classList.toggle('selected',el.dataset.code===selectedCode))}
+function updateSelected(){if(window.WM54_PLAY_ONLY)return;$('selectedName').textContent=META_MAP[selectedCode]?.name||'Không có ảnh';$('selectedGroup').textContent=GROUP_LABEL[META_MAP[selectedCode]?.group]||'Ngoài bộ';$('selectedCode').textContent='Index '+selectedCode;$('selectedRot').textContent='Góc xoay: '+selectedRotation+'° · N S T P = '+portsBits({code:selectedCode,rotation:selectedRotation});$('selectedImg').src=TILE_SOURCES[selectedCode]||'';$('selectedImg').style.transform='rotate('+selectedRotation+'deg)';document.querySelectorAll('.tile-option').forEach(el=>el.classList.toggle('selected',el.dataset.code===selectedCode))}
 function selectTile(code,rotation=0){selectedCode=normalizeCode(code);selectedRotation=safeRotation(rotation);const gr=META_MAP[selectedCode]?.group;if(gr&&gr!==activeGroup){activeGroup=gr;renderPalette()}updateSelected()}
-function renderPalette(){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.group===activeGroup));const a=META.filter(m=>m[2]===activeGroup&&(supplementalTiles[m[0]]||Math.floor(Number(m[0])/100)===materialLevel-1)&&TILE_SOURCES[m[0]]);$('paletteTitle').textContent=GROUP_LABEL[activeGroup];$('tileCount').textContent=a.length+' tile';const p=$('palette');p.replaceChildren();if(!a.length){const msg=document.createElement('div');msg.className='emptylabel';msg.textContent='Level '+materialLevel+' chưa có sprite. Thêm PNG vào Asset/Sprites/Roads/Level_'+materialLevel+'. Tải lại trang để editor đọc ảnh mới.';p.append(msg)}for(const [code,name,group] of a){const b=document.createElement('button');b.type='button';b.draggable=true;b.className='tile-option'+(selectedCode===code?' selected':'');b.dataset.code=code;b.title=`Mã ${code} – ${name}; ${[0,8,9].includes(Number(code)%100)?'kéo để tự nối và tạo nút giao':'có thể kéo thả'}`;
+function renderPalette(){if(window.WM54_PLAY_ONLY)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.group===activeGroup));const a=META.filter(m=>m[2]===activeGroup&&(supplementalTiles[m[0]]||Math.floor(Number(m[0])/100)===materialLevel-1)&&TILE_SOURCES[m[0]]);$('paletteTitle').textContent=GROUP_LABEL[activeGroup];$('tileCount').textContent=a.length+' tile';const p=$('palette');p.replaceChildren();if(!a.length){const msg=document.createElement('div');msg.className='emptylabel';msg.textContent='Level '+materialLevel+' chưa có sprite. Thêm PNG vào Asset/Sprites/Roads/Level_'+materialLevel+'. Tải lại trang để editor đọc ảnh mới.';p.append(msg)}for(const [code,name,group] of a){const b=document.createElement('button');b.type='button';b.draggable=true;b.className='tile-option'+(selectedCode===code?' selected':'');b.dataset.code=code;b.title=`Mã ${code} – ${name}; ${[0,8,9].includes(Number(code)%100)?'kéo để tự nối và tạo nút giao':'có thể kéo thả'}`;
 const im=document.createElement('img');im.className='tile-preview';im.src=TILE_SOURCES[code];im.alt=name;const label=document.createElement('div');label.className='tile-name';label.textContent=name;const cd=document.createElement('div');cd.className='tile-code';cd.textContent=code;const drag=document.createElement('span');drag.className='dragmark';drag.textContent='⠿';b.append(im,label,cd,drag);b.onclick=()=>{selectTile(code);setTool('paint')};b.addEventListener('dragstart',e=>{const rotation=selectedCode===code?selectedRotation:0;selectTile(code,rotation);e.dataTransfer.setData(MAP_TILE_DRAG_TYPE,JSON.stringify({code,rotation}));e.dataTransfer.effectAllowed='copy'});p.append(b)}}
 $('materialLevel').addEventListener('change',e=>{materialLevel=Number(e.target.value);$('levelTitle').textContent=materialLevel;$('levelHint').textContent=Object.keys(TILE_SOURCES).some(c=>Math.floor(+c/100)===materialLevel-1)?'Sprite tự đọc từ Roads/Level_'+materialLevel+'.':'Chưa có PNG trong Roads/Level_'+materialLevel+'.';renderPalette();requestDraw()});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;const first=META.find(m=>m[2]===activeGroup&&String(m[0]).startsWith(String(materialLevel-1)));if(first)selectedCode=first[0];selectedRotation=0;renderPalette();updateSelected();setTool('paint')});
@@ -1609,12 +1660,12 @@ function bikeWorld(b){
  return{x:a.x+(z.x-a.x)*f,y:a.y+(z.y-a.y)*f};
 }
 function makeShadow(img){const c=document.createElement('canvas');c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;const g=c.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#202d37';g.fillRect(0,0,c.width,c.height);return c}
-function initBikes(){for(const n of Object.keys(bikeImages)){delete bikeImages[n];delete bikeShadows[n]};for(const [n,variants]of Object.entries({...BIKE_SOURCES,...Object.fromEntries(Object.entries(CAR_SOURCES).map(([id,frames])=>['car:'+id,frames]))})){bikeImages[n]={};bikeShadows[n]={};for(const [dir,src]of Object.entries(variants)){const image=new Image();image.onload=()=>{
+function initBikes(){for(const n of Object.keys(bikeImages)){delete bikeImages[n];delete bikeShadows[n]};for(const [n,variants]of Object.entries({...BIKE_SOURCES,...Object.fromEntries(Object.entries(CAR_SOURCES).map(([id,frames])=>['car:'+id,frames]))})){bikeImages[n]={};bikeShadows[n]={};if(window.WM54_PLAY_ONLY)continue;for(const [dir,src]of Object.entries(variants)){const image=new Image();image.onload=()=>{
  const mask=makeShadow(image);bikeShadows[n][dir]=mask;
  if(dir==='right'){const mirror=document.createElement('canvas');mirror.width=mask.width;mirror.height=mask.height;const c=mirror.getContext('2d');c.translate(mirror.width,0);c.scale(-1,1);c.drawImage(mask,0,0);bikeShadows[n].left=mirror}
  requestDraw()};image.onerror=()=>console.warn('Bike asset failed',src);image.src=src;bikeImages[n][dir]=image}}}
-function loadTileImages(){for(const code of Object.keys(tileImages))delete tileImages[code];loaded=0;for(const [code,src]of Object.entries(TILE_SOURCES)){const img=new Image();img.onload=()=>{loaded++;requestDraw()};img.onerror=()=>console.warn('Road sprite failed',code);img.src=src;tileImages[code]=img}}
-function initTrafficLights(){for(const [state,src] of Object.entries(LIGHT_SOURCES)){
+function loadTileImages(){for(const code of Object.keys(tileImages))delete tileImages[code];loaded=0;if(window.WM54_PLAY_ONLY)return;for(const [code,src]of Object.entries(TILE_SOURCES)){const img=new Image();img.onload=()=>{loaded++;requestDraw()};img.onerror=()=>console.warn('Road sprite failed',code);img.src=src;tileImages[code]=img}}
+function initTrafficLights(){if(window.WM54_PLAY_ONLY)return;for(const [state,src] of Object.entries(LIGHT_SOURCES)){
  const img=new Image();img.onload=()=>{lightShadowMasks[state]=makeShadow(img);requestDraw()};
  img.onerror=()=>console.warn('Traffic light asset failed',src);
  img.src=src;lightImages[state]=img;
@@ -1684,10 +1735,10 @@ function drawSceneObjectShadow(o){
    o.anchorX??.5,o.anchorY??1,!!o.flipX,o.shadowOpacity??1);
 }
 function intersectionLightState(slot){const phase=trafficPhaseInfo();return (slot===1||slot===3)?phase.ns:phase.ew}
-function trafficLightObjects(){if(!trafficConfig.enabled)return[];const out=[];for(const [k,t] of map){if(Number(t.code)%100!==2||tileGroup(t)!=='road')continue;const [x,y]=k.split(',').map(Number);const anchors=[{slot:1,px:-.03,py:-.03,flip:false},{slot:2,px:1.03,py:-.03,flip:false},{slot:3,px:1.03,py:1.03,flip:true},{slot:4,px:-.03,py:1.03,flip:true}];for(const a of anchors){const state=intersectionLightState(a.slot),footX=(x+a.px)*TS,footY=(y+a.py)*TS;out.push({worldY:footY,drawShadow(){drawTrafficLightShadow(footX,footY,state,a.flip)},draw(){drawTrafficLightSprite(footX,footY,state,a.flip)}})}}return out}
-function drawTrafficLightSprite(worldX,worldY,state,flip){const img=lightImages[state];if(!img?.complete||!img.naturalWidth)return;const scale=.48*zoom,baseX=22,baseY=132,dw=img.naturalWidth*scale,dh=img.naturalHeight*scale,s=toScreen(worldX,worldY);let x,y;if(!flip){x=s.x-baseX*scale}else{x=s.x-(img.naturalWidth-baseX)*scale}y=s.y-baseY*scale;ctx.save();if(flip){ctx.translate(x+dw,y);ctx.scale(-1,1);ctx.drawImage(img,0,0,dw,dh)}else ctx.drawImage(img,x,y,dw,dh);ctx.restore()}
+function trafficLightObjects(){if(!trafficConfig.enabled)return[];const out=[];for(const [k,t] of map){if(Number(t.code)%100!==2||tileGroup(t)!=='road')continue;const [x,y]=k.split(',').map(Number);const anchors=[{slot:1,px:-.03,py:-.03,flip:false},{slot:2,px:1.03,py:-.03,flip:false},{slot:3,px:1.03,py:1.03,flip:true},{slot:4,px:-.03,py:1.03,flip:true}];for(const a of anchors){const state=intersectionLightState(a.slot),footX=(x+a.px)*TS,footY=(y+a.py)*TS;if(window.WM54_PLAY_ONLY&&!wm54SpriteNear(footX,footY))continue;out.push({worldY:footY,drawShadow(){drawTrafficLightShadow(footX,footY,state,a.flip)},draw(){drawTrafficLightSprite(footX,footY,state,a.flip)}})}}return out}
+function drawTrafficLightSprite(worldX,worldY,state,flip){const img=window.WM54_PLAY_ONLY?wm54RequestSprite(LIGHT_SOURCES[state],2):lightImages[state];if(!img?.complete||!img.naturalWidth)return;const scale=.48*zoom,baseX=22,baseY=132,dw=img.naturalWidth*scale,dh=img.naturalHeight*scale,s=toScreen(worldX,worldY);let x,y;if(!flip){x=s.x-baseX*scale}else{x=s.x-(img.naturalWidth-baseX)*scale}y=s.y-baseY*scale;ctx.save();if(flip){ctx.translate(x+dw,y);ctx.scale(-1,1);ctx.drawImage(img,0,0,dw,dh)}else ctx.drawImage(img,x,y,dw,dh);ctx.restore()}
 function drawTrafficLightShadow(groundX,groundY,state,flip){
- const img=lightImages[state];if(!img?.naturalWidth)return;
+ const img=window.WM54_PLAY_ONLY?wm54RequestSprite(LIGHT_SOURCES[state],2):lightImages[state];if(!img?.naturalWidth)return;
  // The traffic pole's foot anchor is at (22,132) in each 116×137 original PNG.
  const scale=.48*zoom;
  const anchorX=flip?(1-22/img.naturalWidth):(22/img.naturalWidth);
@@ -1743,19 +1794,26 @@ function wm35CarHeight(b){
  // Backward compatible with v34's car size slider and model % overrides.
  return 118*(simConfig.carScale/100)*vehicleCarAssetScale(b.type);
 }
-function wm35SpriteUnitScale(b){
- const frames=bikeImages[vehicleImageKey(b)];
- const base=frames?.down?.naturalHeight||frames?.top?.naturalHeight||frames?.right?.naturalHeight||0;
+function wm35SpriteUnitScale(b,current){
+ const paths=b.kind==='car'?CAR_SOURCES[b.type]:BIKE_SOURCES[b.type];
+ const frames=window.WM54_PLAY_ONLY?{down:wm54PeekSprite(paths?.down)}:bikeImages[vehicleImageKey(b)];
+ const base=frames?.down?.naturalHeight||frames?.top?.naturalHeight||frames?.right?.naturalHeight||current?.naturalHeight||0;
  if(!base)return null;
  return (b.kind==='car'?wm35CarHeight(b):92*(simConfig.vehicleScale/100))/base;
 }
 function bikeDrawInfo(b,w){
  const s=toScreen(w.x,w.y),faceDir=visualBikeDirection(b);
  const facing=faceDir===0?'up':faceDir===2?'down':'right';
- const img=bikeImages[vehicleImageKey(b)]?.[facing];
+ let img;
+ if(window.WM54_PLAY_ONLY){
+  if(!wm54SpriteNear(w.x,w.y))return null;
+  const paths=b.kind==='car'?CAR_SOURCES[b.type]:BIKE_SOURCES[b.type];
+  img=wm54RequestSprite(paths?.[facing],2);
+  if(facing!=='down')wm54RequestSprite(paths?.down,2);
+ }else img=bikeImages[vehicleImageKey(b)]?.[facing];
  const isCar=b.kind==='car';if(!isCar&&(!img?.complete||!img.naturalWidth))return null;
  const side=faceDir%2===1,ready=!!(img?.complete&&img?.naturalWidth);
- const sharedScale=wm35SpriteUnitScale(b);
+ const sharedScale=wm35SpriteUnitScale(b,img);
  // v35: same pixels-to-world ratio for ALL directions of the same vehicle.
  // This preserves the author's intended natural down/right/top proportions.
  const fallbackH=isCar?wm35CarHeight(b):92*simConfig.vehicleScale/100;
@@ -1824,6 +1882,11 @@ function shadowDirectionAt(o){
 function drawBikeShadow(item,w){
  const b=item?.bike||item;
  const o=item?.info||bikeDrawInfo(b,w);if(!o||o.s.x<-300||o.s.x>vw+300||o.s.y<-300||o.s.y>vh+300)return;
+ if(window.WM54_PLAY_ONLY&&o.img){
+  const position=item.pos||w;
+  castFullSpriteShadow(o.img,position.x,position.y,o.dw,o.dh,.5,1,visualBikeDirection(b)===3,1);
+  return;
+ }
  const source=bikeShadows[vehicleImageKey(b)]?.[visualBikeDirection(b)===3?'left':o.facing];
  if(!source||!source.width){if(o.isCar){ctx.save();ctx.globalAlpha=shadowSettings.alpha*shadowNightFactor();ctx.fillStyle='#172435';ctx.filter=`blur(${Math.max(1,shadowSettings.blur*zoom)}px)`;ctx.beginPath();ctx.ellipse(o.s.x,o.s.y,o.dw*.52,o.dh*.2,0,0,Math.PI*2);ctx.fill();ctx.restore()}return;}
  const width=source.width,height=source.height,dir=shadowDirectionAt(o);
@@ -2139,7 +2202,7 @@ function spriteCard(row,group){
   selectTile(row.code);renderPalette();setLibraryView('materials');setTool('paint')};}
  return div;
 }
-function renderAssetBrowser(){
+function renderAssetBrowser(){if(window.WM54_PLAY_ONLY)return;
  const target=$('assetCards');if(!target)return;
  document.querySelectorAll('[data-asset-category]').forEach(btn=>btn.classList.toggle('chosen',btn.dataset.assetCategory===assetCategory));
  $('vehicleTypeWrap').hidden=assetCategory!=='vehicles';$('assetLevelWrap').hidden=assetCategory==='vehicles'||assetCategory==='pedestrians'||assetCategory==='deco'||assetCategory==='mainCharacters';
@@ -2243,7 +2306,7 @@ function renderAssetBrowser(){
  }
 }
 // A single timer updates all previews, preventing one interval per bike card.
-function advanceBikePreviews(){if($('assetsView').hidden)return;if(assetCategory==='pedestrians'){assetPreviewIndex=(assetPreviewIndex+1)%12;const d=['down','right','up'][Math.floor(assetPreviewIndex/4)];const f=assetPreviewIndex%4;document.querySelectorAll('[data-ped-preview]').forEach(img=>{const src=PEDESTRIAN_SOURCES[img.dataset.pedPreview]?.[d]?.[f];if(src)img.src=src});return;}if(assetCategory!=='vehicles'||assetVehicleType!=='bikes')return;
+function advanceBikePreviews(){if(window.WM54_PLAY_ONLY)return;if($('assetsView').hidden)return;if(assetCategory==='pedestrians'){assetPreviewIndex=(assetPreviewIndex+1)%12;const d=['down','right','up'][Math.floor(assetPreviewIndex/4)];const f=assetPreviewIndex%4;document.querySelectorAll('[data-ped-preview]').forEach(img=>{const src=PEDESTRIAN_SOURCES[img.dataset.pedPreview]?.[d]?.[f];if(src)img.src=src});return;}if(assetCategory!=='vehicles'||assetVehicleType!=='bikes')return;
  assetPreviewIndex=(assetPreviewIndex+1)%4;const states=['up','right','down'];
  document.querySelectorAll('[data-bike-preview]').forEach(img=>{const sources=BIKE_SOURCES[img.dataset.bikePreview];if(!sources)return;const uri=sources[states[assetPreviewIndex]]||sources.right;if(uri&&img.getAttribute('src')!==uri)img.src=uri});
 }
@@ -2357,7 +2420,7 @@ function initPedestrianSprites(){
  for(const [id,frames] of Object.entries(PEDESTRIAN_SOURCES)){
   pedestrianImages[id]={};
   for(const dir of ['down','right','up']){
-   pedestrianImages[id][dir]=(frames[dir]||[]).map(src=>{const im=new Image();im.onload=requestDraw;im.onerror=()=>console.warn('Pedestrian PNG:',src);im.src=src;return im;});
+   pedestrianImages[id][dir]=window.WM54_PLAY_ONLY?(frames[dir]||[]):(frames[dir]||[]).map(src=>{const im=new Image();im.onload=requestDraw;im.onerror=()=>console.warn('Pedestrian PNG:',src);im.src=src;return im;});
   }
  }
 }
@@ -2535,7 +2598,13 @@ function pedestrianDrawInfo(p){
  const direction=p.dir===0?'up':p.dir===2?'down':'right';
  const frames=pedestrianImages[p.type]?.[direction];if(!frames?.length)return null;
  const frame=Math.floor(p.clock*7+p.frameOffset)%frames.length;
- const img=frames[frame];if(!img?.complete||!img.naturalWidth)return null;
+ let img=frames[frame];
+ if(window.WM54_PLAY_ONLY){
+  if(!wm54SpriteNear(p.wx,p.wy))return null;
+  img=wm54RequestSprite(img,2);
+  for(const path of frames)wm54RequestSprite(path,2);
+ }
+ if(!img?.complete||!img.naturalWidth)return null;
  const target=wm52RoadSurfaceScaleAt(p.wx,p.wy);
  const scale=target>=1?1:(Number.isFinite(p.groundScale)?p.groundScale:target);
  const h=pedestrianConfig.height*scale*zoom,w=h*img.naturalWidth/img.naturalHeight;
@@ -2567,8 +2636,8 @@ $('resetPedestrians').onclick=()=>{readPedestrianControls();populatePedestrians(
 
 installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI();updateShadowUI();syncDayNightUI(true);
 </script>
-<script src="construction_extension.js?ground=5"></script>
-<script src="deco_editor.js"></script>
+<script src="construction_extension.js?ground=7"></script>
+<script src="deco_editor.js?v=58"></script>
 <script src="asset_settings.js"></script>
 <script src="deco_lights.js"></script>
 <script src="deco_mesh.js"></script>
@@ -2576,9 +2645,9 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="wm38_ground.js"></script>
 <script src="wm30_menu.js"></script>
 <script src="wm45_library.js?v=50"></script>
-<script src="main_character_settings.js?v=50"></script>
-<script src="game_sim.js?v=55"></script>
-<script src="contact_zones.js?v=54"></script>
+<script src="main_character_settings.js?v=57"></script>
+<script src="game_sim.js?v=58"></script>
+<script src="contact_zones.js?v=56"></script>
 <script>
 let gameplayAtmosphere=null;
 const gameplayWeather = {
@@ -2746,9 +2815,9 @@ function addGameplayViewControls(){
  document.addEventListener('webkitfullscreenchange',refreshFullscreen);
  refreshFullscreen();
  buttons.append(
-  button('−','Thu nhỏ',()=>wm46SetZoom(zoom/1.25),'wm54PlayZoomOut'),
+  button('−','Thu nhỏ',()=>wm46SetZoom(zoom-.25),'wm54PlayZoomOut'),
   zoomValue,
-  button('+','Phóng to',()=>wm46SetZoom(zoom*1.25),'wm54PlayZoomIn'),
+  button('+','Phóng to',()=>wm46SetZoom(zoom+.25),'wm54PlayZoomIn'),
   fullscreen
  );
  const scatter=$('editorScatterHouses'),hide=$('hideSimulationHouses');

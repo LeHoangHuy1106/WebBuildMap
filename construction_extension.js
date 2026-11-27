@@ -14,8 +14,9 @@ const constructionSettings={widthPercent:110,offsetY:30,randomHouseOnBuild:false
 let lightEditorMode='mask',maskEditLights=[],selectedHouseLightId=null,lightPointer=null;
 let editCell=null,maskHouseId=null,maskEditRect=null,maskGeometry=null,maskPointer=null,maskEditGround=null,maskHouseLevel=4;
 
-function constructionImage(path){return constructionImages.get(path)}
+function constructionImage(path){return window.WM54_PLAY_ONLY?wm54RequestSprite(path):constructionImages.get(path)}
 function preloadConstructionImages(){
+ if(window.WM54_PLAY_ONLY)return;
  for(const group of ['houses','interiors','doors'])for(const item of constructionRegistry[group]){
   if(constructionImages.has(item.path))continue;
   const image=new Image();image.onload=()=>{
@@ -60,7 +61,7 @@ function wm44MigrateHouseSort(){
 function wm45HouseSortKey(id,level){const h=getHouse(id,level)||getHouse(id);return `Constructions/Level_${h?.sourceLevel??level}/Houses/${h?.id||id}`;}
 function getDoor(id,level=null){return constructionRegistry.doors.find(e=>e.id===id)||constructionRegistry.doors.find(e=>e.sourceId===id&&Number(e.sourceLevel)===Number(level))||constructionRegistry.doors.find(e=>e.sourceId===id)}
 function getInterior(level,industry){return constructionRegistry.interiors.find(e=>Number(e.level)===Number(level)&&Number(e.industry)===Number(industry))}
-function rectDefaults(item){const im=constructionImage(item.path);const w=im?.naturalWidth||293,h=im?.naturalHeight||283;return{rect:{x:Math.round(w*.15),y:Math.round(h*.57),width:Math.round(w*.7),height:Math.round(h*.39)},imageWidth:w,imageHeight:h,calibrated:false}}
+function rectDefaults(item){const im=constructionImages.get(item.path);const w=im?.naturalWidth||293,h=im?.naturalHeight||283;return{rect:{x:Math.round(w*.15),y:Math.round(h*.57),width:Math.round(w*.7),height:Math.round(h*.39)},imageWidth:w,imageHeight:h,calibrated:false}}
 function copyRect(r){return{x:Number(r.x)||0,y:Number(r.y)||0,width:Number(r.width)||0,height:Number(r.height)||0}}
 function rectify(r,w,h){const x=Math.min(Math.max(0,r.x),w-2),y=Math.min(Math.max(0,r.y),h-2);return{x,y,width:Math.min(Math.max(2,r.width),w-x),height:Math.min(Math.max(2,r.height),h-y)}}
 function rectForHouse(item){if(!item)return null;const im=constructionImage(item.path);const record=houseRects.get(item.id)||rectDefaults(item);if(!im?.naturalWidth)return record.rect;return rectify(copyRect(record.rect),im.naturalWidth,im.naturalHeight)}
@@ -248,18 +249,38 @@ function constructionShadowSprite(building){
  if(constructionShadowCache.has(cacheKey))return constructionShadowCache.get(cacheKey);
  const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;
  const p=c.getContext('2d');drawConstructionComposite(p,building,0,0,c.width,c.height,false);
+ if(window.WM54_PLAY_ONLY&&constructionShadowCache.size>=16)constructionShadowCache.delete(constructionShadowCache.keys().next().value);
  constructionShadowCache.set(cacheKey,c);
  return c;
 }
 function constructionPlacement(building){
- const house=getHouse(building.houseId),img=house&&constructionImage(house.path);
- if(!img?.naturalWidth)return null;
- const width=TS*constructionSettings.widthPercent/100,height=width*(img.naturalHeight/img.naturalWidth);
+ const house=getHouse(building.houseId);
+ if(!house)return null;
+ const streamed=window.WM54_PLAY_ONLY;
+ const img=streamed?wm54PeekSprite(house.path):constructionImage(house.path);
+ if(!streamed&&!img?.naturalWidth)return null;
+ const saved=houseRects.get(house.id);
+ const sourceWidth=img?.naturalWidth||saved?.imageWidth||293;
+ const sourceHeight=img?.naturalHeight||saved?.imageHeight||283;
+ const width=TS*constructionSettings.widthPercent/100,height=width*(sourceHeight/sourceWidth);
  // House is anchored to the horizontal CENTER of its construction tile.
  // Width expands equally to both sides; height keeps the source aspect ratio.
  const centerX=(building.x+.5)*TS,baseY=(building.y+1)*TS-constructionSettings.offsetY;
  const left=centerX-width/2;
  return{house,img,worldX:centerX,worldY:baseY,width,height,left,top:baseY-height};
+}
+function constructionVisualPlacement(building){
+ const pos=constructionPlacement(building);
+ if(!pos||!window.WM54_PLAY_ONLY)return pos;
+ if(!wm54SpriteNear(pos.worldX,pos.worldY-pos.height/2,Math.max(pos.width,pos.height)/2))return null;
+ pos.img=constructionImage(pos.house.path);
+ const interior=getInterior(building.level,building.industry);
+ if(interior)wm54RequestSprite(interior.path);
+ if(!shopIsOpen()){
+  const door=getDoor(building.doorId,building.level);
+  if(door)wm54RequestSprite(door.path);
+ }
+ return pos.img?.naturalWidth?pos:null;
 }
 
 // Night-time House lights: coordinates in original House image pixels.
@@ -311,7 +332,7 @@ function drawConstructionNightLights(){
  const dark=1-daylightFactor();if(!simMode||dark<=.02)return;
  for(const b of renderedConstructionBuildings()){
   const house=getHouse(b.houseId),lights=getHouseLights(house);if(!house||!lights.length)continue;
-  const pos=constructionPlacement(b);if(!pos)continue;
+  const pos=constructionVisualPlacement(b);if(!pos)continue;
   const p=toScreen(pos.left,pos.top),w=pos.width*zoom,h=pos.height*zoom;
   if(p.x>vw+140||p.x+w<-140||p.y>vh+140||p.y+h<-140)continue;
   const sx=w/pos.img.naturalWidth,sy=h/pos.img.naturalHeight;
@@ -322,7 +343,7 @@ function drawConstructionNightLights(){
 function constructionSceneItems(includePreview=true){
  const buildings=includePreview?renderedConstructionBuildings():constructionObjects.values();
  const list=[];for(const building of buildings){
-  const pos=constructionPlacement(building);if(!pos)continue;
+  const pos=constructionVisualPlacement(building);if(!pos)continue;
   const s=toScreen(pos.left,pos.top),dw=pos.width*zoom,dh=pos.height*zoom;
   if(s.x>vw+100||s.x+dw<-100||s.y>vh+100||s.y+dh<-100)continue;
   list.push({worldY:pos.worldY+(assetSortY(wm45HouseSortKey(building.houseId,building.level),1)-1)*pos.height,building,

@@ -34,6 +34,7 @@ function refreshDecoManifest(){
  if(typeof meshMergeManifest==='function')meshMergeManifest();
  // Clear obsolete blob URLs on scan: Image instances belonging to removed paths must be rebuilt.
  decoImageCache.clear();
+ if(window.WM54_PLAY_ONLY)return;
  for(const list of Object.values(ASSET_MANIFEST.decoGroups||{}))for(const row of list){
   for(const frame of (row.frames?.length?row.frames:[{path:row.path}])){if(!frame.path)continue;const im=new Image();im.onload=()=>{requestDraw();if(!$('decoModal').hidden)drawDecoPreview()};
   im.onerror=()=>console.warn('Missing Deco PNG',row.group,row.id,frame.path);im.src=frame.path;decoImageCache.set(frame.path,im);}
@@ -42,7 +43,12 @@ function refreshDecoManifest(){
  requestDraw();
 }
 function decoAsset(group,id){return(ASSET_MANIFEST.decoGroups?.[group]||[]).find(a=>a.id===id)}
-function decoImage(item){const a=decoAsset(item.group,item.assetId);return decoImageCache.get(item.variantPath||(a&&a.path))}
+function decoImage(item){
+ const path=item.variantPath||decoAsset(item.group,item.assetId)?.path;
+ if(!window.WM54_PLAY_ONLY)return decoImageCache.get(path);
+ const x=(item.tileX+.5)*TS+item.x,y=(item.tileY+.5)*TS+item.y;
+ if(wm54SpriteNear(x,y-item.height/2,Math.max(item.height,item.width)))return wm54RequestSprite(path);
+}
 // v33: Sort point follows the actual placed sprite's assigned Level, not the map Level.
 // Each Deco asset has independent Sort Y keys .../Level_1 through .../Level_5.
 // Legacy asset-level Sort Y remains the fallback for old maps and unsorted frames.

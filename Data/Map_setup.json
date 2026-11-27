@@ -13,7 +13,7 @@
       "schemaVersion": 5,
       "tileSize": 120,
       "createdAt": "2026-11-27T00:00:00+07:00",
-      "updatedAt": "2026-11-27T12:10:58.893Z",
+      "updatedAt": "2026-11-27T12:25:47.477Z",
       "generatedBounds": {
         "x": 0,
         "y": 0,
@@ -7056,7 +7056,7 @@
         {
           "x": 18,
           "y": 20,
-          "code": "304",
+          "code": "300",
           "landType": 0,
           "rotation": 90
         },
@@ -7400,7 +7400,7 @@
         {
           "x": 19,
           "y": 21,
-          "code": "304",
+          "code": "300",
           "landType": 0,
           "rotation": 0
         },
@@ -22810,11 +22810,11 @@
             {
               "x": 18,
               "y": 20,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 90,
               "level": 1,
-              "artCode": "004"
+              "artCode": "000"
             },
             {
               "x": 19,
@@ -23246,11 +23246,11 @@
             {
               "x": 19,
               "y": 21,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 0,
               "level": 1,
-              "artCode": "004"
+              "artCode": "000"
             },
             {
               "x": 20,
@@ -31466,6 +31466,32 @@
               "assetId": "9.decor",
               "rotation": 0,
               "variantPath": "Asset/Sprites/Deco/9.decor/Chibi traffic median and controller upgrades-9_r01_c02.png"
+            },
+            {
+              "id": "deco_mwyycssb_nnv2un",
+              "tileX": 15,
+              "tileY": 11,
+              "x": -43.6,
+              "y": 54.1,
+              "width": 32.8,
+              "height": 34.4,
+              "rotation": 0,
+              "group": "_flat",
+              "assetId": "78.decor",
+              "variantPath": "Asset/Sprites/Deco/78.decor/Vietnamese cozy street decor sprite atlas-1_r02_c05.png"
+            },
+            {
+              "id": "deco_mwyyd9h7_so1q77",
+              "tileX": 13,
+              "tileY": 13,
+              "x": 0,
+              "y": 18.6,
+              "width": 84,
+              "height": 105,
+              "rotation": 0,
+              "group": "_flat",
+              "assetId": "79.decor",
+              "variantPath": "Asset/Sprites/Deco/79.decor/Vietnamese farmer statues and rock gardens-1_r01_c02.png"
             }
           ]
         },
@@ -40438,11 +40464,11 @@
             {
               "x": 18,
               "y": 20,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 90,
               "level": 2,
-              "artCode": "104"
+              "artCode": "100"
             },
             {
               "x": 19,
@@ -40874,11 +40900,11 @@
             {
               "x": 19,
               "y": 21,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 0,
               "level": 2,
-              "artCode": "104"
+              "artCode": "100"
             },
             {
               "x": 20,
@@ -58053,11 +58079,11 @@
             {
               "x": 18,
               "y": 20,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 90,
               "level": 3,
-              "artCode": "204"
+              "artCode": "200"
             },
             {
               "x": 19,
@@ -58489,11 +58515,11 @@
             {
               "x": 19,
               "y": 21,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 0,
               "level": 3,
-              "artCode": "204"
+              "artCode": "200"
             },
             {
               "x": 20,
@@ -75668,11 +75694,11 @@
             {
               "x": 18,
               "y": 20,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 90,
               "level": 4,
-              "artCode": "304"
+              "artCode": "300"
             },
             {
               "x": 19,
@@ -76104,11 +76130,11 @@
             {
               "x": 19,
               "y": 21,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 0,
               "level": 4,
-              "artCode": "304"
+              "artCode": "300"
             },
             {
               "x": 20,
@@ -93387,11 +93413,11 @@
             {
               "x": 18,
               "y": 20,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 90,
               "level": 5,
-              "artCode": "404"
+              "artCode": "400"
             },
             {
               "x": 19,
@@ -93823,11 +93849,11 @@
             {
               "x": 19,
               "y": 21,
-              "code": "304",
+              "code": "300",
               "landType": 0,
               "rotation": 0,
               "level": 5,
-              "artCode": "404"
+              "artCode": "400"
             },
             {
               "x": 20,

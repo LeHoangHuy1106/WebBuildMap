@@ -20,6 +20,15 @@ function wm48DefaultMain(char){
   idle:{down:list(idle.down),up:list(idle.up),right:list(idle.right),left:list(idle.left)},
   height:38,walkFps:8.5,idleFps:1,sortY:.97,speed:82,shadow:{enabled:true,opacity:.74,width:.84}};
 }
+function wm48WalkFrames(char,direction,walk,sideIdle){
+ // The original side walk has only stride poses. Reuse the grounded pose
+ // between strides while keeping each PNG in its original settings group.
+ const passing=sideIdle?.[0];
+ const original=char.frames?.right;
+ if(char.id!=='main'||direction!=='right'||!passing||walk.length!==5||
+    !original||!walk.every(frame=>original.includes(frame))||walk.includes(passing))return walk;
+ return [walk[0],walk[1],passing,walk[2],walk[3],walk[4],passing];
+}
 function wm48SavedToLive(char,path){
  const fileList=char.files||[],orig=char.sourceFiles||fileList;
  let index=orig.indexOf(path);if(index<0)index=fileList.indexOf(path);
@@ -205,7 +214,9 @@ function wm48DrawMainPreview(){
  g.clearRect(0,0,w,h);g.fillStyle='#1a2e45';g.fillRect(0,0,w,h);
  for(let y=0;y<h;y+=20)for(let x=0;x<w;x+=20)if((Math.floor(y/20)+Math.floor(x/20))%2===0){g.fillStyle='#25415b';g.fillRect(x,y,20,20)}
  const mode=$('wm48MainPreview').value||'walk_down',mapped=mode==='walk_left'?'walk_right':mode;
- const groups=wm48GroupsFromDOM();const paths=groups[mapped]||[];
+ const groups=wm48GroupsFromDOM();
+ const listed=groups[mapped]||[];
+ const paths=mapped==='walk_right'?wm48WalkFrames(char,'right',listed,groups.idle_right):listed;
  const fps=wm48Clamp($('wm48Main'+(mode.startsWith('walk_')?'WalkFps':'IdleFps')).value,.2,24,8.5);
  const path=paths[Math.floor(state.elapsed*fps)%Math.max(1,paths.length)];
  const H=wm48Clamp($('wm48MainHeight').value,18,90,38)*2.3;

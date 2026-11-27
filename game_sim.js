@@ -12,13 +12,17 @@ const wm46Game = {
  frame(){
   if(!this.character)return null;
   const id=this.facing;
-  if(!this.moving){
-   const v=this.imgs.idle[id];
-   if(Array.isArray(v))return v[Math.floor(this.elapsed*this.idleFps)%v.length]||v[0]||null;
-   return v||this.imgs.idle.down?.[0]||null;
+  const track=this.moving?(this.imgs[id==='left'?'right':id]||this.imgs.down):
+   (this.imgs.idle[id]||this.imgs.idle.down);
+  const step=this.moving?this.animTime*this.walkFps:this.elapsed*this.idleFps;
+  const source=Array.isArray(track)?track[Math.floor(step)%Math.max(1,track.length)]:track;
+  if(window.WM54_PLAY_ONLY){
+   const image=wm54RequestSprite(source,-2);
+   if(Array.isArray(track))for(const path of track)wm54RequestSprite(path,-1);
+   if(image?.naturalWidth)this.lastSprite=image;
+   return this.lastSprite||null;
   }
-  const track=this.imgs[id==='left'?'right':id]||this.imgs.down;
-  return track[Math.floor(this.animTime*this.walkFps)%Math.max(1,track.length)]||null;
+  return source||null;
  },
  drawCharacter(){
   const img=this.frame();if(!img?.complete||!img.naturalWidth)return;
@@ -53,7 +57,10 @@ const wm46Game = {
     const contacts=typeof wm51HasZones==='function'&&wm51HasZones()?wm51Obstacles():null;
     while(available>.00001&&this.waypoints.length){
      const p=this.waypoints[0],dx=p.x-this.x,dy=p.y-this.y,d=Math.hypot(dx,dy);
-     if(d<.2){this.x=p.x;this.y=p.y;this.waypoints.shift();continue;}
+     if(d<.2){
+      if(contacts&&!wm51CanStand(p.x,p.y,6,contacts)){touchingObstacle=true;break;}
+      this.x=p.x;this.y=p.y;this.waypoints.shift();continue;
+     }
      if(Math.abs(dx)>=Math.abs(dy))this.facing=dx>0?'right':'left';
      else this.facing=dy>0?'down':'up';
      const travel=Math.min(available,d),nx=this.x+dx*travel/d,ny=this.y+dy*travel/d;
@@ -95,6 +102,7 @@ function wm46CanWalk(x,y){
 function wm46WorldWalkable(x,y){return wm46CanWalk(Math.floor(x/TS),Math.floor(y/TS));}
 function wm46NearestSpawn(){
  if(!map.size)return null;
+ const obstacles=typeof wm51Obstacles==='function'?wm51Obstacles():null;
  let best=null,bestD=Infinity;
  for(const [coord,t] of map){
   const [ix,iy]=coord.split(',').map(Number);if(!wm46CanWalk(ix,iy))continue;
@@ -105,7 +113,7 @@ function wm46NearestSpawn(){
    const offsets=[[0,0],[22,0],[-22,0],[0,22],[0,-22],[30,30],[-30,-30]];
    for(const [ox,oy] of offsets){
     const pos={x:center.x+ox,y:center.y+oy};
-    if(typeof wm51HasZones==='function'&&wm51HasZones()&&!wm51CanStand(pos.x,pos.y,6))continue;
+    if(obstacles?.length&&!wm51CanStand(pos.x,pos.y,6,obstacles))continue;
     bestD=d+boost;best=pos;break;
    }
   }
@@ -250,18 +258,28 @@ function wm48UseCharacterDefaults(char){
 }
 function wm46LoadCharacter(char){
  const g=wm46Game;g.character=char;g.imgs={up:[],down:[],right:[],idle:{}};
+ g.lastSprite=null;
  const settings=wm48SettingsFor(char);
+ const images=new Map();
+ const load=path=>{
+  if(window.WM54_PLAY_ONLY)return path;
+  if(!images.has(path)){
+   const image=new Image();image.onload=()=>requestDraw();image.src=path;
+   images.set(path,image);
+  }
+  return images.get(path);
+ };
  for(const [dir,paths] of Object.entries(settings.frames||{})){
-  g.imgs[dir]=(paths||[]).map(p=>{const i=new Image();i.onload=()=>requestDraw();i.src=p;return i;});
+  g.imgs[dir]=wm48WalkFrames(char,dir,paths||[],settings.idle?.right).map(load);
  }
  for(const [dir,paths] of Object.entries(settings.idle||{})){
-  const load=p=>{const i=new Image();i.onload=()=>requestDraw();i.src=p;return i;};
   g.imgs.idle[dir]=Array.isArray(paths)?paths.map(load):load(paths);
  }
 }
-function wm46ZoomLimit(){return window.WM54_PLAY_ONLY?10:WM46_MAX_ZOOM;}
+function wm46ZoomLimit(){return WM46_MAX_ZOOM;}
 function wm46SetZoom(value){
- zoom=Math.max(.35,Math.min(wm46ZoomLimit(),value));
+ const minimum=window.WM54_PLAY_ONLY?4.5:.35;
+ zoom=Math.max(minimum,Math.min(wm46ZoomLimit(),value));
  wm46Game.centerCamera();
  const label=Math.round(zoom*100)+'%';
  $('zoomLabel').textContent=label;
@@ -270,7 +288,7 @@ function wm46SetZoom(value){
  if(window.WM54_PLAY_ONLY&&$('wm54PlayZoom')){
   $('wm54PlayZoom').textContent=label;
   $('wm54PlayZoomIn').disabled=zoom>=wm46ZoomLimit();
-  $('wm54PlayZoomOut').disabled=zoom<=.35;
+  $('wm54PlayZoomOut').disabled=zoom<=minimum;
  }
  requestDraw();
 }
