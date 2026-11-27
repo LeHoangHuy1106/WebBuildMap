@@ -4,9 +4,10 @@
 const wm46Game = {
  active:false, switching:false, paused:false, character:null, imgs:{up:[],down:[],right:[],idle:{}},
  x:0,y:0,waypoints:[],blockedTime:0,facing:'down',moving:false,elapsed:0,animTime:0,raf:0,lastFrame:0,
- speed:82,height:38,walkFps:8.5,idleFps:.8,sortY:.97,shadow:{enabled:true,opacity:.74,width:.84},marker:null,resumeTraffic:false,previousSimPaused:false,selected:null,lastEditorGrid:true,lastEditorTool:'paint',lastZoom:1,lastCamera:{x:0,y:0},
- sceneItem(){return {worldY:this.y+(this.sortY-1)*this.height,draw:()=>this.drawCharacter(),drawGroundShadow:(c)=>this.drawFeet(c),drawShadow:()=>this.drawCastShadow()};},
- centerCamera(){cam.x=this.x;cam.y=this.y-this.height*.5;},
+ speed:82,height:38,groundScale:1,walkFps:8.5,idleFps:.8,sortY:.97,shadow:{enabled:true,opacity:.74,width:.84},marker:null,resumeTraffic:false,previousSimPaused:false,selected:null,lastEditorGrid:true,lastEditorTool:'paint',lastZoom:1,lastCamera:{x:0,y:0},
+ visualHeight(){const target=wm52RoadSurfaceScaleAt(this.x,this.y);return this.height*(target>=1?1:(Number.isFinite(this.groundScale)?this.groundScale:target));},
+ sceneItem(){return {worldY:this.y+(this.sortY-1)*this.visualHeight(),draw:()=>this.drawCharacter(),drawGroundShadow:(c)=>this.drawFeet(c),drawShadow:()=>this.drawCastShadow()};},
+ centerCamera(){cam.x=this.x;cam.y=this.y-this.visualHeight()*.5;},
  frame(){
   if(!this.character)return null;
   const id=this.facing;
@@ -20,7 +21,7 @@ const wm46Game = {
  },
  drawCharacter(){
   const img=this.frame();if(!img?.complete||!img.naturalWidth)return;
-  const h=this.height*zoom, w=h*(img.naturalWidth/img.naturalHeight);
+  const h=this.visualHeight()*zoom, w=h*(img.naturalWidth/img.naturalHeight);
   const s=toScreen(this.x,this.y);
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   if(this.moving&&this.facing==='left'){
@@ -31,12 +32,12 @@ const wm46Game = {
  drawFeet(g){
   if(this.shadow?.enabled===false)return;
   const s=toScreen(this.x,this.y);
-  wm49PaintMainContactShadow(g,s.x,s.y,this.height*zoom,this.shadow?.opacity??.74,this.shadow?.width??.84);
+  wm49PaintMainContactShadow(g,s.x,s.y,this.visualHeight()*zoom,this.shadow?.opacity??.74,this.shadow?.width??.84);
  },
  drawCastShadow(){
   if(this.shadow?.enabled===false||!simConfig.shadows)return;
   const img=this.frame();if(!img?.complete||!img.naturalWidth)return;
-  const h=this.height*zoom,w=h*(img.naturalWidth/img.naturalHeight);
+  const h=this.visualHeight()*zoom,w=h*(img.naturalWidth/img.naturalHeight);
   castFullSpriteShadow(img,this.x,this.y,w,h,.5,1,this.moving&&this.facing==='left',.85*(this.shadow?.opacity??.74)/.74);
  },
  update(ts){
@@ -73,6 +74,7 @@ const wm46Game = {
    }else this.blockedTime=0;
    this.moving=this.waypoints.length>0;
    if(!this.moving&&this.marker?.valid&&this.marker.arrivedAt==null)this.marker.arrivedAt=this.elapsed+.65;
+   this.groundScale=wm54GroundScaleStep(this.groundScale,this.x,this.y,dt);
    this.centerCamera();
    if($('gamePosInfo'))$('gamePosInfo').textContent=`X: ${Math.round(this.x)} • Y: ${Math.round(this.y)}`;
    if($('gameMotionInfo'))$('gameMotionInfo').textContent=touchingObstacle?'Đang chờ vật cản':this.moving?'Đang đi bộ':'Đứng yên';
@@ -241,7 +243,7 @@ function wm46Start(){
  if(!simMode){toggleSimulation(true);if(!simMode){notify('Chưa bật được mô phỏng thế giới. Kiểm tra các ô Map lỗi trước khi chơi.');return;}}
  // A live game starts the shared world clock; restore the old paused state on exit.
  simPaused=false;simLast=0;
- g.x=origin.x;g.y=origin.y;g.waypoints=[];g.blockedTime=0;g.marker=null;g.facing='down';g.moving=false;g.paused=false;g.elapsed=0;g.animTime=0;g.lastFrame=0;
+ g.x=origin.x;g.y=origin.y;g.groundScale=wm52RoadSurfaceScaleAt(g.x,g.y);g.waypoints=[];g.blockedTime=0;g.marker=null;g.facing='down';g.moving=false;g.paused=false;g.elapsed=0;g.animTime=0;g.lastFrame=0;
  const charSettings=wm48SettingsFor(selected);
  g.height=Math.max(18,Math.min(90,Number($('gameCharHeight').value)||charSettings.height));
  g.speed=Math.max(35,Math.min(160,Number($('gameCharSpeed').value)||charSettings.speed));

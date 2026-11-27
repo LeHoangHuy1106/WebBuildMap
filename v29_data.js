@@ -53,6 +53,8 @@ function wm29ShowLevel(lev,skipSnap=false){
   if(entry.simulation){
    simConfig.vehicleScale=Math.max(15,Math.min(120,Number(entry.simulation.vehicleScale??30)));
    simConfig.carScale=Math.max(20,Math.min(120,Number(entry.simulation.carScale??42)));
+   if(typeof wm53RestoreRoadCharacterScale==='function')wm53RestoreRoadCharacterScale(entry.simulation.roadCharacterScale);
+   if(typeof wm54RestoreRoadCurbWidth==='function')wm54RestoreRoadCurbWidth(entry.simulation.roadCurbWidth);
    if(typeof updateSimUI==='function')updateSimUI();
   }
   const layer=entry.levels[lev];map.clear();

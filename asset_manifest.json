@@ -736,10 +736,10 @@
       ],
       "frames": {
         "down": [
-          "Asset/Sprites/Pedestrians/7.nguoi/1.png",
-          "Asset/Sprites/Pedestrians/7.nguoi/2.png",
-          "Asset/Sprites/Pedestrians/7.nguoi/3.png",
-          "Asset/Sprites/Pedestrians/7.nguoi/4.png"
+          "Asset/Sprites/Pedestrians/7.nguoi/9.png",
+          "Asset/Sprites/Pedestrians/7.nguoi/11.png",
+          "Asset/Sprites/Pedestrians/7.nguoi/12.png",
+          "Asset/Sprites/Pedestrians/7.nguoi/10.png"
         ],
         "right": [
           "Asset/Sprites/Pedestrians/7.nguoi/5.png",
@@ -748,10 +748,10 @@
           "Asset/Sprites/Pedestrians/7.nguoi/8.png"
         ],
         "up": [
-          "Asset/Sprites/Pedestrians/7.nguoi/9.png",
-          "Asset/Sprites/Pedestrians/7.nguoi/10.png",
-          "Asset/Sprites/Pedestrians/7.nguoi/11.png",
-          "Asset/Sprites/Pedestrians/7.nguoi/12.png"
+          "Asset/Sprites/Pedestrians/7.nguoi/4.png",
+          "Asset/Sprites/Pedestrians/7.nguoi/3.png",
+          "Asset/Sprites/Pedestrians/7.nguoi/2.png",
+          "Asset/Sprites/Pedestrians/7.nguoi/1.png"
         ]
       }
     },
@@ -5408,7 +5408,127 @@
     }
   },
   "assetSortY": {
-    "Deco/Trees/tree_01": 1
+    "Deco/Trees/tree_01": 1,
+    "Constructions/Level_4/Houses/001_001_2_0_1 2": 0.957,
+    "Vehicles/Bikes/bike_8": 0.851,
+    "Vehicles/Bikes/bike_1": 0.949,
+    "Vehicles/Bikes/xe": 0.76,
+    "Deco/Trees/tree_01/Level_1": 0.7809999999999999,
+    "Deco/Trees/tree_01/Level_4": 1,
+    "Vehicles/Cars/xe3": 0.76,
+    "Vehicles/Cars/xe1": 0.76,
+    "Vehicles/Cars/22.xe": 0.76,
+    "Vehicles/Cars/20.xe": 0.76,
+    "Vehicles/Cars/1.xe": 0.784,
+    "Vehicles/Cars/3.xe": 0.791,
+    "Vehicles/Cars/6.xe": 0.76,
+    "Vehicles/Cars/10.xe": 0.76,
+    "Vehicles/Cars/11.xe": 0.76,
+    "Vehicles/Cars/12.xe": 0.76,
+    "Vehicles/Cars/14.xe": 0.76,
+    "Vehicles/Cars/21.xe": 0.76,
+    "Pedestrians/7.nguoi": 0.97,
+    "Pedestrians/8.nguoi": 0.97,
+    "Pedestrians/6.nguoi": 0.97,
+    "Pedestrians/5.nguoi": 0.97,
+    "Pedestrians/1.nguoi": 0.97,
+    "Pedestrians/2.nguoi": 0.97,
+    "Pedestrians/3.nguoi": 0.97,
+    "Pedestrians/4.nguoi": 0.97,
+    "Vehicles/Bikes/2.xe": 0.863,
+    "Vehicles/Bikes/4.xe": 0.76,
+    "Vehicles/Bikes/5.xe": 0.76,
+    "Vehicles/Bikes/8.xe": 0.76,
+    "Constructions/Level_4/Houses/house_04_01": 1,
+    "Constructions/Level_4/Houses/house_04_04": 1,
+    "Pedestrians/9.nguoi": 0.97,
+    "Pedestrians/10.nguoi": 0.97,
+    "Pedestrians/11.nguoi": 0.97,
+    "Vehicles/Cars/7.xe": 0.76,
+    "Vehicles/Cars/13.xe": 0.76,
+    "Vehicles/Cars/17.xe": 0.76,
+    "Vehicles/Cars/23.xe": 0.76,
+    "Vehicles/Bikes/19.xe": 0.76,
+    "Vehicles/Bikes/16.xe": 0.76,
+    "Vehicles/Bikes/15.xe": 0.76,
+    "Constructions/Level_4/Houses/house_04_02": 0.98,
+    "Constructions/Level_4/Houses/house_04_03": 1,
+    "Vehicles/Bikes/24.xe": 0.76,
+    "Vehicles/Bikes/9.xe": 0.76,
+    "Vehicles/Bikes/18.xe": 0.76,
+    "Constructions/Level_1/Houses/house_02": 1,
+    "Constructions/Level_1/Houses/house_01": 1,
+    "Constructions/Level_1/Houses/house_04": 1,
+    "Constructions/Level_1/Houses/house_03": 1,
+    "Constructions/Level_1/Houses/house_05": 1,
+    "Constructions/Level_1/Houses/house_06": 1,
+    "Constructions/Level_1/Houses/house_07": 1,
+    "Constructions/Level_1/Houses/house_08": 1,
+    "Constructions/Level_1/Houses/house_09": 1,
+    "Constructions/Level_1/Houses/house_10": 1,
+    "Constructions/Level_1/Houses/house_11": 1,
+    "Constructions/Level_1/Houses/house_13": 1,
+    "Constructions/Level_1/Houses/house_14": 1,
+    "Constructions/Level_1/Houses/house_15": 1,
+    "Constructions/Level_1/Houses/L1:house_01": 1,
+    "Constructions/Level_1/Houses/L1:house_02": 1,
+    "Constructions/Level_1/Houses/L1:house_03": 1,
+    "Constructions/Level_1/Houses/L1:house_04": 1,
+    "Constructions/Level_1/Houses/L1:house_05": 1,
+    "Constructions/Level_1/Houses/L1:house_06": 1,
+    "Constructions/Level_1/Houses/L1:house_07": 1,
+    "Constructions/Level_1/Houses/L1:house_08": 1,
+    "Constructions/Level_1/Houses/L1:house_09": 1,
+    "Constructions/Level_1/Houses/L1:house_10": 1,
+    "Constructions/Level_1/Houses/L1:house_11": 1,
+    "Constructions/Level_1/Houses/L1:house_13": 1,
+    "Constructions/Level_1/Houses/L1:house_14": 1,
+    "Constructions/Level_1/Houses/L1:house_15": 1,
+    "Constructions/Level_2/Houses/L2:house_03": 1,
+    "Constructions/Level_2/Houses/L2:house_04": 1,
+    "Constructions/Level_2/Houses/L2:house_06": 1,
+    "Constructions/Level_2/Houses/L2:house_09": 1,
+    "Constructions/Level_2/Houses/L2:house_11": 1,
+    "Constructions/Level_2/Houses/L2:house_14": 1,
+    "Constructions/Level_2/Houses/L2:house_15": 1,
+    "Constructions/Level_3/Houses/L3:house_01": 1,
+    "Constructions/Level_3/Houses/L3:house_05": 1,
+    "Constructions/Level_3/Houses/L3:house_07": 1,
+    "Constructions/Level_3/Houses/L3:house_09": 1,
+    "Constructions/Level_3/Houses/L3:house_10": 1,
+    "Constructions/Level_3/Houses/L3:house_11": 1,
+    "Constructions/Level_3/Houses/L3:house_12": 1,
+    "Constructions/Level_3/Houses/L3:house_14": 1,
+    "Constructions/Level_3/Houses/L3:house_15": 1,
+    "Constructions/Level_4/Houses/L4:house_01": 1,
+    "Constructions/Level_4/Houses/L4:house_04": 1,
+    "Constructions/Level_4/Houses/house_04_06": 1,
+    "Constructions/Level_4/Houses/L4:house_05": 1,
+    "Constructions/Level_4/Houses/L4:house_06": 1,
+    "Constructions/Level_4/Houses/L4:house_08": 1,
+    "Constructions/Level_4/Houses/L4:house_09": 1,
+    "Constructions/Level_4/Houses/L4:house_10": 1,
+    "Constructions/Level_4/Houses/L4:house_11": 1,
+    "Constructions/Level_4/Houses/L4:house_14": 1,
+    "Deco/_flat/109.decor/Level_1": 0.878,
+    "Deco/_flat/110.decor/Level_1": 0.822,
+    "Deco/_flat/111.decor/Level_1": 0.672,
+    "Deco/_flat/112.decor/Level_1": 0.777,
+    "Deco/_flat/113.decor/Level_1": 0.704,
+    "Deco/_flat/114.decor/Level_1": 0.919,
+    "Deco/_flat/115.decor/Level_1": 0.833,
+    "Deco/_flat/116.decor/Level_1": 0.855,
+    "Deco/_flat/117.decor/Level_1": 0.855,
+    "Deco/_flat/119.decor/Level_1": 0.83,
+    "Deco/_flat/120.decor/Level_1": 0.778,
+    "Deco/_flat/121.decor/Level_1": 0.785,
+    "Deco/_flat/122.decor/Level_1": 0.775,
+    "Deco/_flat/decor2/Level_1": 0.923,
+    "Deco/_flat/Mini/Level_1": 0.807,
+    "Deco/_flat/84.decor/Level_1": 0.844,
+    "Deco/_flat/85.decor/Level_1": 0.848,
+    "Deco/_flat/86.decor/Level_1": 0.84,
+    "Deco/_flat/15.decor/Level_1": 1
   },
   "constructions": {
     "1": [
@@ -7506,6 +7626,891 @@
       },
       "imageWidth": 290,
       "imageHeight": 273,
+      "calibrated": false
+    },
+    "L1:house_01": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_02": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_03": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_04": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_05": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_06": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_07": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_08": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_09": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_10": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_11": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_12": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_13": {
+      "rect": {
+        "x": 103.00002113963134,
+        "y": 261.9210913344285,
+        "width": 309.8026578139024,
+        "height": 221.01316919537427
+      },
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": false,
+        "x": 10,
+        "y": 100,
+        "width": 80,
+        "height": 13,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_14": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L1:house_15": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_01": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_02": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_03": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_04": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_05": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_06": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_07": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_08": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_09": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_10": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_11": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_12": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_13": {
+      "rect": {
+        "x": 103.00002113963134,
+        "y": 261.9210913344285,
+        "width": 309.8026578139024,
+        "height": 221.01316919537427
+      },
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": false,
+        "x": 10,
+        "y": 100,
+        "width": 80,
+        "height": 13,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L2:house_14": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L2:house_15": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_01": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_02": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_03": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_04": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_05": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_06": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_07": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_08": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_09": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_10": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_11": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_12": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_13": {
+      "rect": {
+        "x": 103.00002113963134,
+        "y": 261.9210913344285,
+        "width": 309.8026578139024,
+        "height": 221.01316919537427
+      },
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": false,
+        "x": 10,
+        "y": 100,
+        "width": 80,
+        "height": 13,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L3:house_14": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L3:house_15": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_01": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_02": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_03": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_04": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_05": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_06": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_07": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_08": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_09": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_10": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_11": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_12": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_13": {
+      "rect": {
+        "x": 103.00002113963134,
+        "y": 261.9210913344285,
+        "width": 309.8026578139024,
+        "height": 221.01316919537427
+      },
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": false,
+        "x": 10,
+        "y": 100,
+        "width": 80,
+        "height": 13,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L4:house_14": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L4:house_15": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_01": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_02": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_03": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_04": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_05": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_06": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_07": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_08": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_09": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_10": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_11": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_12": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_13": {
+      "rect": {
+        "x": 103.00002113963134,
+        "y": 261.9210913344285,
+        "width": 309.8026578139024,
+        "height": 221.01316919537427
+      },
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": false,
+        "x": 10,
+        "y": 100,
+        "width": 80,
+        "height": 13,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L5:house_14": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
+      "calibrated": false
+    },
+    "L5:house_15": {
+      "rect": {
+        "x": 44,
+        "y": 161,
+        "width": 205,
+        "height": 110
+      },
+      "imageWidth": 293,
+      "imageHeight": 283,
       "calibrated": false
     },
     "house_01": {

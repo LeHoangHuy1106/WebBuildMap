@@ -1,3 +1,11 @@
+> **MỚI v54:** Biên đường mỗi cạnh 0/1 chỉnh được 0–30px, mặc định 5px thay 20px; khôi phục ngay 100% khi Main/NPC bước lên lề hoặc vỉa hè. Xem [README_V54.md](README_V54.md).
+
+> **Mới v53:** Scale Main/NPC trên mặt đường chỉnh 50–100% (mặc định 85%), viền đường 20px luôn 100%. Xem [README_V53.md](README_V53.md).
+
+> **MỚI v52:** Main và NPC đi bộ tự thu nhỏ còn 95% khi bước khỏi dải lề 20px (bit 0) xuống lòng đường và trở lại 100% khi lên lề. Hỗ trợ tile xoay, giữ điểm chân/bóng, không ảnh hưởng xe. Xem [README_V52.md](README_V52.md).
+
+> **MỚI v51:** Thiết lập vùng tiếp xúc kéo thả cho House, Deco theo Level, Cars/Bikes theo hướng để Main Character không đi xuyên qua. Xem [README_V51.md](README_V51.md).
+
 **MỚI v49:** Main Character không phân Level; bổ sung bóng chân rõ nét và bóng đổ chung với NPC, chỉnh được trong Setting. Xem [README_V49.md](README_V49.md).
 
 # World Map Builder v48

@@ -399,7 +399,7 @@ body.wm35-server .wm35-manual-folder{display:none}
 <div class="app">
 <header class="topbar wm30-topbar" aria-label="Thanh điều khiển ứng dụng">
  <div class="wm30-title-row">
-  <div class="brand wm30-brand"><span class="brandmark">▦</span><div><small>THẤT NGHIỆP VỀ QUÊ</small><strong>WORLD MAP BUILDER <span class="wm30-version">v51</span></strong></div></div>
+  <div class="brand wm30-brand"><span class="brandmark">▦</span><div><small>THẤT NGHIỆP VỀ QUÊ</small><strong>WORLD MAP BUILDER <span class="wm30-version">v54</span></strong></div></div>
   <span class="wm30-brand-separator" aria-hidden="true"></span>
   <nav class="wm30-menubar" aria-label="Menu ứng dụng">
    <div class="wm30-menu-container">
@@ -498,6 +498,8 @@ body.wm35-server .wm35-manual-folder{display:none}
       <div class="sim-field"><label for="pedestrianCount">Tổng người đi bộ tối đa <output id="pedestrianCountNum">25</output></label><input id="pedestrianCount" type="range" min="0" max="300" step="1" value="25"/></div>
       <div class="sim-field"><label for="pedestrianSpeed">Tốc độ đi bộ <output id="pedestrianSpeedNum">36 px/s</output></label><input id="pedestrianSpeed" type="range" min="10" max="90" value="36"/></div>
       <div class="sim-field"><label for="pedestrianHeight">Chiều cao nhân vật <output id="pedestrianHeightNum">54 px</output></label><input id="pedestrianHeight" type="range" min="25" max="110" value="54"/></div>
+      <div class="sim-field"><label for="roadCurbWidth">↔ Độ rộng biên vỉa hè mỗi cạnh <output id="roadCurbWidthNum">5 px</output></label><input id="roadCurbWidth" type="range" min="0" max="30" step="1" value="5"/><div class="sim-mini">Mỗi cạnh đường có bit 0 là biên/vỉa hè rộng 0–30px trong tile 120×120. Mặc định 5px. Cạnh bit 1 là lối lưu thông.</div></div>
+      <div class="sim-field"><label for="roadCharacterScale">👣 Kích thước khi xuống mặt đường <output id="roadCharacterScaleNum">85%</output></label><input id="roadCharacterScale" type="range" min="50" max="100" step="1" value="85"/><div class="sim-mini">Trên dải lề (độ rộng điều chỉnh ở trên): 100%. Xuống mặt đường: tỷ lệ này. Main và NPC đi bộ tự trở về 100% khi lên lề, kể cả khi dừng.</div></div>
       <label class="sim-check"><input type="checkbox" id="pedestrianEnabled" checked/> Bật mô phỏng người đi bộ</label>
       <div class="sim-actions"><button type="button" class="sim-action main" id="resetPedestrians">🎲 Phát sinh người đi bộ</button></div>
       <div class="sim-mini">Hiện có <b id="pedestrianLiveCount">0</b> người · Dùng chung % mật độ giao thông theo 5 giờ (số tối đa riêng). Vùng đi: vỉa hè thường; viền ngoài cụm công trình; dải 30% vạch qua đường 304; cầu 311/312; dải ven sông 10px tại cạnh bit 0. Hướng trái lật từ sprite phải.</div>
@@ -881,10 +883,10 @@ $('undoBtn').onclick=()=>undoRedo(history,future,true);$('redoBtn').onclick=()=>
 function replaceMap(newMap,bounds=null){const beforeBounds=generatedBounds;generatedBounds=bounds;const before=[...map].map(([k,v])=>[k,clone(v)]),after=[...newMap].map(([k,v])=>[k,clone(v)]);const beforeBuildings=typeof constructionObjects!=='undefined'?[...constructionObjects]:[];const beforeDeco=typeof allDecorations==='function'?allDecorations():[];if(typeof clearAllDecorations==='function')clearAllDecorations();if(typeof constructionObjects!=='undefined')constructionObjects.clear();history.push({type:'snapshot',before,after,beforeBounds,afterBounds:bounds,beforeBuildings,afterBuildings:[],beforeDeco,afterDeco:[]});if(history.length>80)history.shift();future=[];map=newMap;updateStats();saveSoon()}
 $('clearBtn').onclick=()=>{if(!map.size)return;if(confirm('Xóa toàn bộ ô trên map hiện tại? Có thể hoàn tác bằng Ctrl+Z.')){replaceMap(new Map());notify('Đã xóa map')}};
 $('centerBtn').onclick=()=>{cam={x:0,y:0};zoom=1;$('zoomLabel').textContent='100%';requestDraw()};
-function serializeMap(){const tiles=[...map.entries()].map(([k,v])=>{const [x,y]=k.split(',').map(Number);return{x,y,code:v.code,rotation:v.rotation,landType:v.code==='305'?(v.landType||0):undefined}}).sort((a,b)=>a.y-b.y||a.x-b.x);return {format:'thất-nghiệp-về-quê-map',schemaVersion:4,landTypeLegend:{0:'sidewalk',1:'construction',2:'administrative'},generatedBounds:generatedBounds?{...generatedBounds}:null,mapName:$('mapName').value.trim()||'Map mới',tileSize:120,origin:'signed-grid',levelIndex:3,sourceAsset:'Asset/Sprites/Roads/Level_4',codeScheme:'xab: x=level-1, ab=tile-type 00..12; rotation=90*n',simulation:{headlights:{...headlights},trafficLights:{enabled:trafficConfig.enabled,green:trafficConfig.green,yellow:trafficConfig.yellow},weather:{mode:weather.mode,intensity:weather.intensity,wind:weather.wind},vehicleCount:simConfig.count,carCount:simConfig.carCount,bikeInnerPercent:simConfig.bikeInnerPercent,enabledCars:[...enabledCarIds],trafficDensity:[...trafficDensity],pedestrians:{...pedestrianConfig,enabledIds:[...enabledPedestrianIds]},hand:simConfig.hand,speedMin:simConfig.speedMin,speedMax:simConfig.speedMax,vehicleScale:simConfig.vehicleScale,carScale:simConfig.carScale,shadows:simConfig.shadows,enabledBikes:[...enabledBikeIds],shadowSettings:{...shadowSettings},dayNight:{enabled:dayNight.enabled,minute:Math.floor(dayNight.minute),speed:dayNight.speed}},tiles}}
+function serializeMap(){const tiles=[...map.entries()].map(([k,v])=>{const [x,y]=k.split(',').map(Number);return{x,y,code:v.code,rotation:v.rotation,landType:v.code==='305'?(v.landType||0):undefined}}).sort((a,b)=>a.y-b.y||a.x-b.x);return {format:'thất-nghiệp-về-quê-map',schemaVersion:4,landTypeLegend:{0:'sidewalk',1:'construction',2:'administrative'},generatedBounds:generatedBounds?{...generatedBounds}:null,mapName:$('mapName').value.trim()||'Map mới',tileSize:120,origin:'signed-grid',levelIndex:3,sourceAsset:'Asset/Sprites/Roads/Level_4',codeScheme:'xab: x=level-1, ab=tile-type 00..12; rotation=90*n',simulation:{headlights:{...headlights},trafficLights:{enabled:trafficConfig.enabled,green:trafficConfig.green,yellow:trafficConfig.yellow},weather:{mode:weather.mode,intensity:weather.intensity,wind:weather.wind},vehicleCount:simConfig.count,carCount:simConfig.carCount,bikeInnerPercent:simConfig.bikeInnerPercent,enabledCars:[...enabledCarIds],trafficDensity:[...trafficDensity],pedestrians:{...pedestrianConfig,enabledIds:[...enabledPedestrianIds]},hand:simConfig.hand,speedMin:simConfig.speedMin,speedMax:simConfig.speedMax,vehicleScale:simConfig.vehicleScale,carScale:simConfig.carScale,roadCurbWidth:simConfig.roadCurbWidth,roadCharacterScale:simConfig.roadCharacterScale,shadows:simConfig.shadows,enabledBikes:[...enabledBikeIds],shadowSettings:{...shadowSettings},dayNight:{enabled:dayNight.enabled,minute:Math.floor(dayNight.minute),speed:dayNight.speed}},tiles}}
 function download(filename,text){const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportBtn').onclick=()=>{const data=serializeMap();download((data.mapName.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'_')||'map')+'.json',JSON.stringify(data,null,2));notify(`Đã xuất JSON: ${data.tiles.length} ô`)};
-$('fileImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.tileSize!==120)throw new Error('JSON có tileSize khác 120 px.');if(!Array.isArray(obj.tiles))throw new Error('JSON không có danh sách tiles.');if(Number(obj.schemaVersion||1)<2)throw new Error('JSON v1 dùng bảng mã tile cũ. Hãy dùng file JSON v2 vì mã 300–312 đã được cấp lại cho ZIP mới.');const m=new Map();for(const v of obj.tiles){const x=Number(v.x),y=Number(v.y),code=normalizeCode(v.code),rotation=safeRotation(v.rotation||0);if(!Number.isInteger(x)||!Number.isInteger(y)||Math.abs(x)>500000||Math.abs(y)>500000)throw new Error('Tọa độ ô không hợp lệ');if(!/^\d{3}$/.test(code))throw new Error('Mã ô không đúng cấu trúc xab');m.set(key(x,y),{code:code==='313'||code==='314'?'305':code,rotation,landType:code==='313'?1:code==='314'?2:Math.max(0,Math.min(2,Number(v.landType)||0))})}if(map.size&&!confirm(`Nạp ${m.size} ô từ JSON và thay thế map hiện tại?`))return;replaceMap(m,obj.generatedBounds||null);if(obj.simulation){restoreHeadlights(obj.simulation.headlights);restoreTrafficConfig(obj.simulation.trafficLights);restoreWeather(obj.simulation.weather);simConfig.count=Math.max(0,Math.min(300,Number(obj.simulation.vehicleCount)||0));simConfig.carCount=Math.max(0,Math.min(200,Number(obj.simulation.carCount??12)||0));simConfig.bikeInnerPercent=Math.max(0,Math.min(100,Number(obj.simulation.bikeInnerPercent??25)||0));restoreTrafficDensity(obj.simulation.trafficDensity);simConfig.hand=obj.simulation.hand==='left'?'left':'right';simConfig.speedMin=Math.max(10,Math.min(180,Number(obj.simulation.speedMin??(obj.simulation.speed?Number(obj.simulation.speed)*.7:35))));simConfig.speedMax=Math.max(simConfig.speedMin,Math.min(210,Number(obj.simulation.speedMax??(obj.simulation.speed?Number(obj.simulation.speed)*1.3:105))));simConfig.vehicleScale=Math.max(15,Math.min(120,Number(obj.simulation.vehicleScale??30)));simConfig.carScale=Math.max(20,Math.min(120,Number(obj.simulation.carScale??42)));simConfig.shadows=obj.simulation.shadows!==false;restoreShadowSettings(obj.simulation.shadowSettings);restoreDayNight(obj.simulation.dayNight);restoreEnabledBikes(obj.simulation.enabledBikes);restoreEnabledCars(obj.simulation.enabledCars);restorePedestrianConfig(obj.simulation.pedestrians);updateSimUI();syncDayNightUI(true)}$('mapName').value=obj.mapName||'Map nhập từ JSON';saveSoon();fitMap();const misses=[...new Set([...m.values()].map(t=>t.code))].filter(c=>!TILE_SOURCES[c]);notify(`Đã nhập ${m.size} ô${misses.length?'; thiếu sprite cho: '+misses.join(', '):''}`)}catch(err){alert('Không thể nhập file JSON: '+err.message)}finally{e.target.value=''}});
+$('fileImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.tileSize!==120)throw new Error('JSON có tileSize khác 120 px.');if(!Array.isArray(obj.tiles))throw new Error('JSON không có danh sách tiles.');if(Number(obj.schemaVersion||1)<2)throw new Error('JSON v1 dùng bảng mã tile cũ. Hãy dùng file JSON v2 vì mã 300–312 đã được cấp lại cho ZIP mới.');const m=new Map();for(const v of obj.tiles){const x=Number(v.x),y=Number(v.y),code=normalizeCode(v.code),rotation=safeRotation(v.rotation||0);if(!Number.isInteger(x)||!Number.isInteger(y)||Math.abs(x)>500000||Math.abs(y)>500000)throw new Error('Tọa độ ô không hợp lệ');if(!/^\d{3}$/.test(code))throw new Error('Mã ô không đúng cấu trúc xab');m.set(key(x,y),{code:code==='313'||code==='314'?'305':code,rotation,landType:code==='313'?1:code==='314'?2:Math.max(0,Math.min(2,Number(v.landType)||0))})}if(map.size&&!confirm(`Nạp ${m.size} ô từ JSON và thay thế map hiện tại?`))return;replaceMap(m,obj.generatedBounds||null);if(obj.simulation){restoreHeadlights(obj.simulation.headlights);restoreTrafficConfig(obj.simulation.trafficLights);restoreWeather(obj.simulation.weather);simConfig.count=Math.max(0,Math.min(300,Number(obj.simulation.vehicleCount)||0));simConfig.carCount=Math.max(0,Math.min(200,Number(obj.simulation.carCount??12)||0));simConfig.bikeInnerPercent=Math.max(0,Math.min(100,Number(obj.simulation.bikeInnerPercent??25)||0));restoreTrafficDensity(obj.simulation.trafficDensity);simConfig.hand=obj.simulation.hand==='left'?'left':'right';simConfig.speedMin=Math.max(10,Math.min(180,Number(obj.simulation.speedMin??(obj.simulation.speed?Number(obj.simulation.speed)*.7:35))));simConfig.speedMax=Math.max(simConfig.speedMin,Math.min(210,Number(obj.simulation.speedMax??(obj.simulation.speed?Number(obj.simulation.speed)*1.3:105))));simConfig.vehicleScale=Math.max(15,Math.min(120,Number(obj.simulation.vehicleScale??30)));simConfig.carScale=Math.max(20,Math.min(120,Number(obj.simulation.carScale??42)));wm53RestoreRoadCharacterScale(obj.simulation.roadCharacterScale);wm54RestoreRoadCurbWidth(obj.simulation.roadCurbWidth);simConfig.shadows=obj.simulation.shadows!==false;restoreShadowSettings(obj.simulation.shadowSettings);restoreDayNight(obj.simulation.dayNight);restoreEnabledBikes(obj.simulation.enabledBikes);restoreEnabledCars(obj.simulation.enabledCars);restorePedestrianConfig(obj.simulation.pedestrians);updateSimUI();syncDayNightUI(true)}$('mapName').value=obj.mapName||'Map nhập từ JSON';saveSoon();fitMap();const misses=[...new Set([...m.values()].map(t=>t.code))].filter(c=>!TILE_SOURCES[c]);notify(`Đã nhập ${m.size} ô${misses.length?'; thiếu sprite cho: '+misses.join(', '):''}`)}catch(err){alert('Không thể nhập file JSON: '+err.message)}finally{e.target.value=''}});
 $('mapName').addEventListener('input',saveSoon);
 
 // ---------- CONNECTIVITY / RECTANGLE VALIDATION ----------
@@ -1051,7 +1053,7 @@ $('demoBtn').onclick=()=>{if(map.size&&!confirm('Thay map hiện tại bằng ma
 window.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;if(simMode){if(e.key==='Escape'&&!document.fullscreenElement)toggleSimulation(false);return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undoBtn').click();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('redoBtn').click();return}if(e.code==='Space'){pressedSpace=true;viewport.classList.add('pan');e.preventDefault();return}const k=e.key.toLowerCase();if(k==='b')setTool('paint');else if(k==='e')setTool('erase');else if(k==='h')setTool('pan');else if(k==='l')setTool('line');else if(k==='i')setTool('pick');else if(k==='r')rotate(90);else if(k==='g')$('gridBtn').click()});
 window.addEventListener('keyup',e=>{if(e.code==='Space'){pressedSpace=false;viewport.classList.toggle('pan',tool==='pan')}});
 window.addEventListener('blur',()=>{pressedSpace=false;endPointer()});
-function initialLoad(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem('tnvq_world_builder_v12')||'null');if(data&&data.tileSize===120&&Array.isArray(data.tiles)){for(const v of data.tiles){const x=Number(v.x),y=Number(v.y);if(Number.isInteger(x)&&Number.isInteger(y))map.set(key(x,y),{code:['313','314'].includes(normalizeCode(v.code))?'305':normalizeCode(v.code),rotation:safeRotation(v.rotation),landType:normalizeCode(v.code)==='313'?1:normalizeCode(v.code)==='314'?2:Math.max(0,Math.min(2,Number(v.landType)||0))})}generatedBounds=data.generatedBounds||null;$('mapName').value=data.mapName||$('mapName').value;if(data.simulation){restoreHeadlights(data.simulation.headlights);restoreTrafficConfig(data.simulation.trafficLights);restoreWeather(data.simulation.weather);simConfig.count=Math.max(0,Math.min(300,Number(data.simulation.vehicleCount)||0));simConfig.carCount=Math.max(0,Math.min(200,Number(data.simulation.carCount??12)||0));simConfig.bikeInnerPercent=Math.max(0,Math.min(100,Number(data.simulation.bikeInnerPercent??25)||0));restoreTrafficDensity(data.simulation.trafficDensity);simConfig.hand=data.simulation.hand==='left'?'left':'right';simConfig.speedMin=Math.max(10,Math.min(180,Number(data.simulation.speedMin??(data.simulation.speed?Number(data.simulation.speed)*.7:35))));simConfig.speedMax=Math.max(simConfig.speedMin,Math.min(210,Number(data.simulation.speedMax??(data.simulation.speed?Number(data.simulation.speed)*1.3:105))));simConfig.vehicleScale=Math.max(15,Math.min(120,Number(data.simulation.vehicleScale??30)));simConfig.carScale=Math.max(20,Math.min(120,Number(data.simulation.carScale??42)));simConfig.shadows=data.simulation.shadows!==false;restoreShadowSettings(data.simulation.shadowSettings);restoreDayNight(data.simulation.dayNight);restoreEnabledBikes(data.simulation.enabledBikes);restoreEnabledCars(data.simulation.enabledCars);restorePedestrianConfig(data.simulation.pedestrians)}if(map.size){notify('Đã khôi phục bản đồ lưu tạm');setTimeout(fitMap,70)}}}catch(err){console.warn('Could not read saved map',err)}renderPalette();updateSelected();updateStats();resize();loadTileImages();}// Vehicle simulation – top-down, 120px grid, connected roads only.
+function initialLoad(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem('tnvq_world_builder_v12')||'null');if(data&&data.tileSize===120&&Array.isArray(data.tiles)){for(const v of data.tiles){const x=Number(v.x),y=Number(v.y);if(Number.isInteger(x)&&Number.isInteger(y))map.set(key(x,y),{code:['313','314'].includes(normalizeCode(v.code))?'305':normalizeCode(v.code),rotation:safeRotation(v.rotation),landType:normalizeCode(v.code)==='313'?1:normalizeCode(v.code)==='314'?2:Math.max(0,Math.min(2,Number(v.landType)||0))})}generatedBounds=data.generatedBounds||null;$('mapName').value=data.mapName||$('mapName').value;if(data.simulation){restoreHeadlights(data.simulation.headlights);restoreTrafficConfig(data.simulation.trafficLights);restoreWeather(data.simulation.weather);simConfig.count=Math.max(0,Math.min(300,Number(data.simulation.vehicleCount)||0));simConfig.carCount=Math.max(0,Math.min(200,Number(data.simulation.carCount??12)||0));simConfig.bikeInnerPercent=Math.max(0,Math.min(100,Number(data.simulation.bikeInnerPercent??25)||0));restoreTrafficDensity(data.simulation.trafficDensity);simConfig.hand=data.simulation.hand==='left'?'left':'right';simConfig.speedMin=Math.max(10,Math.min(180,Number(data.simulation.speedMin??(data.simulation.speed?Number(data.simulation.speed)*.7:35))));simConfig.speedMax=Math.max(simConfig.speedMin,Math.min(210,Number(data.simulation.speedMax??(data.simulation.speed?Number(data.simulation.speed)*1.3:105))));simConfig.vehicleScale=Math.max(15,Math.min(120,Number(data.simulation.vehicleScale??30)));simConfig.carScale=Math.max(20,Math.min(120,Number(data.simulation.carScale??42)));wm53RestoreRoadCharacterScale(data.simulation.roadCharacterScale);wm54RestoreRoadCurbWidth(data.simulation.roadCurbWidth);simConfig.shadows=data.simulation.shadows!==false;restoreShadowSettings(data.simulation.shadowSettings);restoreDayNight(data.simulation.dayNight);restoreEnabledBikes(data.simulation.enabledBikes);restoreEnabledCars(data.simulation.enabledCars);restorePedestrianConfig(data.simulation.pedestrians)}if(map.size){notify('Đã khôi phục bản đồ lưu tạm');setTimeout(fitMap,70)}}}catch(err){console.warn('Could not read saved map',err)}renderPalette();updateSelected();updateStats();resize();loadTileImages();}// Vehicle simulation – top-down, 120px grid, connected roads only.
 const BIKE_SOURCES={},CAR_SOURCES={};
 let enabledBikeIds=new Set(),enabledCarIds=new Set();
 function applyBikeSources(){for(const id of Object.keys(BIKE_SOURCES))delete BIKE_SOURCES[id];for(const row of ASSET_MANIFEST.vehicles?.bikes||[])BIKE_SOURCES[row.id]={right:row.right,up:row.top,down:row.down};}
@@ -1065,7 +1067,7 @@ restoreEnabledBikes(null);restoreEnabledCars(null);
 const DIRS=[{dx:0,dy:-1,name:'Bắc'},{dx:1,dy:0,name:'Đông'},{dx:0,dy:1,name:'Nam'},{dx:-1,dy:0,name:'Tây'}];
 let simMode=false,simPaused=false,simFrame=0,simLast=0,simBikes=[],simId=0,simShowNetwork=false;
 let savedEditorTool='paint',savedGrid=true;
-const simConfig={count:24,carCount:12,bikeInnerPercent:25,hand:'right',speedMin:35,speedMax:105,vehicleScale:30,carScale:42,shadows:true};
+const simConfig={count:24,carCount:12,bikeInnerPercent:25,hand:'right',speedMin:35,speedMax:105,vehicleScale:30,carScale:42,roadCurbWidth:5,roadCharacterScale:85,shadows:true};
 // 5 khoảng không chồng nhau: 06–10, 10–17, 17–22, 22–00, 00–06.
 const trafficPeriods=[{start:6,end:10,label:'06:00–10:00 • Sáng'},{start:10,end:17,label:'10:00–17:00 • Trưa'},{start:17,end:22,label:'17:00–22:00 • Tối'},{start:22,end:24,label:'22:00–00:00 • Khuya'},{start:0,end:6,label:'00:00–06:00 • Rạng sáng'}];
 let trafficDensity=[80,60,40,100,20],trafficDensityAccumulator=0;
@@ -1137,6 +1139,53 @@ function isRiver(tile){return tileGroup(tile)==='river'}
 function isBridge(tile){return tileGroup(tile)==='bridge'}
 function isJunction(tile){return tileGroup(tile)==='road'&&[2,3].includes(Number(tile.code)%100)}
 function baseDirs(tile){const a=PORTS[300+Number(tile?.code)%100]||[];const r=safeRotation(tile?.rotation)/90;return a.map(d=>(d+r)%4)}
+// v54: Road tile bits N/E/S/W are authoritative AFTER tile rotation.
+// 0 = configurable curb strip (default 5px of 120px tile); 1 = traffic surface.
+// All scale decisions come from character FOOT coordinates, never sprite top.
+const WM54_DEFAULT_CURB_PX=5;
+function wm54RoadCurbWidth(){
+ const n=Number(simConfig.roadCurbWidth);
+ return Number.isFinite(n)?Math.max(0,Math.min(30,n)):WM54_DEFAULT_CURB_PX;
+}
+function wm54RestoreRoadCurbWidth(value){
+ const n=Number(value);
+ simConfig.roadCurbWidth=value==null||!Number.isFinite(n)?WM54_DEFAULT_CURB_PX:Math.round(Math.max(0,Math.min(30,n)));
+}
+function wm53RoadCharacterScale(){
+ const percentage=Number(simConfig.roadCharacterScale);
+ return Number.isFinite(percentage)?Math.max(.5,Math.min(1,percentage/100)):.85;
+}
+function wm53RestoreRoadCharacterScale(value){
+ const percentage=Number(value);
+ simConfig.roadCharacterScale=value==null||!Number.isFinite(percentage)?85:Math.max(50,Math.min(100,percentage));
+}
+function wm52RoadSurfaceScaleAt(wx,wy){
+ if(!Number.isFinite(wx)||!Number.isFinite(wy))return 1;
+ const tx=Math.floor(wx/TS),ty=Math.floor(wy/TS);
+ const tile=map.get(key(tx,ty));
+ // Do not resize people on regular sidewalk, plots, rivers or bridges.
+ if(tileGroup(tile)!=='road')return 1;
+ const x=wx-tx*TS,y=wy-ty*TS,ports=baseDirs(tile),curb=wm54RoadCurbWidth();
+ // A curb strip exists only at a side marked 0; bit 1 must remain traffic.
+ if(curb>0&&(!ports.includes(0)&&y<curb ||
+             !ports.includes(1)&&x>=TS-curb ||
+             !ports.includes(2)&&y>=TS-curb ||
+             !ports.includes(3)&&x<curb))return 1;
+ return wm53RoadCharacterScale();
+}
+function wm52ApproachGroundScale(current,target,dt){
+ // Short easing avoids a visible pop at the curb; do not overshoot.
+ const a=1-Math.exp(-Math.max(0,Math.min(.1,dt))*22);
+ const result=current+(target-current)*a;
+ return Math.abs(result-target)<.0002?target:result;
+}
+// Always recover the original size on a curb, sidewalk or any other
+// non-road surface. Do not keep a stale <100% cached scale when standing still.
+function wm54GroundScaleStep(previous,wx,wy,dt){
+ const target=wm52RoadSurfaceScaleAt(wx,wy);
+ if(target>=1)return 1;
+ return wm52ApproachGroundScale(Number.isFinite(previous)?previous:target,target,dt);
+}
 function containsPort(t,d){return baseDirs(t).includes(d)}
 function pairLane(){return null}
 function laneLegal(){return true}
@@ -1449,7 +1498,7 @@ function drawTrafficLightShadow(groundX,groundY,state,flip){
 function renderWorldObjects(){
  visibleBikeCache=[];
  const objects=sceneObjects.map(o=>({worldY:o.worldY,kind:'world',object:o}));
- // v48: Player joins the live world: House, Deco, NPCs, cars and traffic lights.
+ // v48: Main lives in the SAME scene as cars, pedestrians, lights and props.
  if(window.wm46Game?.active){
   const main=window.wm46Game.sceneItem();
   if(main)objects.push({worldY:main.worldY,kind:'world',object:main});
@@ -1461,7 +1510,9 @@ function renderWorldObjects(){
  for(const ped of simPedestrians){
   const screen=toScreen(ped.wx,ped.wy);
   if(screen.x<-140||screen.x>vw+140||screen.y<-140||screen.y>vh+140)continue;
-  objects.push({worldY:ped.wy+(assetSortY('Pedestrians/'+ped.type,.97)-.97)*pedestrianConfig.height,kind:'pedestrian',ped});
+  const pedTarget=wm52RoadSurfaceScaleAt(ped.wx,ped.wy);
+  const pedHeight=pedestrianConfig.height*(pedTarget>=1?1:(Number.isFinite(ped.groundScale)?ped.groundScale:pedTarget));
+  objects.push({worldY:ped.wy+(assetSortY('Pedestrians/'+ped.type,.97)-.97)*pedHeight,kind:'pedestrian',ped});
  }
  const margin=simBikes.length>=170?150:240;
  for(const b of simBikes){
@@ -1626,6 +1677,8 @@ function updateSimUI(){
  $('simSpeedMinNum').textContent=simConfig.speedMin+' px/s';$('simSpeedMaxNum').textContent=simConfig.speedMax+' px/s';
  $('simVehicleScale').value=simConfig.vehicleScale;$('simVehicleScaleNum').textContent=simConfig.vehicleScale+'%';
  $('simCarScale').value=simConfig.carScale;$('simCarScaleNum').textContent=simConfig.carScale+'%';
+ $('roadCurbWidth').value=wm54RoadCurbWidth();$('roadCurbWidthNum').textContent=wm54RoadCurbWidth()+' px';
+ $('roadCharacterScale').value=simConfig.roadCharacterScale;$('roadCharacterScaleNum').textContent=simConfig.roadCharacterScale+'%';
  $('simShadows').checked=simConfig.shadows;$('simNetwork').checked=simShowNetwork;updateTrafficUI();updateSimStats();
 }
 function toggleSimulation(to){if(window.WM45_VIEW&&!to&&!window.wm46Game?.switching)return;if(to===simMode)return;if(to){rebuildValidation();if(invalidCells.size){const a=[...invalidCells.entries()].slice(0,5).map(([pos,msg])=>pos+': '+msg).join('\n');alert('Bản đồ còn '+invalidCells.size+' ô lỗi (đánh dấu đỏ). Hãy sửa trước khi mô phỏng.\n\n'+a);focusFirstInvalid();return;}savedEditorTool=tool;savedGrid=showGrid;simMode=true;simPaused=false;simLast=0;trafficClock=0;document.body.classList.add('simulation-active');$('simToggle').textContent='■ Thoát mô phỏng';$('simToggle').classList.add('sim-on');$('simPause').textContent='⏸ Tạm dừng';setTool('pan');showGrid=false;populateBikes(true);populatePedestrians(true);updateSimUI();document.querySelector('.inspector').scrollTop=0;notify('Đang mô phỏng xe chạy • kéo map và zoom để quan sát');simFrame=requestAnimationFrame(loopSimulation)}else{if(document.fullscreenElement===viewport&&!window.wm46Game?.switching)document.exitFullscreen().catch(()=>{});simMode=false;cancelAnimationFrame(simFrame);document.body.classList.remove('simulation-active');$('simToggle').textContent='▶ Mô phỏng xe';$('simToggle').classList.remove('sim-on');showGrid=savedGrid;setTool(savedEditorTool);simBikes=[];simPedestrians=[];requestDraw();notify('Đã trở về chế độ chỉnh sửa bản đồ')} }
@@ -1640,6 +1693,8 @@ function readSimControls(){
  simConfig.speedMax=Math.max(simConfig.speedMin,Number($('simSpeedMax').value));
  simConfig.vehicleScale=Number($('simVehicleScale').value);
  simConfig.carScale=Number($('simCarScale').value);
+ wm53RestoreRoadCharacterScale($('roadCharacterScale').value);
+ wm54RestoreRoadCurbWidth($('roadCurbWidth').value);
  simConfig.shadows=$('simShadows').checked;readPedestrianControls();
  trafficConfig.enabled=$('trafficEnable').checked;
  trafficConfig.green=Math.max(2,Math.min(30,Number($('trafficGreen').value)||7));
@@ -1654,6 +1709,16 @@ for(const id of ['simSpeedMin','simSpeedMax','simVehicleScale','simCarScale'])$(
  if(id==='simVehicleScale'||id==='simCarScale'){
   simConfig[id==='simCarScale'?'carScale':'vehicleScale']=Number($(id).value);requestDraw();saveSoon();
  }
+});
+$('roadCurbWidth').addEventListener('input',e=>{
+ wm54RestoreRoadCurbWidth(e.target.value);
+ $('roadCurbWidthNum').textContent=wm54RoadCurbWidth()+' px';
+ requestDraw();saveSoon();
+});
+$('roadCharacterScale').addEventListener('input',e=>{
+ wm53RestoreRoadCharacterScale(e.target.value);
+ $('roadCharacterScaleNum').textContent=simConfig.roadCharacterScale+'%';
+ requestDraw();saveSoon();
 });
 for(const id of ['trafficGreen','trafficYellow'])$(id).addEventListener('input',()=>{trafficConfig.green=Math.max(2,Math.min(30,Number($('trafficGreen').value)||7));trafficConfig.yellow=Math.max(1,Math.min(10,Number($('trafficYellow').value)||3));updateTrafficUI();requestDraw();saveSoon()});
 $('trafficEnable').onchange=()=>{trafficConfig.enabled=$('trafficEnable').checked;requestDraw();saveSoon()};
@@ -2213,7 +2278,7 @@ function createPedestrian(pool){
   if(!pedestrianCanStand(wx,wy))continue;
   const can=[0,1,2,3].filter(dir=>pedestrianCanStep(wx,wy,dir,5));
   if(!can.length)continue;
-  return {id:++pedestrianSerial,type:ids[Math.floor(Math.random()*ids.length)],wx,wy,dir:can[Math.floor(Math.random()*can.length)],speed:pedestrianConfig.speed*(.72+Math.random()*.55),frameOffset:Math.random()*4,clock:Math.random()*10,untilTurn:18+Math.random()*75,stuck:0};
+  return {id:++pedestrianSerial,type:ids[Math.floor(Math.random()*ids.length)],wx,wy,dir:can[Math.floor(Math.random()*can.length)],speed:pedestrianConfig.speed*(.72+Math.random()*.55),frameOffset:Math.random()*4,clock:Math.random()*10,untilTurn:18+Math.random()*75,stuck:0,groundScale:wm52RoadSurfaceScaleAt(wx,wy)};
  }
  return null;
 }
@@ -2255,10 +2320,14 @@ function tickPedestrians(dt){
   if(p.untilTurn<=0)pedestrianTurn(p);
   const move=p.speed*step;
   if(!pedestrianCanStep(p.wx,p.wy,p.dir,move)){
-   if(!pedestrianTurn(p)){p.stuck+=step;continue;}
-   if(!pedestrianCanStep(p.wx,p.wy,p.dir,move))continue;
+   if(!pedestrianTurn(p)){p.stuck+=step;}
+   else if(pedestrianCanStep(p.wx,p.wy,p.dir,move)){
+    const d=DIRS[p.dir];p.wx+=d.dx*move;p.wy+=d.dy*move;p.stuck=0;
+   }
+  }else{
+   const d=DIRS[p.dir];p.wx+=d.dx*move;p.wy+=d.dy*move;p.stuck=0;
   }
-  const d=DIRS[p.dir];p.wx+=d.dx*move;p.wy+=d.dy*move;p.stuck=0;
+  p.groundScale=wm54GroundScaleStep(p.groundScale,p.wx,p.wy,step);
  }
 }
 function pedestrianDrawInfo(p){
@@ -2266,7 +2335,9 @@ function pedestrianDrawInfo(p){
  const frames=pedestrianImages[p.type]?.[direction];if(!frames?.length)return null;
  const frame=Math.floor(p.clock*7+p.frameOffset)%frames.length;
  const img=frames[frame];if(!img?.complete||!img.naturalWidth)return null;
- const h=pedestrianConfig.height*zoom,w=h*img.naturalWidth/img.naturalHeight;
+ const target=wm52RoadSurfaceScaleAt(p.wx,p.wy);
+ const scale=target>=1?1:(Number.isFinite(p.groundScale)?p.groundScale:target);
+ const h=pedestrianConfig.height*scale*zoom,w=h*img.naturalWidth/img.naturalHeight;
  const s=toScreen(p.wx,p.wy);
  return{img,h,w,x:s.x-w*.5,y:s.y-h*.97,flip:p.dir===3};
 }
@@ -2305,8 +2376,8 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="wm30_menu.js"></script>
 <script src="wm45_library.js?v=50"></script>
 <script src="main_character_settings.js?v=50"></script>
-<script src="game_sim.js?v=51"></script>
-<script src="contact_zones.js?v=51"></script>
+<script src="game_sim.js?v=54"></script>
+<script src="contact_zones.js?v=54"></script>
 <script>if(!window.WM45_VIEW){assetCategory='deco';setLibraryView('assets');}else wm45StartView();</script>
 </body>
 </html>

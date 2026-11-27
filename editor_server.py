@@ -111,7 +111,7 @@ if __name__=='__main__':
     args=parser.parse_args();PUBLIC=args.public
     port=args.port or (8080 if PUBLIC else 8000)
     host='0.0.0.0' if PUBLIC else '127.0.0.1'
-    print(f'World Map Builder v51: http://localhost:{port}/'+('view/' if PUBLIC else 'index.html'))
+    print(f'World Map Builder v54: http://localhost:{port}/'+('view/' if PUBLIC else 'index.html'))
     server=ThreadingHTTPServer((host,port),Handler)
     if not PUBLIC:Timer(0.6,lambda:webbrowser.open(f'http://127.0.0.1:{port}/index.html')).start()
     try: server.serve_forever()
