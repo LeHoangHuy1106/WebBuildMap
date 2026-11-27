@@ -80,7 +80,15 @@ function saveConstructionLocal(){
 }
 function updateConstructionCounters(){
  let sites=0;for(const tile of map.values())if(tile.code==='305'&&tile.landType===1)sites++;
- $('availableLots').textContent=Math.max(0,sites-constructionObjects.size);$('builtCount').textContent=constructionObjects.size;
+ $('availableLots').textContent=sites;$('builtCount').textContent=constructionObjects.size;
+}
+
+function setConstructionGround(id,built){
+ const tile=map.get(id);
+ if(tile?.code!=='305')return;
+ tile.landType=built?0:1;
+ if(built)tile.builtLot=true;
+ else delete tile.builtLot;
 }
 function rebuildHouseSelect(select,value,level=null){
  select.replaceChildren();const list=constructionRegistry.houses.filter(h=>level===null||Number(h.level)===Number(level));
@@ -286,7 +294,7 @@ function saveBuildingFromForm(){
  if(!getHouse(value.houseId)||!getInterior(value.level,value.industry)){notify('Thiếu House hoặc Interior cho Level/Ngành đang chọn');return}
  if(!existing&&!(tile?.code==='305'&&tile.landType===1)){notify('Chỉ xây được trên đất xây dựng (loại 1)');return}
  constructionObjects.set(k,value);
- // Ground type remains construction even while a building stands on it.
+ setConstructionGround(k,true);
 
  closeBuildingEditor();updateStats();updateConstructionCounters();saveSoon();requestDraw();notify('Đã '+(existing?'cập nhật':'xây')+' công trình · nền chuyển về vỉa hè thường');
 }
@@ -294,6 +302,7 @@ function deleteBuildingFromForm(){
  if(!editCell)return;
  const k=key(editCell.x,editCell.y);if(!constructionObjects.has(k))return;
  constructionObjects.delete(k);
+ setConstructionGround(k,false);
  closeBuildingEditor();updateStats();updateConstructionCounters();saveSoon();requestDraw();notify('Đã gỡ nhà, khôi phục ô đất xây dựng');
 }
 function updateMaskHouseSelect(value){
@@ -460,14 +469,15 @@ async function readJSONUpload(e,mode){const file=e.target.files?.[0];if(!file)re
    }constructionShadowCache.clear();notify('Đã nạp '+count+' House Rect');
   }else{
    if(!Array.isArray(data.buildings))throw Error('File không có buildings[]');
+   for(const id of constructionObjects.keys())setConstructionGround(id,false);
    constructionObjects.clear();let restored=0;for(const raw of data.buildings){const row=wm44ResolveBuilding(raw);
     if(!Number.isInteger(row.x)||!Number.isInteger(row.y)||!getHouse(row.houseId))continue;
     const tile=map.get(key(row.x,row.y));if(tile?.code!=='305')continue;
     constructionObjects.set(key(row.x,row.y),{x:row.x,y:row.y,level:Number(row.level)||4,houseId:row.houseId,industry:Number(row.industry)||1,doorId:row.doorId||constructionRegistry.doors[0]?.id||''});
-    tile.landType=1;restored++;
+    setConstructionGround(key(row.x,row.y),true);restored++;
    }
    if(data.settings){constructionSettings.widthPercent=Math.min(160,Math.max(80,Number(data.settings.widthPercent)||110));constructionSettings.offsetY=Math.min(90,Math.max(0,Number(data.settings.offsetY)||30));constructionSettings.randomHouseOnBuild=data.settings.randomHouseOnBuild===true;}
-   notify('Đã nạp '+restored+' công trình; ô đất giữ loại xây dựng');
+   notify('Đã nạp '+restored+' công trình');
   }
   saveSoon();renderConstructionAssetsBrowser($('assetCards'));updateConstructionCounters();refreshConstructionSettingsUI();requestDraw();
  }catch(error){alert('Không thể nhập file '+mode+': '+error.message)}finally{e.target.value=''}

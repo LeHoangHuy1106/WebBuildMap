@@ -1,5 +1,5 @@
 """Thất Nghiệp Về Quê World Map Builder v37 local editor backend.
-Run: python editor_server.py  (localhost:8000)
+Run: python editor_server.py  (127.0.0.1:8054)
 Only the three whitelisted Data JSON names may be saved.
 """
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -50,7 +50,7 @@ class Handler(SimpleHTTPRequestHandler):
         if PUBLIC:
             if endpoint=='/':
                 self.send_response(302);self.send_header('Location','/view/');self.end_headers();return
-            allowed_scripts={'/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/contact_zones.js','/view/index.html','/api/state'}
+            allowed_scripts={'/map_edit_stroke.js','/supplemental_tiles.js','/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/contact_zones.js','/view/index.html','/api/state'}
             decoded=unquote(endpoint)
             allowed_data=decoded in {'/Data/'+f for f in ALLOWED}
             allowed_image=decoded.startswith('/Asset/Sprites/') and '..' not in decoded.split('/') and Path(decoded).suffix.lower() in {'.png','.jpg','.jpeg','.webp'}
@@ -108,12 +108,13 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--public',action='store_true',help='Read-only viewer; no editor or JSON writes')
     parser.add_argument('--port',type=int,default=None)
+    parser.add_argument('--no-browser',action='store_true',help='Start without opening a browser tab')
     args=parser.parse_args();PUBLIC=args.public
-    port=args.port or (8080 if PUBLIC else 8000)
+    port=args.port or (8080 if PUBLIC else 8054)
     host='0.0.0.0' if PUBLIC else '127.0.0.1'
-    print(f'World Map Builder v54: http://localhost:{port}/'+('view/' if PUBLIC else 'index.html'))
     server=ThreadingHTTPServer((host,port),Handler)
-    if not PUBLIC:Timer(0.6,lambda:webbrowser.open(f'http://127.0.0.1:{port}/index.html')).start()
+    print(f'World Map Builder v54: http://127.0.0.1:{port}/'+('view/' if PUBLIC else 'index.html'),flush=True)
+    if not PUBLIC and not args.no_browser:Timer(0.6,lambda:webbrowser.open(f'http://127.0.0.1:{port}/index.html')).start()
     try: server.serve_forever()
     except KeyboardInterrupt: print('Editor stopped')
     finally: server.server_close()

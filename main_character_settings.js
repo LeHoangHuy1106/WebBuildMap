@@ -238,6 +238,7 @@ function wm48SaveMainSettings(){
     opacity:Number($('wm49MainShadowOpacity').value)/100,
     width:Number($('wm49MainShadowWidth').value)/100}};
  WM29.asset??={};WM29.asset.mainCharacterSettings??={};WM29.asset.mainCharacterSettings[wm48MainKey(char)]=value;
+ if(WM29.asset.gamePreview?.characters)delete WM29.asset.gamePreview.characters[char.id];
  wm29AssetLocalPersist();
  // Settings are live for the active Main, with no need to reload the map.
  if(wm46Game.active&&wm46Game.character?.id===char.id){

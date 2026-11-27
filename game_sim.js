@@ -1,4 +1,5 @@
 'use strict';
+const WM46_MAX_ZOOM=5;
 // v46 Game Simulation. Separate from traffic simulation and all map editing.
 // Game positions are in WORLD pixels (TS=120); character images are plain PNGs.
 const wm46Game = {
@@ -152,10 +153,17 @@ function wm46SetDestination(px,py){
  const g=wm46Game;
  if(!g.active||g.paused)return;
  const pos={x:(px-vw/2)/zoom+cam.x,y:(py-vh/2)/zoom+cam.y};
+ const cellX = Math.floor(pos.x / TS), cellY = Math.floor(pos.y / TS);
+ const tile = map.get(key(cellX,cellY));
+ const place = tile && typeof supplementalTiles !== 'undefined' ? supplementalTiles[tile.code] : null;
+ if (!window.WM54_PLAY_ONLY && place?.group === 'public') {
+  showSupplementalPublicTile(place, cellX, cellY, document.fullscreenElement || document.body);
+  return;
+ }
  // Always acknowledge a tap. Invalid spots display a short red crossed target.
  if(!wm46WorldWalkable(pos.x,pos.y)||(typeof wm51HasZones==='function'&&wm51HasZones()&&!wm51CanStand(pos.x,pos.y,6))){
   g.marker={...pos,valid:false,arrivedAt:g.elapsed+.85};
-  notify('Điểm đến phải nằm trên đường, cầu hoặc vỉa hè.');requestDraw();return;
+  notify('Điểm này không đi được. Hãy chọn đường, cầu, vỉa hè hoặc đất tự do.');requestDraw();return;
  }
  const origin={x:g.x,y:g.y};
  let route;
@@ -196,11 +204,13 @@ function wm47DrawClickMarker(c){
  c.stroke();c.restore();
 }
 
-function wm46ShowCharacters(){
+async function wm46ShowCharacters(){
  if(wm46Game.active){wm46Stop();return;}
+ try{await window.wm45Ready;}catch(error){console.error(error);notify('Không mở được Game: chưa nạp xong cấu hình Builder.');return;}
  if(!map.size){notify('Map chưa có tile. Tạo hoặc mở bản đồ trước khi mô phỏng Game.');return;}
  const list=$('gameCharList');list.replaceChildren();const chars=wm46Chars();
- wm46Game.selected=chars.find(x=>x.id===wm46Game.selected?.id)||chars[0]||null;
+ const savedId=typeof WM29!=='undefined'?WM29.asset.gamePreview?.selectedCharacterId:null;
+ wm46Game.selected=chars.find(x=>x.id===(wm46Game.selected?.id||savedId))||chars[0]||null;
  for(const char of chars){
   const b=document.createElement('button');b.type='button';b.className='game-char-card'+(wm46Game.selected?.id===char.id?' selected':'');
   const im=document.createElement('img');im.alt=char.name||char.id;im.src=char.idle?.down?.[0]||char.frames?.down?.[0]||'';
@@ -214,12 +224,29 @@ function wm46ShowCharacters(){
  wm47DockGameModal();
  $('gameCharacterModal').hidden=false;
 }
+function wm46SavePreview(changes, char=wm46Game.selected){
+ if(typeof WM29==='undefined'||!WM29.ready||window.WM45_VIEW)return;
+ const preview=WM29.asset.gamePreview??={};
+ if(changes.zoom!=null){
+  preview.zoom=changes.zoom;
+ }else if(changes.selectedCharacterId!=null){
+  if(preview.selectedCharacterId===changes.selectedCharacterId)return;
+  preview.selectedCharacterId=changes.selectedCharacterId;
+ }else if(char){
+  preview.characters??={};
+  preview.characters[char.id]={...preview.characters[char.id],...changes};
+ }
+ wm29AssetLocalPersist();
+}
 function wm48UseCharacterDefaults(char){
  const settings=wm48SettingsFor(char);
- $('gameCharHeight').value=settings.height;
- $('gameCharHeightLabel').textContent=settings.height+' px';
- $('gameCharSpeed').value=settings.speed;
- $('gameCharSpeedLabel').textContent=settings.speed+' px/giây';
+ const preview=typeof WM29!=='undefined'?WM29.asset.gamePreview?.characters?.[char.id]:null;
+ const height=preview?.height??settings.height;
+ const speed=preview?.speed??settings.speed;
+ $('gameCharHeight').value=height;
+ $('gameCharHeightLabel').textContent=height+' px';
+ $('gameCharSpeed').value=speed;
+ $('gameCharSpeedLabel').textContent=speed+' px/giây';
 }
 function wm46LoadCharacter(char){
  const g=wm46Game;g.character=char;g.imgs={up:[],down:[],right:[],idle:{}};
@@ -231,6 +258,21 @@ function wm46LoadCharacter(char){
   const load=p=>{const i=new Image();i.onload=()=>requestDraw();i.src=p;return i;};
   g.imgs.idle[dir]=Array.isArray(paths)?paths.map(load):load(paths);
  }
+}
+function wm46ZoomLimit(){return window.WM54_PLAY_ONLY?10:WM46_MAX_ZOOM;}
+function wm46SetZoom(value){
+ zoom=Math.max(.35,Math.min(wm46ZoomLimit(),value));
+ wm46Game.centerCamera();
+ const label=Math.round(zoom*100)+'%';
+ $('zoomLabel').textContent=label;
+ $('gameZoom').value=Math.round(zoom*100);
+ $('gameZoomLabel').textContent=label;
+ if(window.WM54_PLAY_ONLY&&$('wm54PlayZoom')){
+  $('wm54PlayZoom').textContent=label;
+  $('wm54PlayZoomIn').disabled=zoom>=wm46ZoomLimit();
+  $('wm54PlayZoomOut').disabled=zoom<=.35;
+ }
+ requestDraw();
 }
 function wm46Start(){
  const g=wm46Game,selected=g.selected,origin=wm46NearestSpawn();
@@ -249,16 +291,20 @@ function wm46Start(){
  g.speed=Math.max(35,Math.min(160,Number($('gameCharSpeed').value)||charSettings.speed));
  g.walkFps=charSettings.walkFps;g.idleFps=charSettings.idleFps;g.sortY=charSettings.sortY;g.shadow={...charSettings.shadow};
  wm46LoadCharacter(selected);
+ wm46SavePreview({selectedCharacterId:selected.id});
  g.active=true;if(typeof wm51ResetCache==='function')wm51ResetCache();showGrid=false;document.body.classList.add('game-sim-active');
- wm48DockGameInspector(true);document.body.classList.remove('game-config-open');
- $('gameCharacterModal').hidden=true;$('gameHud').hidden=false;
+ if(!window.WM54_PLAY_ONLY)wm48DockGameInspector(true);
+ document.body.classList.remove('game-config-open');
+ $('gameCharacterModal').hidden=true;$('gameHud').hidden=!!window.WM54_PLAY_ONLY;
  $('gameSimToggle').textContent='■ Thoát Game';$('gamePause').textContent='⏸ Tạm dừng';
  $('gameLiveHeight').value=String(g.height);$('gameLiveHeightLabel').textContent=g.height+' px';
  // Unlike traffic simulation, camera follows the PLAYER, never the mouse.
- g.centerCamera();zoom=1;$('zoomLabel').textContent='100%';$('gameZoom').value=100;$('gameZoomLabel').textContent='100%';
+ g.centerCamera();
+ const savedZoom=typeof WM29!=='undefined'?WM29.asset.gamePreview?.zoom:null;
+ wm46SetZoom(Number.isFinite(savedZoom)?savedZoom:1);
  // Static editor objects are rendered as a Y-sorted world scene with the player inserted.
  g.raf=requestAnimationFrame(t=>g.update(t));requestDraw();
- notify('Game Simulation: click trên đường/vỉa hè để di chuyển.');
+ if(!window.WM54_PLAY_ONLY)notify('Game Simulation: click trên đường/vỉa hè để di chuyển.');
 }
 function wm46Stop(){
  const g=wm46Game;if(!g.active)return;
@@ -295,15 +341,16 @@ $('gameCancelMove').onclick=()=>{wm46Game.waypoints=[];wm46Game.moving=false;if(
 $('gameCharHeight').oninput=e=>$('gameCharHeightLabel').textContent=e.target.value+' px';
 $('gameLiveHeight').oninput=e=>{wm46Game.height=Number(e.target.value);wm46Game.centerCamera();$('gameCharHeight').value=e.target.value;$('gameCharHeightLabel').textContent=e.target.value+' px';$('gameLiveHeightLabel').textContent=e.target.value+' px';requestDraw();};
 $('gameCharSpeed').oninput=e=>$('gameCharSpeedLabel').textContent=e.target.value+' px/giây';
-$('gameZoom').oninput=e=>{
- zoom=Math.max(.35,Math.min(2.5,Number(e.target.value)/100));
- wm46Game.centerCamera();$('zoomLabel').textContent=Math.round(zoom*100)+'%';$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';requestDraw();
-};
+$('gameZoom').oninput=e=>wm46SetZoom(Number(e.target.value)/100);
+$('gameCharHeight').addEventListener('change',e=>wm46SavePreview({height:Number(e.target.value)}));
+$('gameCharSpeed').addEventListener('change',e=>wm46SavePreview({speed:Number(e.target.value)}));
+$('gameLiveHeight').addEventListener('change',e=>wm46SavePreview({height:Number(e.target.value)}));
+$('gameZoom').addEventListener('change',()=>wm46SavePreview({zoom}));
 // Capture clicks before the map editor's paint/drag handlers. No map writes in Game Simulation.
 canvas.addEventListener('pointerdown',e=>{
- if(!wm46Game.active)return;
+ if(!wm46Game.active&&!window.WM54_PLAY_ONLY)return;
  e.preventDefault();e.stopImmediatePropagation();
- if(e.button!==0)return;
+ if(!wm46Game.active||e.button!==0)return;
  const rect=canvas.getBoundingClientRect(),p={x:e.clientX-rect.left,y:e.clientY-rect.top};
  wm46SetDestination(p.x,p.y);
 },true);
@@ -313,17 +360,18 @@ canvas.addEventListener('pointermove',e=>{
 canvas.addEventListener('wheel',e=>{
  if(!wm46Game.active)return;
  e.preventDefault();e.stopImmediatePropagation();
- zoom=Math.max(.35,Math.min(2.5,zoom*Math.exp(-e.deltaY*.0012)));
- wm46Game.centerCamera();$('zoomLabel').textContent=Math.round(zoom*100)+'%';$('gameZoom').value=Math.round(zoom*100/5)*5;$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';requestDraw();
+ wm46SetZoom(zoom*Math.exp(-e.deltaY*.0012));
+ wm46SavePreview({zoom});
 },{capture:true,passive:false});
 // Stop editor drag/drop from accidentally placing tiles in game mode.
 canvas.addEventListener('drop',e=>{if(!wm46Game.active)return;e.preventDefault();e.stopImmediatePropagation();},true);
 $('fitBtn').addEventListener('click',e=>{if(!wm46Game.active)return;e.preventDefault();e.stopImmediatePropagation();wm46Game.centerCamera();},true);
-$('zoomIn').addEventListener('click',()=>{if(wm46Game.active){wm46Game.centerCamera();$('gameZoom').value=Math.round(zoom*100);$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';}},false);
-$('zoomOut').addEventListener('click',()=>{if(wm46Game.active){wm46Game.centerCamera();$('gameZoom').value=Math.round(zoom*100);$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';}},false);
+$('zoomIn').addEventListener('click',()=>{if(wm46Game.active){wm46Game.centerCamera();$('gameZoom').value=Math.round(zoom*100);$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';wm46SavePreview({zoom});}},false);
+$('zoomOut').addEventListener('click',()=>{if(wm46Game.active){wm46Game.centerCamera();$('gameZoom').value=Math.round(zoom*100);$('gameZoomLabel').textContent=Math.round(zoom*100)+'%';wm46SavePreview({zoom});}},false);
 // Internal switch from game to traffic sim is opt-in; the two buttons remain independent.
 $('simToggle').addEventListener('click',()=>{if(wm46Game.active)wm46Stop();},true);
 window.addEventListener('keydown',e=>{
+ if(window.WM54_PLAY_ONLY)return;
  if(e.key==='Escape'&&wm46Game.active){e.stopImmediatePropagation();wm46Stop();}
  else if(e.key==='Escape'&&!$('gameCharacterModal').hidden){e.stopImmediatePropagation();$('gameCharacterModal').hidden=true;}
 },true);

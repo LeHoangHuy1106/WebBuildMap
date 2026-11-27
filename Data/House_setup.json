@@ -1,6 +1,184 @@
 {
   "format": "tnvq-house-setup",
   "schemaVersion": 5,
-  "activeMapId": null,
-  "houses": {}
+  "description": "Buildings placed on construction lots; shared per-asset House masks are in Asset_setup",
+  "activeMapId": "khoi-nghiep-40x40",
+  "houses": {
+    "khoi-nghiep-40x40": {
+      "activeVersion": "main",
+      "versions": {
+        "main": {
+          "id": "main",
+          "name": "Thiết lập nhà",
+          "buildings": [
+            {
+              "houseId": "L4:house_15",
+              "level": 4,
+              "doorId": "doors_3ff5b1450942",
+              "industry": 4,
+              "x": 22,
+              "y": 19
+            }
+          ],
+          "updatedAt": "2026-11-27T10:17:35.523Z"
+        }
+      }
+    },
+    "map_mwpdqnk8_b44ef": {
+      "activeVersion": "main",
+      "versions": {
+        "main": {
+          "id": "main",
+          "name": "Thiết lập nhà",
+          "buildings": [
+            {
+              "houseId": "house_04_02",
+              "level": 4,
+              "doorId": "door_04_03",
+              "industry": 1,
+              "x": 2,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_06",
+              "level": 4,
+              "doorId": "door_04_02",
+              "industry": 1,
+              "x": 3,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_02",
+              "level": 4,
+              "doorId": "door_04_04",
+              "industry": 1,
+              "x": 4,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_04",
+              "level": 4,
+              "doorId": "door_04_01",
+              "industry": 1,
+              "x": 5,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_05",
+              "level": 4,
+              "doorId": "door_04_02",
+              "industry": 1,
+              "x": 6,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_02",
+              "level": 4,
+              "doorId": "door_04_05",
+              "industry": 1,
+              "x": 7,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_06",
+              "level": 4,
+              "doorId": "door_04_04",
+              "industry": 1,
+              "x": 8,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_02",
+              "level": 4,
+              "doorId": "door_04_04",
+              "industry": 3,
+              "x": 9,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_05",
+              "level": 4,
+              "doorId": "door_04_02",
+              "industry": 3,
+              "x": 10,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_05",
+              "level": 4,
+              "doorId": "door_04_03",
+              "industry": 3,
+              "x": 11,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_06",
+              "level": 4,
+              "doorId": "door_04_03",
+              "industry": 3,
+              "x": 12,
+              "y": -8
+            },
+            {
+              "houseId": "house_04_06",
+              "level": 4,
+              "doorId": "door_04_05",
+              "industry": 3,
+              "x": 13,
+              "y": -8
+            },
+            {
+              "houseId": "L1:house_01",
+              "level": 1,
+              "doorId": "door_10",
+              "industry": 1,
+              "x": 5,
+              "y": -3
+            },
+            {
+              "houseId": "L1:house_04",
+              "level": 1,
+              "doorId": "door_04_01",
+              "industry": 1,
+              "x": 6,
+              "y": -3
+            },
+            {
+              "houseId": "L2:house_05",
+              "level": 2,
+              "doorId": "door_01",
+              "industry": 1,
+              "x": 7,
+              "y": -3
+            },
+            {
+              "houseId": "L3:house_06",
+              "level": 3,
+              "doorId": "door_01",
+              "industry": 5,
+              "x": 8,
+              "y": -3
+            },
+            {
+              "houseId": "L2:house_15",
+              "level": 2,
+              "doorId": "door_01",
+              "industry": 1,
+              "x": 9,
+              "y": -3
+            },
+            {
+              "houseId": "house_04_06",
+              "level": 4,
+              "doorId": "door_04_04",
+              "industry": 1,
+              "x": 10,
+              "y": -3
+            }
+          ],
+          "updatedAt": "2026-11-24T13:53:08.418Z"
+        }
+      }
+    }
+  }
 }

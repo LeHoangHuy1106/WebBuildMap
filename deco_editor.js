@@ -22,7 +22,7 @@ function restoreAllDecorations(rows){
  decoObjects.clear();if(Array.isArray(rows))for(const row of rows){
   const tx=Number(row.tileX),ty=Number(row.tileY),w=Number(row.width),h=Number(row.height);
   if(!Number.isInteger(tx)||!Number.isInteger(ty)||!map.has(key(tx,ty))||!Number.isFinite(w)||!Number.isFinite(h)||w<2||h<2)continue;
-  if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(String(row.group||''))||!String(row.assetId||''))continue;
+  if((row.group!=='_flat'&&!/^[A-Za-z][A-Za-z0-9_-]*$/.test(String(row.group||'')))||!String(row.assetId||''))continue;
   const item={id:String(row.id||decoNewId()),tileX:tx,tileY:ty,x:Number(row.x)||0,y:Number(row.y)||0,width:Math.min(2500,w),height:Math.min(2500,h),group:row.group,assetId:String(row.assetId),rotation:safeRotation(row.rotation||0),variantPath:row.variantPath||null};
   const k=key(tx,ty);if(!decoObjects.has(k))decoObjects.set(k,[]);decoObjects.get(k).push(item);
  }requestDraw();

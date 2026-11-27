@@ -6,40 +6,62 @@ const WM29_KEY='tnvq_world_builder_v29_all';
 const WM29_ASSET_KEY='tnvq_asset_setup_v29';
 const WM29_HOUSE_KEY='tnvq_house_setup_v29';
 const WM29_LEVELS=[1,2,3,4,5];
-const WM29={activeLevel:4,activeId:null,maps:{},houses:{},asset:{},busy:false,writing:false,server:false,lastSync:null};
+const WM29={activeLevel:4,activeId:null,maps:{},houses:{},asset:{},busy:false,server:false,ready:false,saveQueue:new Map()};
 function wm29Clone(v){return JSON.parse(JSON.stringify(v))}
+function wm29SavedTime(value){
+ return Date.parse(value?.updatedAt||'')||0;
+}
+function wm29MergeRecords(disk={},draft={}){
+ const merged={...disk};
+ for(const [id,item] of Object.entries(draft)){
+  if(!merged[id]||wm29SavedTime(item)>wm29SavedTime(merged[id]))merged[id]=item;
+ }
+ return merged;
+}
+function wm29MergeHouseSets(disk={},draft={}){
+ const merged={...disk};
+ for(const [id,group] of Object.entries(draft)){
+  const original=disk[id];
+  if(!original){merged[id]=group;continue;}
+  const active=entry=>entry.versions?.[entry.activeVersion||'main'];
+  const latest=wm29SavedTime(active(group))>wm29SavedTime(active(original))?group:original;
+  merged[id]={...latest,versions:wm29MergeRecords(original.versions,group.versions)};
+ }
+ return merged;
+}
 function wm29Id(){return 'map_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
 function wm29EmptyLayer(){return{tiles:[],decorations:[]}}
-function wm29EmptyMap(id,name){return{id,name,format:'tnvq-map-v29',schemaVersion:5,tileSize:120,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),generatedBounds:null,topology:[],levels:Object.fromEntries(WM29_LEVELS.map(i=>[String(i),wm29EmptyLayer()])),simulation:null}}
-function wm29Row(k,t){const [x,y]=k.split(',').map(Number);return{x,y,code:t.code,artCode:t.artCode||t.code,landType:Number(t.landType||0),rotation:t.rotation||0}}
+function wm29EmptyMap(id,name){return{id,name,format:'tnvq-map-v29',schemaVersion:5,tileSize:120,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),generatedBounds:null,topology:[],levels:Object.fromEntries(WM29_LEVELS.map(i=>[String(i),wm29EmptyLayer()]))}}
+function wm29Row(k,t){const [x,y]=k.split(',').map(Number);return{x,y,code:t.code,landType:Number(t.landType||0),builtLot:t.builtLot||undefined,rotation:t.rotation||0}}
 function wm29Rows(){return[...map.entries()].map(([k,v])=>wm29Row(k,v)).sort((a,b)=>a.y-b.y||a.x-b.x)}
 function wm29FramePath(tile,lev){
- const suffix=String(tile.code).slice(-2),test=String(lev-1)+suffix;
- return TILE_SOURCES[test]?test:(tile.artCode&&TILE_SOURCES[tile.artCode]?tile.artCode:tile.code);
+ if(supplementalTiles[tile.code])return supplementalTileArtCode(tile.code,lev);
+ let suffix=String(tile.code).slice(-2);
+ if(suffix==='14')suffix='05';
+ if(suffix==='05'&&Number(tile.landType)===1)suffix='13';
+ return String(lev-1)+suffix;
 }
-function wm29MainTopology(rows){return rows.map(t=>({x:t.x,y:t.y,code:t.code,landType:t.landType,rotation:t.rotation}));}
-function wm29Snap(){
+function wm29MainTopology(rows){
+ return rows.map(row=>{
+  const {x,y,code,landType,builtLot,rotation}=normalizeLandTile(row);
+  return {x,y,code,landType,builtLot,rotation,...tileEconomyData(code,landType,builtLot)};
+ });
+}
+function wm29Snap(persist=true){
  if(WM29.busy||!WM29.activeId)return;
  const entry=WM29.maps[WM29.activeId];if(!entry)return;
  const tiles=wm29Rows();entry.levels[WM29.activeLevel]={tiles,decorations:allDecorations()};
  entry.topology=wm29MainTopology(tiles);entry.name=$('mapName').value.trim()||entry.name;
  entry.generatedBounds=generatedBounds?{...generatedBounds}:null;
- entry.simulation=serializeMap().simulation;
  entry.updatedAt=new Date().toISOString();
  wm29Reconcile(entry);
- wm29LocalSave();
+ if(persist)wm29LocalSave();
 }
 function wm29Reconcile(entry){
- const topology=entry.topology||[];
+ const topology=entry.topology=wm29MainTopology(entry.topology||[]);
  for(const lev of WM29_LEVELS){
   const layer=entry.levels[lev]||(entry.levels[lev]=wm29EmptyLayer());
-  const prev=new Map((layer.tiles||[]).map(t=>[key(t.x,t.y),t]));
-  layer.tiles=topology.map(t=>{
-   const old=prev.get(key(t.x,t.y));
-   const suitable=old&&old.code===t.code&&Number(old.landType||0)===Number(t.landType||0);
-   const art=suitable&&TILE_SOURCES[old.artCode||old.code]?old.artCode||old.code:wm29FramePath(t,lev);
-   return{...t,artCode:art,rotation:t.rotation};
-  });
+  layer.tiles=topology.map(tile=>({...tile,level:lev,artCode:wm29FramePath(tile,lev)}));
   const valid=new Set(topology.map(t=>key(t.x,t.y)));
   layer.decorations=(layer.decorations||[]).filter(o=>valid.has(key(o.tileX,o.tileY)));
  }
@@ -49,21 +71,15 @@ function wm29ShowLevel(lev,skipSnap=false){
  if(!skipSnap)wm29Snap();WM29.busy=true;
  try{
   WM29.activeLevel=lev;const entry=WM29.maps[WM29.activeId];wm29Reconcile(entry);
-  // v34: each map restores its own independent bike/car sizes, across all five levels.
-  if(entry.simulation){
-   simConfig.vehicleScale=Math.max(15,Math.min(120,Number(entry.simulation.vehicleScale??30)));
-   simConfig.carScale=Math.max(20,Math.min(120,Number(entry.simulation.carScale??42)));
-   if(typeof wm53RestoreRoadCharacterScale==='function')wm53RestoreRoadCharacterScale(entry.simulation.roadCharacterScale);
-   if(typeof wm54RestoreRoadCurbWidth==='function')wm54RestoreRoadCurbWidth(entry.simulation.roadCurbWidth);
-   if(typeof updateSimUI==='function')updateSimUI();
-  }
   const layer=entry.levels[lev];map.clear();
-  for(const t of layer.tiles)map.set(key(t.x,t.y),{code:t.code,artCode:t.artCode||t.code,landType:t.landType,rotation:t.rotation||0});
+  for(const t of layer.tiles)map.set(key(t.x,t.y),{code:t.code,artCode:t.artCode,level:lev,landType:t.landType,builtLot:t.builtLot,rotation:t.rotation||0});
   restoreAllDecorations(layer.decorations||[]);
   generatedBounds=entry.generatedBounds||null;
   wm29SyncTrafficLights(lev);
   $('mapName').value=entry.name;
   $('wm29MapLevel').value=String(lev);
+  $('materialLevel').value=String(lev);
+  $('materialLevel').dispatchEvent(new Event('change'));
   validationDirty=true;history.length=0;future.length=0;updateStats();updateConstructionCounters();requestDraw();
   $('saveStatus').textContent='Map '+entry.name+' · Level '+lev+' (đang chỉnh local)';
  }finally{WM29.busy=false}
@@ -76,27 +92,34 @@ function wm29SyncTrafficLights(lev){
  initTrafficLights();
 }
 function wm29LocalSave(){
+ if(window.WM45_VIEW)return false;
  try{
   localStorage.setItem(WM29_KEY,JSON.stringify({schemaVersion:5,activeId:WM29.activeId,activeLevel:WM29.activeLevel,maps:WM29.maps}));
   localStorage.setItem(WM29_HOUSE_KEY,JSON.stringify({schemaVersion:5,houses:WM29.houses}));
- }catch(e){console.warn('v29 local map full',e)}
+  return true;
+ }catch(e){console.warn('v29 local map storage failed',e);return false;}
 }
-function wm29CaptureHouse(){
+function wm29CaptureHouse(persist=true){
  if(!WM29.activeId)return;
  const group=WM29.houses[WM29.activeId]||(WM29.houses[WM29.activeId]={activeVersion:'main',versions:{}});
  group.versions[group.activeVersion||'main']={id:group.activeVersion||'main',name:'Thiết lập nhà',
-  buildings:[...constructionObjects.values()].map(wm29Clone),settings:wm29Clone(constructionSettings),updatedAt:new Date().toISOString()};
- wm29LocalSave();
+  buildings:[...constructionObjects.values()].map(wm29Clone),updatedAt:new Date().toISOString()};
+ if(persist)wm29LocalSave();
  wm29RefreshHouseList();
 }
 function wm29RestoreHouse(){
+ for(const [id,tile] of map)if(tile.builtLot)setConstructionGround(id,false);
  constructionObjects.clear();
  const config=WM29.houses[WM29.activeId];const v=config?.versions?.[config.activeVersion||'main'];
  if(v){
-  for(const b of v.buildings||[])if(map.get(key(b.x,b.y))?.landType===1)constructionObjects.set(key(b.x,b.y),wm44ResolveBuilding(wm29Clone(b)));
-  if(v.settings)Object.assign(constructionSettings,v.settings);
+  for(const b of v.buildings||[]){
+   const id=key(b.x,b.y),tile=map.get(id);
+   if(tile?.code!=='305'||tile.landType!==1)continue;
+   constructionObjects.set(id,wm44ResolveBuilding(wm29Clone(b)));
+   setConstructionGround(id,true);
+  }
  }
- updateConstructionCounters();requestDraw();wm29RefreshHouseList();
+ refreshConstructionSettingsUI();updateConstructionCounters();requestDraw();wm29RefreshHouseList();
 }
 function wm29RefreshHouseList(){
  const sel=$('wm29HouseList');if(!sel)return;sel.replaceChildren();const config=WM29.houses[WM29.activeId];
@@ -108,7 +131,7 @@ function wm29NewHouse(){
  const name=prompt('Tên bộ House mới:','House Set '+((Object.keys(WM29.houses[WM29.activeId]?.versions||{}).length)+1));
  if(name===null)return;const group=WM29.houses[WM29.activeId]||(WM29.houses[WM29.activeId]={versions:{},activeVersion:'main'});
  const id='house_'+Date.now().toString(36);const source=group.versions[group.activeVersion];
- group.versions[id]={...wm29Clone(source||{buildings:[],settings:wm29Clone(constructionSettings)}),id,name:name.trim()||'House mới'};
+ group.versions[id]={...wm29Clone(source||{buildings:[]}),id,name:name.trim()||'House mới'};
  group.activeVersion=id;wm29RestoreHouse();wm29LocalSave();notify('Đã tạo bộ nhà mới; Save House để lưu vào Data/');
 }
 function wm29SelectHouseVersion(id){const group=WM29.houses[WM29.activeId];if(!group?.versions?.[id]||group.activeVersion===id)return;wm29CaptureHouse();group.activeVersion=id;wm29RestoreHouse();wm29LocalSave();}
@@ -134,10 +157,10 @@ function wm29RefreshMapList(){
  for(const entry of Object.values(WM29.maps))box.add(new Option(entry.name+' · '+entry.topology.length+' ô',entry.id));
  box.value=WM29.activeId||'';
 }
-function wm29CanonicalMaps(){wm29Snap();return{format:'tnvq-map-setup',schemaVersion:5,tileSize:120,
-  description:'Map topology shared by 5 levels, independent per-tile art and Deco; NO building placements',
+function wm29CanonicalMaps(){return{format:'tnvq-map-setup',schemaVersion:5,tileSize:120,
+  description:'Maps by ID, with shared topology and five visual levels. Global simulation is in Asset_setup.json.',
   activeMapId:WM29.activeId,activeLevel:WM29.activeLevel,maps:wm29Clone(WM29.maps)}}
-function wm29CanonicalHouses(){wm29CaptureHouse();return{format:'tnvq-house-setup',schemaVersion:5,
+function wm29CanonicalHouses(){return{format:'tnvq-house-setup',schemaVersion:5,
   description:'Buildings placed on construction lots; shared per-asset House masks are in Asset_setup',
   activeMapId:WM29.activeId,houses:wm29Clone(WM29.houses)}}
 function wm29AssetRecord(){
@@ -149,43 +172,101 @@ function wm29AssetRecord(){
  for(const a of ASSET_MANIFEST.vehicles?.bikes||[])put(a,'Bike',{files:a.sourceFiles||a.files||[]});
  for(const a of ASSET_MANIFEST.vehicles?.cars||[])put(a,'Car',{files:a.sourceFiles||a.files||[]});
  for(const a of ASSET_MANIFEST.pedestrians||[])put(a,'Pedestrian',{files:a.sourceFiles||a.files||[]});
+ for(const a of ASSET_MANIFEST.mainCharacters||[])put(a,'MainCharacter',{files:a.sourceFiles||a.files||[]});
  for(const list of Object.values(ASSET_MANIFEST.trafficLevels||{}))for(const a of list)put(a,'Traffic',{level:a.level});
  return assets;
 }
 function wm29CanonicalAsset(){
  const obj=WM29.asset;
  obj.format='tnvq-asset-setup';obj.schemaVersion=5;
- obj.assets=wm29AssetRecord();
+ obj.assets??={};
+ for(const [id,record] of Object.entries(wm29AssetRecord())){
+  obj.assets[id]={...obj.assets[id],...record};
+ }
  obj.assetSortY=wm29Clone(ASSET_MANIFEST.assetSortY||{});
  obj.decoLights=wm29Clone(typeof decoLightConfigs!=='undefined'?decoLightConfigs:ASSET_MANIFEST.decoLights||{});
  obj.decoMesh=wm29Clone(typeof decoMeshConfigs!=='undefined'?decoMeshConfigs:ASSET_MANIFEST.decoMesh||{});
  obj.houseConfigs=Object.fromEntries(houseRects);
  obj.groundShadows=wm29Clone(WM29.asset?.groundShadows||{});
- obj.shadowSettings=wm29Clone(shadowSettings);
+ obj.simulation=serializeSimulationSettings();
+ delete obj.shadowSettings;
  obj.constructionSettings=wm29Clone(constructionSettings);
  obj.decoFrames??={};obj.vehicleFrames??={};obj.pedestrianFrames??={};
  obj.updatedAt=new Date().toISOString();return wm29Clone(obj);
 }
-function wm29AssetLocalPersist(){
- if(window.WM45_VIEW)return;
- try{localStorage.setItem(WM29_ASSET_KEY,JSON.stringify(wm29CanonicalAsset()))}catch(e){console.warn('v29 Asset storage failed',e)}
- clearTimeout(wm29AssetLocalPersist.timer);
- if(location.protocol!=='file:')wm29AssetLocalPersist.timer=setTimeout(()=>wm29Write('Asset_setup.json',wm29CanonicalAsset(),true),350);
+function wm29CacheAsset(){
+ const value=wm29CanonicalAsset();
+ try{localStorage.setItem(WM29_ASSET_KEY,JSON.stringify({draft:true,value}))}catch(e){console.warn('v29 Asset storage failed',e)}
+ return value;
 }
-async function wm29Write(name,value,silent=false){
- if(window.WM45_VIEW)return false;
+function wm29AssetLocalPersist(){
+ if(window.WM45_VIEW||!WM29.ready)return;
+ const value=wm29CacheAsset();
+ clearTimeout(wm29AssetLocalPersist.timer);
+ if(WM29.server)wm29AssetLocalPersist.timer=setTimeout(()=>wm29Write('Asset_setup.json',value,true),450);
+}
+function wm29Write(name,value,silent=false){
+ if(window.WM45_VIEW)return Promise.resolve(false);
+ // Keep writes to each file ordered, including a manual save during autosave.
+ const previous=WM29.saveQueue.get(name)||Promise.resolve();
+ const writing=previous.then(()=>wm29Send(name,value,silent));
+ WM29.saveQueue.set(name,writing);
+ return writing;
+}
+async function wm29Send(name,value,silent){
  try{
+  if(!WM29.server)throw Error('Builder đang mở ở chế độ file');
   const r=await fetch('/api/save-json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,value})});
   if(!r.ok)throw Error((await r.json()).error||'HTTP '+r.status);
-  WM29.server=true;if(!silent)notify('Đã lưu Data/'+name);return true;
+  if(!silent)notify('Đã lưu Data/'+name);
+  return true;
  }catch(e){
-  if(!silent){download(name,JSON.stringify(value,null,2)+'\n');notify('Chưa có editor_server.py: đã tải '+name+'; đặt file vào Data/');}
+  if(WM29.server){
+   console.warn('Không ghi được Data/'+name,e);
+   $('saveStatus').textContent='Không ghi được Data/'+name+' · kiểm tra quyền ghi';
+  }
+  if(!silent){
+   download(name,JSON.stringify(value,null,2)+'\n');
+   notify('Đã tải '+name+' để lưu dự phòng');
+  }
   return false;
  }
 }
-async function wm29SaveMap(){const value=wm29CanonicalMaps();const ok=await wm29Write('Map_setup.json',value);$('saveStatus').textContent=ok?'Đã lưu Data/Map_setup.json':'Đã tải Map_setup.json · chép vào Data/';}
-async function wm29SaveHouse(){await wm29Write('House_setup.json',wm29CanonicalHouses());}
-async function wm29SaveAsset(){await wm29Write('Asset_setup.json',wm29CanonicalAsset());}
+function wm29FlushDraft(){
+ wm29Snap(false);
+ wm29CaptureHouse(false);
+ return wm29LocalSave();
+}
+async function wm29SaveWorld(silent=false){
+ if(!WM29.ready||WM29.busy||window.WM45_VIEW)return;
+ clearTimeout(wm29InstallSaveHooks.timer);
+ const local=wm29FlushDraft();
+ if(!WM29.server){
+  wm29CacheAsset();
+  $('saveStatus').textContent=local?'Đã lưu trong trình duyệt':'Không lưu được trong trình duyệt';
+  if(!silent)await wm29Write('Map_setup.json',wm29CanonicalMaps());
+  return false;
+ }
+ const results=await Promise.all([
+  wm29Write('Map_setup.json',wm29CanonicalMaps(),silent),
+  wm29Write('House_setup.json',wm29CanonicalHouses(),silent),
+  wm29SaveAsset(true),
+ ]);
+ if(results.every(Boolean))$('saveStatus').textContent='Đã lưu bản đồ, nhà và cấu hình chung vào Data';
+ return results.every(Boolean);
+}
+async function wm29SaveMap(){await wm29SaveWorld();}
+async function wm29SaveHouse(){
+ if(!WM29.ready||window.WM45_VIEW)return;
+ wm29FlushDraft();
+ await wm29Write('House_setup.json',wm29CanonicalHouses());
+}
+async function wm29SaveAsset(silent=false){
+ if(!WM29.ready||window.WM45_VIEW)return;
+ clearTimeout(wm29AssetLocalPersist.timer);
+ const value=wm29CacheAsset();
+ return wm29Write('Asset_setup.json',value,silent===true);
+}
 function wm29ApplyAssetFile(value){
  if(!value||typeof value!=='object')return;
  WM29.asset={...value};
@@ -198,9 +279,22 @@ function wm29ApplyAssetFile(value){
  wm44MigrateHouseSort();
  if(value.shadowSettings)Object.assign(shadowSettings,value.shadowSettings);
  if(value.constructionSettings)Object.assign(constructionSettings,value.constructionSettings);
- // Apply manual Deco-frame tags after a re-scan, independent of frame name/order.
- for(const [group,list] of Object.entries(ASSET_MANIFEST.decoGroups||{}))for(const a of list){const saved=value.decoFrames?.[group+'/'+a.id];if(!saved)continue;
-  for(const f of a.frames||[])if(Object.hasOwn(saved,f.sourcePath||f.path))f.level=saved[f.sourcePath||f.path]||null;}
+ for(const [group,list] of Object.entries(ASSET_MANIFEST.decoGroups||{}))for(const asset of list){
+  const key=group+'/'+asset.id;
+  const saved=value.decoFrames?.[key];
+  const frames=value.assets?.[asset.assetId]?.frames;
+  const order=value.decoFrameOrder?.[key]||frames?.slice().sort((a,b)=>(a.order??0)-(b.order??0)).map(frame=>frame.path);
+  const positions=new Map((order||[]).map((path,index)=>[path,index]));
+  for(const frame of asset.frames||[]){
+   const path=frame.sourcePath||frame.path;
+   if(saved&&Object.hasOwn(saved,path))frame.level=saved[path]||null;
+  }
+  if(positions.size&&asset.frames?.length){
+   asset.frames.sort((a,b)=>(positions.get(a.sourcePath||a.path)??Infinity)-(positions.get(b.sourcePath||b.path)??Infinity));
+   asset.frames.forEach((frame,index)=>{frame.order=index;});
+   asset.path=asset.frames[0].path;
+  }
+ }
  for(const b of ASSET_MANIFEST.vehicles?.bikes||[]){const saved=value.vehicleFrames?.[b.id];if(!saved||!b.files?.length)continue;
   for(const dir of ['down','right','top']){const at=(b.sourceFiles||b.files).indexOf(saved[dir]);if(at>=0)b[dir]=b.files[at];}}
  for(const b of ASSET_MANIFEST.vehicles?.cars||[]){const saved=value.vehicleFrames?.['Cars/'+b.id];if(!saved||!b.files?.length)continue;
@@ -221,34 +315,75 @@ async function wm29LoadData(){
  try{const res=await fetch('/api/state',{cache:'no-store'});if(res.ok){response=await res.json();WM29.server=true;}}catch(e){}
  if(window.WM45_VIEW||!WM29.server){const names=['Asset_setup.json','Map_setup.json','House_setup.json'];if(location.protocol!=='file:')await Promise.all(names.map(async n=>{try{const r=await fetch('Data/'+n,{cache:'no-store'});if(r.ok&&!response.files[n])response.files[n]=await r.json()}catch(e){}}));}
  if(window.WM45_VIEW){localMap=null;localAsset=null;localHouse=null;}
- // Browser draft takes precedence over server data, to avoid silently erasing unsaved work.
- const savedMap=localMap?.maps?localMap:response.files?.['Map_setup.json'];
- const savedAsset=localAsset||response.files?.['Asset_setup.json'];
- const savedHouse=localHouse?.houses?localHouse:response.files?.['House_setup.json'];
+ const diskMap=response.files?.['Map_setup.json'];
+ const diskAsset=response.files?.['Asset_setup.json'];
+ const diskHouse=response.files?.['House_setup.json'];
+ const draftAsset=localAsset?.draft?localAsset.value:localAsset;
+ let savedAsset=diskAsset||draftAsset;
+ if(diskAsset&&draftAsset&&wm29SavedTime(draftAsset)>wm29SavedTime(diskAsset)){
+  if(localAsset?.draft)savedAsset=draftAsset;
+  else{
+   // Legacy browser data can lack entire settings sections from the original setup.
+   savedAsset={...diskAsset,...draftAsset};
+   for(const [key,value] of Object.entries(diskAsset)){
+    if(value&&typeof value==='object'&&!Array.isArray(value)&&draftAsset[key]&&typeof draftAsset[key]==='object'){
+     savedAsset[key]={...value,...draftAsset[key]};
+    }
+   }
+  }
+ }
+ const diskActive=diskMap?.activeMapId;
+ const draftActive=localMap?.activeId||localMap?.activeMapId;
+ const draftIsNewer=localMap?.maps&&(!diskMap?.maps||
+  wm29SavedTime(localMap.maps[draftActive])>wm29SavedTime(diskMap.maps[diskActive]));
+ const savedMaps=wm29MergeRecords(diskMap?.maps,localMap?.maps);
  if(savedAsset)wm29ApplyAssetFile(savedAsset);
- if(savedHouse?.houses)WM29.houses=wm29Clone(savedHouse.houses);
- if(savedMap?.maps&&Object.keys(savedMap.maps).length){
-  WM29.maps=wm29Clone(savedMap.maps);WM29.activeId=savedMap.activeId||savedMap.activeMapId||Object.keys(WM29.maps)[0];
-  WM29.activeLevel=Number(savedMap.activeLevel)||4;
+ WM29.houses=wm29Clone(wm29MergeHouseSets(diskHouse?.houses,localHouse?.houses));
+ if(Object.keys(savedMaps).length){
+  WM29.maps=wm29Clone(savedMaps);
+  const preferred=draftIsNewer?draftActive:diskActive;
+  WM29.activeId=WM29.maps[preferred]?preferred:Object.keys(savedMaps)[0];
+  WM29.activeLevel=Number(draftIsNewer?localMap?.activeLevel:diskMap?.activeLevel)||4;
  }else{
   // One-time migration of the v28 map, Deco and buildings to Level 4.
   const id=wm29Id(),entry=wm29EmptyMap(id,$('mapName').value.trim()||'Map v28');
   // v28 converted built lots to normal sidewalks. Reconstruct lot type from buildings.
   for(const [k] of constructionObjects){const t=map.get(k);if(t?.code==='305')t.landType=1;}
   entry.topology=wm29MainTopology(wm29Rows());entry.levels[4]={tiles:wm29Rows(),decorations:allDecorations()};
-  entry.simulation=serializeMap().simulation;entry.generatedBounds=generatedBounds;
+  entry.generatedBounds=generatedBounds;
   wm29Reconcile(entry);WM29.maps[id]=entry;WM29.activeId=id;
-  WM29.houses[id]={activeVersion:'main',versions:{main:{id:'main',name:'Dữ liệu nhà v28',buildings:[...constructionObjects.values()].map(wm29Clone),settings:wm29Clone(constructionSettings)}}};
+  WM29.houses[id]={activeVersion:'main',versions:{main:{id:'main',name:'Dữ liệu nhà v28',buildings:[...constructionObjects.values()].map(wm29Clone)}}};
+ }
+ const legacySimulation=WM29.maps[WM29.activeId]?.simulation;
+ restoreSimulationSettings(savedAsset?.simulation||diskAsset?.simulation||legacySimulation);
+ const activeHouse=WM29.houses[WM29.activeId];
+ const legacyConstruction=activeHouse?.versions?.[activeHouse.activeVersion||'main']?.settings;
+ if(!savedAsset?.constructionSettings&&legacyConstruction)Object.assign(constructionSettings,legacyConstruction);
+ for(const entry of Object.values(WM29.maps))delete entry.simulation;
+ for(const group of Object.values(WM29.houses)){
+  for(const version of Object.values(group.versions||{}))delete version.settings;
  }
  wm29RefreshMapList();
  WM29.busy=true;map.clear();decoObjects.clear();WM29.busy=false;
  wm29ShowLevel(WM29.activeLevel,true);wm29RestoreHouse();
- WM29.asset=WM29.asset||{};wm29AssetLocalPersist();
+ WM29.asset=WM29.asset||{};WM29.ready=true;
  wm29RefreshMapList();
 }
 function wm29InstallSaveHooks(){
- const original=saveSoon;
- saveSoon=function(){original();if(!WM29.busy){clearTimeout(wm29InstallSaveHooks.timer);wm29InstallSaveHooks.timer=setTimeout(()=>{wm29Snap();wm29CaptureHouse()},350)}};
+ saveSoon=function(){
+  if(!WM29.ready||WM29.busy||window.WM45_VIEW)return;
+  clearTimeout(wm29InstallSaveHooks.timer);
+  wm29InstallSaveHooks.timer=setTimeout(()=>wm29SaveWorld(true),450);
+ };
+ const saveDraftBeforeClosing=()=>{
+  if(!WM29.ready||WM29.busy||window.WM45_VIEW)return;
+  wm29FlushDraft();
+  if(JSON.stringify(WM29.asset.simulation)!==JSON.stringify(serializeSimulationSettings()))wm29CacheAsset();
+ };
+ window.addEventListener('pagehide',saveDraftBeforeClosing);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden')saveDraftBeforeClosing();
+ });
  for(const id of ['assetSortApply','decoLightSave','decoMeshSave','saveMask','saveHouseLights']){
   const el=$(id);if(el)el.addEventListener('click',()=>setTimeout(wm29AssetLocalPersist,0));
  }
@@ -256,7 +391,7 @@ function wm29InstallSaveHooks(){
   const el=$(id);if(el)el.addEventListener('change',()=>setTimeout(wm29AssetLocalPersist,0));
  }
  document.addEventListener('change',e=>{if(e.target?.id?.toLowerCase().startsWith('shadow'))wm29AssetLocalPersist()});
- // Keep Ctrl+S reserved for the current map, not for a separate JSON export.
+ // Save the current world and its asset configuration together from the editor.
  window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){
   e.preventDefault();e.stopImmediatePropagation();wm29SaveMap();
  }},true);
@@ -396,7 +531,11 @@ function wm29CommitFrames(){
   const key=row.group+'/'+row.id;
   if((row.frames||[]).length===5){const values=pairs.map(x=>x.value);if(new Set(values).size!==5||values.some(v=>!['1','2','3','4','5'].includes(v))){alert('Asset có 5 frame phải gán đúng một frame cho mỗi level từ 1 đến 5.');return}}
   WM29.asset.decoFrames??={};WM29.asset.decoFrames[key]=Object.fromEntries(pairs.map(x=>[row.frames?.find(f=>f.path===x.path)?.sourcePath||x.path,x.value?Number(x.value):null]));
+  WM29.asset.decoFrameOrder??={};
+  WM29.asset.decoFrameOrder[key]=Object.keys(WM29.asset.decoFrames[key]);
   for(const [i,p]of pairs.entries()){const frame=row.frames?.find(f=>f.path===p.path);if(frame){frame.level=p.value?Number(p.value):null;frame.order=i}}
+  row.frames?.sort((a,b)=>a.order-b.order);
+  if(row.frames?.length)row.path=row.frames[0].path;
  }else if(type==='bike'||type==='car'){
   const values=pairs.map(x=>x.value);if(pairs.length!==3||new Set(values).size!==3){alert('Xe cần đúng một ảnh ở mỗi hướng down, right và top.');return}
   const m=Object.fromEntries(pairs.map(x=>[x.value,x.path]));WM29.asset.vehicleFrames??={};WM29.asset.vehicleFrames[type==='car'?'Cars/'+row.id:row.id]=Object.fromEntries(Object.entries(m).map(([d,p])=>[d,row.sourceFiles?.[row.files.indexOf(p)]||p]));
@@ -491,11 +630,11 @@ function wm29ScannerSupport(){
  };
 }
 function wm29Install(){
- $('wm29MapLevel').onchange=e=>wm29ShowLevel(Number(e.target.value));
- $('wm29MapList').onchange=e=>wm29SelectMap(e.target.value);
- $('wm29NewMap').onclick=wm29New;
- $('wm29NewHouse').onclick=wm29NewHouse;
- $('wm29HouseList').onchange=e=>wm29SelectHouseVersion(e.target.value);
+ $('wm29MapLevel').onchange=e=>{wm29ShowLevel(Number(e.target.value));saveSoon();};
+ $('wm29MapList').onchange=e=>{wm29SelectMap(e.target.value);saveSoon();};
+ $('wm29NewMap').onclick=()=>{wm29New();saveSoon();};
+ $('wm29NewHouse').onclick=()=>{wm29NewHouse();saveSoon();};
+ $('wm29HouseList').onchange=e=>{wm29SelectHouseVersion(e.target.value);saveSoon();};
  $('wm29SaveMap').onclick=wm29SaveMap;
  $('wm29SaveHouse').onclick=wm29SaveHouse;
  $('wm29SaveAsset').onclick=wm29SaveAsset;
@@ -571,15 +710,27 @@ async function wm35RefreshAssetsFromDisk(silent=false){
  try{
   const script=document.createElement('script');script.src='./asset_manifest.js?reload='+Date.now();
   await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.head.append(script)});
+  const bikeChoices=new Set(enabledBikeIds),carChoices=new Set(enabledCarIds),pedestrianChoices=new Set(enabledPedestrianIds);
+  const knownBikes=Object.keys(BIKE_SOURCES),knownCars=Object.keys(CAR_SOURCES),knownPedestrians=Object.keys(PEDESTRIAN_SOURCES);
+  const mapShadows={...shadowSettings};
+  const houseSettings={...constructionSettings};
   ASSET_MANIFEST=window.__ASSET_MANIFEST__;
   if(WM29.asset)wm29ApplyAssetFile(WM29.asset);
-  applyTileSources();applyBikeSources();applyCarSources();applyPedestrianSources();
+  Object.assign(shadowSettings,mapShadows);
+  Object.assign(constructionSettings,houseSettings);
+  updateShadowUI();refreshConstructionSettingsUI();
+  applyTileSources();addManifestLevelMetadata();
+  for(const [code,name,group] of META)META_MAP[code]={name,group};
+  for(const tile of map.values())tile.artCode=wm29FramePath(tile,WM29.activeLevel);
+  applyBikeSources();applyCarSources();applyPedestrianSources();
   for(const k of Object.keys(LIGHT_SOURCES))delete LIGHT_SOURCES[k];Object.assign(LIGHT_SOURCES,ASSET_MANIFEST.trafficLights||{});
   if(typeof loadConstructionRegistry==='function')loadConstructionRegistry(ASSET_MANIFEST);
   if(typeof refreshDecoManifest==='function')refreshDecoManifest();
   loadTileImages();initBikes();initTrafficLights();initPedestrianSprites();
-  enabledBikeIds=new Set(Object.keys(BIKE_SOURCES));enabledCarIds=new Set(Object.keys(CAR_SOURCES));
-  enabledPedestrianIds=new Set(Object.keys(PEDESTRIAN_SOURCES));
+  const keepChoices=(sources,known,enabled)=>Object.keys(sources).filter(id=>!known.includes(id)||enabled.has(id));
+  restoreEnabledBikes(keepChoices(BIKE_SOURCES,knownBikes,bikeChoices));
+  restoreEnabledCars(keepChoices(CAR_SOURCES,knownCars,carChoices));
+  restorePedestrianConfig({...pedestrianConfig,enabledIds:keepChoices(PEDESTRIAN_SOURCES,knownPedestrians,pedestrianChoices)});
   if(simMode){populateBikes(true);populatePedestrians(true)}
   renderAssetBrowser();renderPalette();requestDraw();
   if(!silent)notify('Đã đọc trực tiếp thư mục Asset/Sprites: '+Object.keys(CAR_SOURCES).length+' ô tô, '+Object.keys(BIKE_SOURCES).length+' xe máy.');

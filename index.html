@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Thất Nghiệp Về Quê • World Map Builder</title>
 <style>
+.simulation-active #autoConstructionRow{display:none}
 :root{--bg:#101a2c;--nav:#111b2d;--navsoft:#1b2940;--line:#2b3b53;--text:#e7edf6;--muted:#97a8bd;--accent:#e7b77e;--accentdeep:#ce9050;--surface:#f8f5ee;--ink:#23334a;--hair:#e3e8ec}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Inter,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.app{height:100%;display:flex;flex-direction:column}.topbar{height:68px;flex-shrink:0;background:#121e31;display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;min-width:274px}.brandmark{width:38px;height:38px;border-radius:11px;background:#f6ce96;color:#28354b;display:grid;place-items:center;font-size:21px;box-shadow:0 3px 14px #e6ac6833}.brand small{font-size:10px;letter-spacing:1.25px;font-weight:800;color:#eab984}.brand strong{display:block;margin-top:3px;font-size:16px;letter-spacing:.3px}.topdivider{width:1px;height:30px;background:#33455d}.maptitle{display:flex;align-items:center;gap:9px;min-width:0}.maptitle span{font-size:12px;color:#a5b4c7;white-space:nowrap}.nameinput{height:36px;width:210px;max-width:22vw;background:transparent;border:1px solid transparent;border-radius:8px;padding:0 10px;color:#f2f4f7;font-weight:650}.nameinput:focus,.nameinput:hover{border-color:#63748b;outline:none;background:#1d2a3f}.topright{display:flex;gap:9px;margin-left:auto;align-items:center}.btn{background:#253650;color:#eaf1fa;border:1px solid #40536d;border-radius:9px;min-height:35px;padding:8px 12px;font-size:12px;font-weight:700;white-space:nowrap}.btn:hover{background:#314663}.btn.primary{background:#eac08e;border-color:#eac08e;color:#3b2b1f}.btn.primary:hover{background:#f1cfa6}.btn.danger{color:#ffd6d6}.btn.icon{padding:8px 11px}.body{display:flex;flex:1;min-height:0}.sidebar{width:310px;min-width:310px;display:flex;flex-direction:column;background:#151f32;border-right:1px solid var(--line)}.section-head{padding:20px 17px 14px;border-bottom:1px solid #2b3a50}.eyebrow{color:#edbd87;font-weight:800;font-size:10px;letter-spacing:1.5px}.side-title{font-size:19px;font-weight:800;margin:6px 0}.side-desc{font-size:12px;line-height:1.5;color:#9faec1}.tabs{display:flex;gap:6px;margin:14px 0 0}.tab{border:1px solid #304158;background:#19273d;color:#b3c1d3;border-radius:9px;padding:9px 7px;font-size:11px;font-weight:700;flex:1}.tab.active{background:#e8bd89;color:#352e28;border-color:#e8bd89}.palette-head{padding:15px 16px 8px;display:flex;align-items:center;justify-content:space-between}.palette-head strong{font-size:13px}.pill{border:1px solid #465770;background:#27364d;border-radius:99px;padding:5px 8px;color:#f2ce9d;font-size:10px;font-weight:700}.palette{padding:7px 13px 18px;display:grid;grid-template-columns:1fr 1fr;gap:9px;overflow-y:auto;align-content:start;flex:1}.tile-option{background:#202e45;border:1px solid #304158;border-radius:11px;text-align:left;color:#e3edf8;padding:9px;min-width:0;position:relative}.tile-option:hover{border-color:#c19a69;background:#293a53}.tile-option.selected{border-color:#f0c58f;box-shadow:0 0 0 1px #f0c58f,inset 0 0 0 1px #f0c58f;background:#344056}.tile-preview{width:100%;aspect-ratio:1/1;object-fit:contain;background:#eff0ec;border-radius:6px;image-rendering:auto}.tile-name{margin-top:7px;font-weight:650;font-size:11px;line-height:1.35;min-height:28px}.tile-code{color:#edc18d;font-size:11px;font-weight:800;margin-top:5px;letter-spacing:.8px}.tile-option .dragmark{position:absolute;right:12px;bottom:9px;font-size:14px;color:#71839c}.sidebottom{padding:12px 17px;border-top:1px solid #314158;font-size:11px;color:#9cacbd;line-height:1.6}.sidebottom b{color:#f3c78f}.workspace{display:flex;flex-direction:column;flex:1;min-width:0;background:#d9c8b5}.toolsbar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fbfaf6;border-bottom:1px solid #d1cbc2;height:58px;padding:0 16px;color:#26374c;flex-shrink:0}.toolgroup{display:flex;gap:5px;align-items:center}.toolbtn{border:1px solid #d6d9dc;border-radius:8px;background:#fff;color:#58677b;padding:8px 10px;font-size:12px;font-weight:700}.toolbtn.active{background:#2b415c;border-color:#2b415c;color:#fff}.toolbtn:hover:not(.active){background:#f2eadf}.toolbar-caption{font-size:11px;color:#65738a}.viewport{flex:1;min-height:0;position:relative;overflow:hidden;cursor:crosshair;background:#e9d8c5}.viewport.pan{cursor:grab}.viewport.panning{cursor:grabbing}.viewport canvas{width:100%;height:100%;display:block;touch-action:none}.canvas-help{position:absolute;left:17px;bottom:17px;pointer-events:none;background:#14233de3;color:#fff;border-radius:11px;padding:11px 14px;font-size:11px;line-height:1.65;box-shadow:0 5px 20px #081b2933}.canvas-help b{color:#ffd6a3}.canvas-help kbd{color:#efd4ad;background:#ffffff1e;padding:2px 4px;border-radius:4px;font-family:inherit}.zoomctl{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:7px;padding:7px;background:#fbfaf5ee;border:1px solid #d8d1c7;border-radius:12px;color:#33455b;box-shadow:0 4px 12px #1b252929}.zoomctl button{width:32px;height:30px;border:0;border-radius:7px;background:#ece7df;color:#25374d;font-size:17px;font-weight:800}.zoomctl label{font-size:12px;font-weight:800;min-width:42px;text-align:center}.axislabel{position:absolute;top:16px;left:16px;background:#f7f9f5ec;color:#45566e;border:1px solid #eee;border-radius:8px;padding:9px 11px;font-size:11px;font-weight:700}.status{height:32px;display:flex;gap:25px;justify-content:space-between;align-items:center;padding:0 16px;background:#e8e6e0;color:#52637a;font-size:11px;border-top:1px solid #cfc9bf;flex-shrink:0}.status strong{color:#33445d}.inspector{width:276px;min-width:276px;background:#f6f5f1;color:var(--ink);border-left:1px solid #dcdcd8;overflow-y:auto}.ins-head{padding:21px 17px 18px;border-bottom:1px solid #dfe2e2}.ins-head .eyebrow{color:#af824f}.ins-head h2{font-size:17px;margin:7px 0 5px}.ins-head p{font-size:11px;line-height:1.5;color:#68778a;margin:0}.ins-card{padding:17px;border-bottom:1px solid #e2e4e3}.ins-title{font-size:12px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}.chip{background:#eee5d9;border-radius:99px;color:#966f41;font-size:10px;padding:4px 7px}.selected-art{display:flex;align-items:center;gap:11px}.selected-art img{height:80px;width:80px;border-radius:8px;border:1px solid #d8d8d4;background:#fff}.selected-art strong{font-size:12px}.selected-art p{margin:7px 0;color:#6c7a89;font-size:11px}.kv{display:grid;grid-template-columns:1fr auto;gap:11px;font-size:12px;color:#68788b}.kv strong{color:#263a55;font-weight:800}.rot-controls{display:flex;gap:6px;margin-top:11px}.rot-controls button{flex:1;background:#fff;border:1px solid #cfd6dc;border-radius:7px;padding:8px;font-weight:700;font-size:11px;color:#465972}.ins-card .note{font-size:11px;line-height:1.65;color:#718092;margin-top:12px}.filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.countgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#fff;border:1px solid #e7e5e1;border-radius:9px;padding:10px}.stat strong{font-size:20px;color:#253854;display:block}.stat small{font-size:10px;color:#778394}.minirow{display:flex;gap:6px;margin-top:13px}.minirow button{flex:1;background:#fff;border:1px solid #d4dce1;border-radius:8px;font-size:11px;color:#485a70;padding:9px 6px;font-weight:700}.help-list{font-size:11px;color:#637184;line-height:1.8;padding-left:16px}.toast{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);background:#172e47;color:white;font-size:12px;padding:12px 16px;border-radius:10px;box-shadow:0 10px 40px #0d1b2b55;pointer-events:none;opacity:0;transition:opacity .2s;max-width:min(550px,75%);text-align:center}.toast.show{opacity:1}.emptylabel{color:#a7bacd;font-size:13px;grid-column:span 2;padding:30px 4px;text-align:center}@media(max-width:1220px){.inspector{width:245px;min-width:245px}.sidebar{width:280px;min-width:280px}.brand{min-width:245px}.topbar{gap:10px;padding:0 12px}.nameinput{width:165px}}@media(max-width:950px){.inspector{display:none}.sidebar{width:252px;min-width:252px}.brand{min-width:0}.topbar{height:60px}.nameinput{width:140px}.toolbar-caption{display:none}.topdivider{display:none}}@media(max-width:680px){.sidebar{width:158px;min-width:158px}.section-head{padding:10px}.side-title{font-size:14px}.tabs{flex-direction:column}.palette{grid-template-columns:1fr}.brand strong{font-size:11px}.brand small{font-size:9px}.maptitle{display:none}.canvas-help{display:none}.topbar{padding:4px 9px}.topright{gap:4px}.btn{padding:7px;font-size:10px}.toolsbar{padding:0 4px}.toolbtn{padding:8px 5px;font-size:10px}.side-desc{font-size:10px}}
 
 /* Traffic simulator mode */
@@ -445,13 +446,14 @@ body.wm35-server .wm35-manual-folder{display:none}
   <div class="wm30-context-spacer"></div>
   <div class="wm30-active-hint"><span class="wm30-status-dot"></span> Editor</div>
   <button class="btn" id="publicFullscreenBtn" type="button" title="Mở xem toàn màn hình">⛶ Toàn màn hình</button>
+  <button class="btn" id="wm54OpenGameplay" type="button" title="Lưu map rồi mở màn chơi">Chơi map</button>
   <button class="btn wm30-sim-button" id="gameSimToggle" type="button" title="Chọn nhân vật và thử đi bộ trong game">🎮 Mô phỏng Game</button>
   <button class="btn wm30-sim-button" id="simToggle" type="button" title="Bật/tắt mô phỏng giao thông">▶ Mô phỏng xe</button>
  </div>
 </header>
 <main class="body">
 <aside class="sidebar"><div id="materialsView" class="sidebar-view"><div class="section-head"><span class="eyebrow">TILE LIBRARY / ROAD LEVEL <span id="levelTitle">4</span></span><div class="side-title">Bảng vật liệu</div><div class="side-desc">Chọn ô để tô hoặc kéo ảnh thả vào map. Mỗi ô logic <b>120 × 120 px</b>, mọi cấp đường.</div>
-<div class="level-picker"><label for="materialLevel">Cấp độ vật liệu</label><select id="materialLevel"><option value="1">Level 1 · Đường đất</option><option value="2">Level 2 · Đường cát</option><option value="3">Level 3 · Đường đá</option><option value="4" selected>Level 4 · Đường nhựa</option><option value="5">Level 5 · Đường hiện đại</option></select><small id="levelHint">Đang hiển thị bộ sprite cấp 4.</small></div><div class="tabs"><button class="tab active" data-group="road">🛣 Đường bộ</button><button class="tab" data-group="river">🌊 Đường sông</button><button class="tab" data-group="sidewalk">▦ Vỉa hè</button><button class="tab" data-group="bridge">🌉 Cầu</button></div></div><div class="palette-head"><strong id="paletteTitle">Đường bộ</strong><span class="pill" id="tileCount">20 tile</span></div><div class="palette" id="palette"></div><div class="sidebottom"><div><b>Quy ước xab:</b> x = cấp đường - 1, ab = loại ô (00–12).</div><div>Roads được chia riêng <b>Level_1 ... Level_5</b>.</div></div></div>
+<div class="level-picker"><label for="materialLevel">Cấp độ vật liệu</label><select id="materialLevel"><option value="1">Level 1 · Đường đất</option><option value="2">Level 2 · Đường cát</option><option value="3">Level 3 · Đường đá</option><option value="4" selected>Level 4 · Đường nhựa</option><option value="5">Level 5 · Đường hiện đại</option></select><small id="levelHint">Đang hiển thị bộ sprite cấp 4.</small></div><div class="tabs"><button class="tab active" data-group="road">🛣 Đường bộ</button><button class="tab" data-group="river">🌊 Đường sông</button><button class="tab" data-group="sidewalk">▦ Vỉa hè</button><button class="tab" data-group="bridge">🌉 Cầu</button><button class="tab" data-group="farm">Đất và ruộng</button><button class="tab" data-group="public">Công trình công cộng</button></div></div><div class="palette-head"><strong id="paletteTitle">Đường bộ</strong><span class="pill" id="tileCount">20 tile</span></div><div class="palette" id="palette"></div><div class="sidebottom"><div><b>Quy ước xab:</b> x = cấp đường - 1, ab = loại ô (00–12).</div><div>Roads được chia riêng <b>Level_1 ... Level_5</b>.</div></div></div>
 <div id="assetsView" class="sidebar-view" hidden>
  <div class="asset-top"><div class="eyebrow">ASSET / SPRITE LIBRARY</div><div class="side-title">Danh sách Asset</div><p class="side-desc">Đọc sprite tự động từ Asset/Sprites khi mở editor. Chọn một mẫu để chỉnh ảnh, animation và kích thước.</p>
  <div class="asset-category-pills" role="group" aria-label="Loại asset"><button data-asset-category="vehicles" class="chosen">🛵 Vehicles</button><button data-asset-category="pedestrians">🚶 Pedestrians</button><button data-asset-category="mainCharacters">🧍 Main Character</button><button data-asset-category="traffic">🚦 Traffic</button><button data-asset-category="deco">🌳 Deco</button><button data-asset-category="roads">🛣 Roads</button><button data-asset-category="constructions">🏠 Buildings</button><button data-asset-category="interiors">🧱 Nội thất</button></div>
@@ -464,12 +466,12 @@ body.wm35-server .wm35-manual-folder{display:none}
  <div class="asset-footer"><button id="wm35RefreshAssets" class="asset-import-btn" type="button">↻ Làm mới thư viện</button><label class="wm35-manual-folder" title="Chỉ cần khi mở HTML file://, không dùng server">📁 Nạp folder ảnh (file://)<input id="scanAssetFolder" type="file" webkitdirectory directory multiple/></label><small id="wm35AssetScanNote">Asset nằm trong source được đọc tự động khi mở. Chỉ dùng Làm mới khi vừa thêm ảnh mới.</small><button class="asset-settings-btn" id="assetSettingsExportFooter" type="button" hidden>⇩ Xuất Sort Y</button></div>
 </div></aside>
 <section class="workspace">
-<div class="toolsbar"><div class="toolgroup"><button class="toolbtn active" data-tool="paint" title="B: tô ô">✎ Vẽ <small>(B)</small></button><button class="toolbtn" data-tool="line" title="L: vẽ một đường thẳng liên tục">╱ Kẻ đường</button><button class="toolbtn" data-tool="erase" title="E: xóa ô">⌫ Xóa</button><button class="toolbtn" data-tool="pick" title="I: chọn sprite từ ô đang có">◉ Hút mẫu</button><button class="toolbtn" data-tool="decorate" title="D: mở Trang trí cho bất kỳ ô đã đặt">🌳 Trang trí</button><button class="toolbtn" data-tool="pan" title="H hoặc Space: kéo bản đồ">✥ Di chuyển</button></div><div class="toolgroup"><button class="toolbtn" id="rotateBtn" title="R: xoay sprite đang chọn">↻ Xoay 90°</button><button class="toolbtn" id="undoBtn" title="Ctrl+Z">↶</button><button class="toolbtn" id="redoBtn" title="Ctrl+Y">↷</button><button class="toolbtn" id="gridBtn" title="G: bật/tắt lưới">▦ Lưới</button><button class="toolbtn" id="sharpBtn" title="Chọn kiểu lọc ảnh">◈ Smooth</button><button class="toolbtn" id="renderQualityBtn" type="button" title="Chất lượng Canvas; đổi Eco / Auto / Ultra">◉ HQ Auto</button></div></div>
-<div class="viewport" id="viewport"><canvas id="mapCanvas"></canvas><div id="sunHandle" class="sun-handle" tabindex="0" role="slider" aria-label="Kéo mặt trời để đổi hướng bóng" title="Kéo mặt trời để đổi hướng bóng, có thể dùng phím mũi tên">☀️</div><div id="simFullscreenHud" class="sim-fullscreen-hud" aria-label="Điều khiển mô phỏng toàn màn hình"><strong id="hudClock">☀ 08:00</strong><label><input type="checkbox" id="hudDayNightEnable"/> Ngày/đêm</label><input id="hudTime" type="range" min="0" max="1439" step="1" value="480" title="Kéo chọn thời gian trong ngày"/><select id="hudTimeSpeed" aria-label="Tốc độ thời gian"><option value="1" selected>×1</option><option value="60">×60</option><option value="360">×360</option><option value="1440">×1440</option></select><span class="hud-hint">Kéo map · Cuộn để zoom</span><button type="button" id="hudPause">⏸ Tạm dừng</button><button type="button" id="hudPlayGame">🎮 Chơi Game</button><button type="button" id="hudExit">✕ Thoát toàn màn hình</button></div><div id="mapWarning" class="map-warning" hidden>⚠ Kết nối sai <b id="mapWarnCount">0</b> ô · Sửa các ô đỏ trước khi mô phỏng</div><div class="axislabel" id="axisLabel">Lưới vô hạn · 120 × 120 px · (0, 0)</div><div class="canvas-help"><b>HƯỚNG DẪN NHANH</b><div>Chọn tile rồi <kbd>click</kbd> hoặc <kbd>kéo chuột</kbd> để vẽ.</div><div><kbd>Chuột phải</kbd> xóa · <kbd>Space + kéo</kbd> di chuyển · <kbd>Con lăn</kbd> zoom.</div><div><kbd>Kéo ô 300</kbd> tự nối đường dọc/ngang và rẽ góc · <kbd>Shift + kéo</kbd> tô chữ nhật.</div><div>Click ô công trình để chọn Trang trí/Thiết lập; công cụ 🌳 Trang trí dùng cho mọi ô; <kbd>R</kbd> xoay · <kbd>Ctrl+Z</kbd> hoàn tác.</div></div><div class="zoomctl"><button id="zoomOut" title="Thu nhỏ">−</button><label id="zoomLabel">100%</label><button id="zoomIn" title="Phóng to">+</button><button id="fitBtn" title="Canh vừa map" style="font-size:12px">⌗</button></div><div id="gameHud" class="game-hud" hidden><div class="game-hud-header"><b>🎮 GAME SIMULATION</b><button type="button" id="gameExit" class="game-hud-exit">✕ Thoát</button></div><div class="game-hud-row"><span id="gamePosInfo">X: 0 • Y: 0</span><span id="gameMotionInfo">Idle</span></div><div class="game-hud-row"><button id="gamePause" type="button">⏸ Tạm dừng</button><button id="gameSimControls" type="button">⚙ Điều khiển mô phỏng</button><button id="gameCancelMove" type="button">◎ Dừng tại đây</button></div><div class="game-hud-row"><label>Camera zoom <input type="range" id="gameZoom" min="35" max="250" value="100" step="5"/></label><output id="gameZoomLabel">100%</output></div><div class="game-hud-row"><label>Chiều cao Main <input type="range" id="gameLiveHeight" min="18" max="90" value="38" step="2"/></label><output id="gameLiveHeightLabel">38 px</output></div><small>Click điểm đến để đi bộ · Main luôn ở chính giữa.</small></div><div class="toast" id="toast"></div></div>
+<div class="toolsbar"><div class="toolgroup"><button class="toolbtn active" data-tool="paint" title="B: tô ô">✎ Vẽ <small>(B)</small></button><button class="toolbtn" data-tool="line" title="L: vẽ một đường thẳng liên tục">╱ Kẻ đường</button><button class="toolbtn" data-tool="erase" title="E: xóa ô">⌫ Xóa</button><button class="toolbtn" data-tool="pick" title="I: chọn sprite từ ô đang có">◉ Hút mẫu</button><button class="toolbtn" data-tool="decorate" title="D: mở Trang trí cho bất kỳ ô đã đặt">🌳 Trang trí</button><button class="toolbtn" data-tool="pan" title="H hoặc Space: kéo bản đồ">✥ Di chuyển</button><button class="toolbtn" id="autoConstructionRow" type="button" title="Đổi đúng một hàng trong mỗi khối vỉa hè hình chữ nhật thành đất 1">Rải đất xây dựng</button></div><div class="toolgroup"><button class="toolbtn" id="rotateBtn" title="R: xoay sprite đang chọn">↻ Xoay 90°</button><button class="toolbtn" id="undoBtn" title="Ctrl+Z">↶</button><button class="toolbtn" id="redoBtn" title="Ctrl+Y">↷</button><button class="toolbtn" id="gridBtn" title="G: bật/tắt lưới">▦ Lưới</button><button class="toolbtn" id="sharpBtn" title="Chọn kiểu lọc ảnh">◈ Smooth</button><button class="toolbtn" id="renderQualityBtn" type="button" title="Chất lượng Canvas; đổi Eco / Auto / Ultra">◉ HQ Auto</button></div></div>
+<div class="viewport" id="viewport"><canvas id="mapCanvas"></canvas><div id="sunHandle" class="sun-handle" tabindex="0" role="slider" aria-label="Kéo mặt trời để đổi hướng bóng" title="Kéo mặt trời để đổi hướng bóng, có thể dùng phím mũi tên">☀️</div><div id="simFullscreenHud" class="sim-fullscreen-hud" aria-label="Điều khiển mô phỏng toàn màn hình"><strong id="hudClock">☀ 08:00</strong><label><input type="checkbox" id="hudDayNightEnable"/> Ngày/đêm</label><input id="hudTime" type="range" min="0" max="1439" step="1" value="480" title="Kéo chọn thời gian trong ngày"/><select id="hudTimeSpeed" aria-label="Tốc độ thời gian"><option value="1" selected>×1</option><option value="60">×60</option><option value="360">×360</option><option value="1440">×1440</option></select><span class="hud-hint">Kéo map · Cuộn để zoom</span><button type="button" id="hudPause">⏸ Tạm dừng</button><button type="button" id="hudPlayGame">🎮 Chơi Game</button><button type="button" id="hudExit">✕ Thoát toàn màn hình</button></div><div id="mapWarning" class="map-warning" hidden>⚠ Kết nối sai <b id="mapWarnCount">0</b> ô · Sửa các ô đỏ trước khi mô phỏng</div><div class="axislabel" id="axisLabel">Lưới vô hạn · 120 × 120 px · (0, 0)</div><div class="canvas-help"><b>HƯỚNG DẪN NHANH</b><div>Chọn tile rồi <kbd>click</kbd> hoặc <kbd>kéo chuột</kbd> để vẽ.</div><div><kbd>Chuột phải</kbd> xóa · <kbd>Space + kéo</kbd> di chuyển · <kbd>Con lăn</kbd> zoom.</div><div><kbd>Kéo ô đường hoặc sông thẳng</kbd> để tự nối · <kbd>Shift + kéo</kbd> tô chữ nhật.</div><div>Click ô công trình để chọn Trang trí/Thiết lập; công cụ 🌳 Trang trí dùng cho mọi ô; <kbd>R</kbd> xoay · <kbd>Ctrl+Z</kbd> hoàn tác.</div></div><div class="zoomctl"><button id="zoomOut" title="Thu nhỏ">−</button><label id="zoomLabel">100%</label><button id="zoomIn" title="Phóng to">+</button><button id="fitBtn" title="Canh vừa map" style="font-size:12px">⌗</button></div><div id="gameHud" class="game-hud" hidden><div class="game-hud-header"><b>🎮 GAME SIMULATION</b><button type="button" id="gameExit" class="game-hud-exit">✕ Thoát</button></div><div class="game-hud-row"><span id="gamePosInfo">X: 0 • Y: 0</span><span id="gameMotionInfo">Idle</span></div><div class="game-hud-row"><button id="gamePause" type="button">⏸ Tạm dừng</button><button id="gameSimControls" type="button">⚙ Điều khiển mô phỏng</button><button id="gameCancelMove" type="button">◎ Dừng tại đây</button></div><div class="game-hud-row"><label>Camera zoom <input type="range" id="gameZoom" min="35" max="500" value="100" step="5"/></label><output id="gameZoomLabel">100%</output></div><div class="game-hud-row"><label>Chiều cao Main <input type="range" id="gameLiveHeight" min="18" max="90" value="38" step="2"/></label><output id="gameLiveHeightLabel">38 px</output></div><small>Click điểm đến để đi bộ · Main luôn ở chính giữa.</small></div><div class="toast" id="toast"></div></div>
 <div class="status"><span id="coordText">Tọa độ ô: (0, 0)</span><span id="statusCount">0 ô đã đặt</span><span id="saveStatus">Chưa có dữ liệu</span></div>
 </section>
 <aside class="inspector"><div class="map-edit-inspector"><div class="ins-head"><span class="eyebrow">INSPECTOR</span><h2>Chi tiết bản đồ</h2><p>Cấp 4 dùng bộ ảnh gốc do mày cung cấp. Những cấp khác có thể thêm vào sau mà không cần đổi cấu trúc JSON.</p></div>
-<div class="ins-card generator-box" id="genBox"><div class="ins-title">🪄 Sinh map theo số ô <span class="chip">120 × 120</span></div><div class="generator-fields"><label>Rộng (ô)<input type="number" id="genW" min="10" max="120" value="30"></label><label>Cao (ô)<input type="number" id="genH" min="10" max="120" value="22"></label></div><label class="gen-water"><input type="checkbox" id="genRiver" checked> Thêm sông và cầu qua sông</label><div class="generator-fields" style="margin-top:10px"><label>Min dài vỉa hè<input id="sideMin" type="number" min="1" max="12" value="2"/></label><label>Max dài vỉa hè<input id="sideMax" type="number" min="1" max="16" value="6"/></label></div><div class="gen-help">Sinh kín 100% diện tích. Vỉa hè chỉ thành hình chữ nhật: dài từ min–max, cao 1–3 ô; đường 1 ô, sông tạo vòng kín và cầu qua đường.</div><button class="gen-btn" id="generateMap">✨ Sinh bản đồ hợp lệ</button></div>
+<div class="ins-card generator-box" id="genBox"><div class="ins-title">🪄 Sinh map theo số ô <span class="chip">120 × 120</span></div><div class="generator-fields"><label>Rộng (ô)<input type="number" id="genW" min="10" max="120" value="30"></label><label>Cao (ô)<input type="number" id="genH" min="10" max="120" value="22"></label></div><label class="gen-water"><input type="checkbox" id="genRiver" checked> Thêm mạng sông và cầu</label><div class="generator-fields" style="margin-top:10px"><label>Min dài vỉa hè<input id="sideMin" type="number" min="1" max="12" value="2"/></label><label>Max dài vỉa hè<input id="sideMax" type="number" min="1" max="16" value="6"/></label></div><div class="gen-help">Sinh kín diện tích. Các dãy phố chia chiều rộng riêng và có thể có đường nhánh. Vỉa hè cao 1–3 ô, dài từ min đến max.</div><button class="gen-btn" id="generateMap">✨ Sinh bản đồ hợp lệ</button></div>
 <div class="ins-card invalid-card"><div class="ins-title">⚠ Kiểm tra kết nối <span class="chip warn-count" id="invalidCount">0 lỗi</span></div><p class="note" id="invalidHint">Các ô không đúng quy tắc hiện viền đỏ. Vẫn được đặt để chỉnh tiếp, nhưng không thể bật mô phỏng khi còn lỗi.</p><button class="gen-btn outline" id="focusInvalid">◎ Đi tới lỗi đầu tiên</button></div><div class="ins-card"><div class="ins-title">Ô đang chọn <span class="chip" id="selectedGroup">Đường bộ</span></div><div class="selected-art"><div class="rot-preview"><img id="selectedImg" alt="Sprite được chọn"/></div><div><strong id="selectedName">Không viền</strong><p id="selectedCode">Index 300</p><p id="selectedRot">Góc xoay: 0°</p></div></div><div class="rot-controls"><button id="rotateLeft">↶ −90°</button><button id="rotateRight">↷ +90°</button></div><p class="note">Ảnh minh họa ở trên <b>xoay ngay</b> theo nút ±90°. JSON lưu mã xab và rotation riêng.</p></div>
 <div class="ins-card construction-ins"><div class="ins-title">🏗️ Xây dựng công trình <span class="chip">Level 4</span></div><p class="note">Vẽ ô Đất xây dựng (mã đất 1) rồi click trực tiếp vào ô đó để lắp nhà. Click nhà đã xây để sửa. Đất hành chính (2) không xây cửa hàng.</p><div class="kv"><span>Đất xây dựng còn trống</span><strong id="availableLots">0</strong><span>Công trình đã xây</span><strong id="builtCount">0</strong></div><button id="openMaskManager" class="sim-action main" style="margin-top:12px;width:100%">▣ Chỉnh Interior Rect từng House</button><label class="construction-random-row"><input type="checkbox" id="randomHouseOnBuild"/> 🎲 Tự random mẫu House khi xây mới</label><button id="randomizeAllHouses" class="sim-action main" type="button" style="width:100%;margin-top:7px;background:#def0df;color:#31583f">🎲 Random lại mẫu nhà trên toàn map</button><div class="sim-field"><label for="houseWidthPct">Chiều rộng House <output id="houseWidthPctNum">110%</output></label><input id="houseWidthPct" type="range" min="80" max="160" value="110"/></div><div class="sim-field"><label for="houseYOffset">Nâng House lên <output id="houseYOffsetNum">30 px</output></label><input id="houseYOffset" type="range" min="0" max="90" value="30"/></div><div class="minirow" hidden><button id="exportHouses">↓ houses.json</button><button id="exportBuildings">↓ buildings.json</button></div><div class="minirow" hidden><label class="btn filebtn" style="flex:1;text-align:center">↑ Nhập Masks<input id="importHouses" type="file" accept=".json,application/json"/></label><label class="btn filebtn" style="flex:1;text-align:center">↑ Nhập Nhà<input id="importBuildings" type="file" accept=".json,application/json"/></label></div></div><div class="ins-card"><div class="ins-title">Ô dưới con trỏ</div><div class="kv"><span>Tọa độ X / Y</span><strong id="cellCoord">0 / 0</strong><span>Mã sprite</span><strong id="cellCode">Trống</strong><span>Kết nối N S T P</span><strong id="cellPorts">—</strong><span>Góc xoay</span><strong id="cellRot">—</strong><span>Kích thước</span><strong>120 × 120 px</strong></div></div>
 <div class="ins-card"><div class="ins-title">Thống kê map</div><div class="countgrid"><div class="stat"><strong id="totalPlaced">0</strong><small>Ô đã đặt</small></div><div class="stat"><strong id="roadPlaced">0</strong><small>Đường bộ</small></div><div class="stat"><strong id="riverPlaced">0</strong><small>Đường sông</small></div><div class="stat"><strong id="walkPlaced">0</strong><small>Vỉa hè</small></div></div><div class="minirow"><button id="centerBtn">◎ Về tọa độ 0</button><button id="clearBtn">🗑 Xóa map</button></div><p class="note">Map không giới hạn chiều ngang/dọc, cho phép đặt ô tại tọa độ âm. Các ô trống không được lưu vào JSON.</p></div>
@@ -674,13 +676,16 @@ body.wm35-server .wm35-manual-folder{display:none}
 </div>
 <div id="wm29FrameEditor" class="wm29-editor-backdrop" hidden><div class="wm29-editor-panel"><h3 id="wm29EditorTitle">Thiết lập Sprite</h3><p id="wm29EditorHint">Sắp xếp hoặc gán frame bằng tay, không cần đổi file PNG.</p><div class="wm29-assets" id="wm29FrameList"></div><button class="btn primary" id="wm29FrameApply">✓ Lưu cấu hình</button><button class="btn" id="wm29FrameClose">Đóng</button></div></div>
 <script src="asset_manifest.js"></script>
+<script src="supplemental_tiles.js?ground=2"></script>
+<script src="map_edit_stroke.js?river=2"></script>
 <script>
 'use strict';
 // Asset paths below are replaced with data URIs for the standalone HTML build.
 let ASSET_MANIFEST=window.__ASSET_MANIFEST__||{version:1,vehicles:{bikes:[],cars:[]},pedestrians:[],invalidBikes:[],roads:{},deco:{},decoGroups:{},constructions:{},trafficLights:{}};
 let assetCategory='vehicles',assetVehicleType='bikes',assetLevel=4,assetPreviewIndex=0,blobAssetURLs=[];
 const TILE_SOURCES={};
-function applyTileSources(){for(const key of Object.keys(TILE_SOURCES))delete TILE_SOURCES[key];for(const files of Object.values(ASSET_MANIFEST.roads||{}))for(const tile of files){if(tile.code&&tile.path)TILE_SOURCES[tile.code]=tile.path}if(TILE_SOURCES['305'])TILE_SOURCES['314']=TILE_SOURCES['305']}
+const supplementalTileImages = createSupplementalTileImages();
+function applyTileSources(){for(const key of Object.keys(TILE_SOURCES))delete TILE_SOURCES[key];for(const files of Object.values(ASSET_MANIFEST.roads||{}))for(const tile of files){if(tile.code&&tile.path)TILE_SOURCES[tile.code]=tile.path}if(TILE_SOURCES['305'])TILE_SOURCES['314']=TILE_SOURCES['305'];Object.assign(TILE_SOURCES,supplementalTileImages)}
 applyTileSources();
 const TS=120, STORAGE_KEY='tnvq_world_builder_v13'; // preserve maps and local data from v13
 // Only one art asset per orientation family; R rotates 90 degrees at runtime.
@@ -690,7 +695,7 @@ const META=[
  ['302','Ngã tư đường bộ','road'],
  ['303','Ngã ba chữ T','road'],
  ['304','Vạch qua đường có hai biên','road'],
- ['305','Vỉa hè thường · đất 0','sidewalk'],
+ ['305','Vỉa hè · đất tự do (đất 0)','sidewalk'],
  ['313','Đất xây dựng công trình · đất 1','sidewalk'],
  ['314','Đất hành chính · đất 2','sidewalk'],
  ['306','Sông rẽ góc','river'],
@@ -701,12 +706,13 @@ const META=[
  ['311','Cầu dọc • hai đầu N/S','bridge'],
  ['312','Cầu ngang • hai đầu T/P','bridge']
 ];
+for (const [code, tile] of Object.entries(supplementalTiles)) META.push([code, tile.name, tile.group]);
 // Every level reuses the same 13 tile silhouettes, but has its own sprite folder/code xab.
 const LEVEL4_META=META.map(m=>[...m]);
 function addManifestLevelMetadata(){for(const [level,items] of Object.entries(ASSET_MANIFEST.roads||{}))for(const row of items){const code=row.code;if(!code||META.some(m=>m[0]===code))continue;const base=LEVEL4_META.find(m=>Number(m[0])%100===Number(code)%100);if(base)META.push([code,base[1],base[2]])}}
 addManifestLevelMetadata();
 const META_MAP=Object.fromEntries(META.map(e=>[e[0],{name:e[1],group:e[2]}]));
-const GROUP_LABEL={road:'Đường bộ',river:'Đường sông',sidewalk:'Vỉa hè',bridge:'Cầu qua sông'};
+const GROUP_LABEL={road:'Đường bộ',river:'Đường sông',sidewalk:'Vỉa hè',bridge:'Cầu qua sông',farm:'Đất và ruộng',public:'Công trình công cộng'};
 const $=id=>document.getElementById(id);
 const viewport=$('viewport'),canvas=$('mapCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 let materialLevel=4,sharpPixels=false,sceneObjects=[];
@@ -714,7 +720,7 @@ let generatedBounds=null,map=new Map(),activeGroup='road',selectedCode='300',sel
 let hovering=null,pointerState=null,pressedSpace=false,lastSave=0,updatePending=false,history=[],future=[],drawQueued=false;
 const tileImages={};let loaded=0;
 function key(x,y){return `${x},${y}`}
-function clone(t){return t?{code:t.code,artCode:t.artCode||t.code,rotation:t.rotation,landType:Number.isInteger(t.landType)?t.landType:(t.code==='313'?1:t.code==='314'?2:0)}:null}
+function clone(t){return t?{code:t.code,artCode:t.artCode||t.code,rotation:t.rotation,builtLot:t.builtLot||undefined,landType:Number.isInteger(t.landType)?t.landType:(t.code==='313'?1:t.code==='314'?2:0)}:null}
 function notify(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),2800)}
 function requestDraw(){if(drawQueued)return;drawQueued=true;requestAnimationFrame(()=>{drawQueued=false;draw()})}
 function position(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
@@ -722,8 +728,14 @@ function cellAt(p){return {x:Math.floor(((p.x-vw/2)/zoom+cam.x)/TS),y:Math.floor
 function toScreen(x,y){return{x:(x-cam.x)*zoom+vw/2,y:(y-cam.y)*zoom+vh/2}}
 function safeRotation(r){const n=Number(r)||0;return((Math.round(n/90)*90)%360+360)%360}
 function normalizeCode(code){const s=String(code).trim().replace(/[^0-9]/g,'');return s.padStart(3,'0').slice(-3)}
+function activeMapLevel(){
+ return typeof WM29==='undefined'?4:WM29.activeLevel;
+}
+function mapTileArtCode(tile){
+ return typeof wm29FramePath==='function'?wm29FramePath(tile,activeMapLevel()):tile.artCode||tile.code;
+}
 function drawTile(tile,x,y,alpha=1){
- const size=TS*zoom,p=toScreen(x*TS,y*TS),land=Number(tile.landType||0),img=tileImages[tile.artCode||tile.code]||tileImages[tile.code];ctx.save();ctx.globalAlpha=alpha;
+ const size=TS*zoom,p=toScreen(x*TS,y*TS),land=Number(tile.landType||0),img=tileImages[mapTileArtCode(tile)];ctx.save();ctx.globalAlpha=alpha;
  if(img&&img.complete&&img.naturalWidth){
   if(tile.rotation){ctx.translate(p.x+size/2,p.y+size/2);ctx.rotate(tile.rotation*Math.PI/180);ctx.drawImage(img,-size/2,-size/2,size,size)}
   else{ // Align edges to the physical backing-pixel grid to avoid seams at fractional zoom.
@@ -742,13 +754,13 @@ if(simMode){
  if(dayNight.enabled){drawDayNightLight();if(typeof drawConstructionNightLights==='function')drawConstructionNightLights();if(typeof drawDecoNightLights==='function')drawDecoNightLights()}drawWeather();
 }if(window.wm46Game?.active && typeof wm47DrawClickMarker==='function')wm47DrawClickMarker(ctx);drawValidationOverlay();
 if(pointerState&&pointerState.kind==='rect'){for(const c of rectCells(pointerState.start,pointerState.last))previewCell(c)}
-if(pointerState&&pointerState.kind==='line'){for(const c of bresenham(pointerState.start.x,pointerState.start.y,pointerState.last.x,pointerState.last.y))previewCell(c)}else if(hovering&&tool!=='pan'&&!pointerState?.pan&&!pointerState?.autoRoad){previewCell(hovering)}}
+if(pointerState&&pointerState.kind==='line'){for(const c of mapEditPath(pointerState.start,pointerState.last,pointerState.stroke.brush.network))previewCell(c)}else if(hovering&&tool!=='pan'&&!pointerState?.pan&&!pointerState?.stroke?.brush.network){previewCell(hovering)}}
 function drawBridgeShadows(xmin,xmax,ymin,ymax){
  // Bridges are raised props, unlike background road, sidewalk and river tiles.
  const bridges=[];
  for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){
   const tile=map.get(key(x,y));if(tile?.code!=='311'&&tile?.code!=='312')continue;
-  const img=tileImages[tile.artCode||tile.code]||tileImages[tile.code];if(!img?.naturalWidth)continue;
+  const img=tileImages[mapTileArtCode(tile)];if(!img?.naturalWidth)continue;
   bridges.push({x,y,tile,img});
   const worldX=(x+.5)*TS,worldY=(y+.84)*TS;
   castFullSpriteShadow(img,worldX,worldY,TS*zoom,TS*zoom,.5,.84,false,.36);
@@ -795,67 +807,8 @@ $('renderQualityBtn').onclick=()=>{
  resize();notify('Render '+renderQuality.toUpperCase()+' · DPR '+dpr.toFixed(2)+'×');
 };
 new ResizeObserver(resize).observe(viewport);
-function addChange(stroke,x,y,value){
- if(!Number.isInteger(x)||!Number.isInteger(y))return;
- const k=key(x,y),old=map.get(k);
- if(typeof constructionObjects!=='undefined'&&constructionObjects.has(k))return;
- let t=value?clone(value):null;
- if(t){
-  const raw=normalizeCode(t.artCode||t.code),suffix=raw.slice(1);
-  if(raw==='313'||raw==='314'){t={code:'305',artCode:'305',rotation:0,landType:raw==='313'?1:2}}
-  else{t.artCode=raw;t.code='3'+suffix;}
-  if(t.code==='305')t.landType=Number.isInteger(t.landType)?t.landType:0;
-  // Changing tile geometry here changes the shared topology of all five levels.
-  if(old&&old.rotation!==t.rotation){
-   // Rotation belongs to shared topology, and will be propagated to all levels.
-  }
- }
- if(!stroke.changes.has(k))stroke.changes.set(k,{key:k,before:clone(old),after:null,decoBefore:typeof decorationsAt==='function'?decorationsAt(k):[],decoAfter:[]});
- validationDirty=true;const c=stroke.changes.get(k);c.after=clone(t);
- if(t)map.set(k,t);else{map.delete(k);if(typeof dropDecorationsAt==='function')dropDecorationsAt(k)}
- c.decoAfter=typeof decorationsAt==='function'?decorationsAt(k):[];requestDraw();
-}
-function beginStroke(){return {type:'stroke',changes:new Map()}}
-function recordStroke(st){const arr=[...st.changes.values()].filter(c=>JSON.stringify(c.before)!==JSON.stringify(c.after));if(!arr.length)return;history.push({type:'stroke',changes:arr});if(history.length>80)history.shift();future=[];updateStats();saveSoon()}
 function saveSoon(){clearTimeout(saveSoon.timer);saveSoon.timer=setTimeout(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(serializeMap()));if(typeof saveConstructionLocal==='function')saveConstructionLocal();if(typeof saveDecorationsLocal==='function')saveDecorationsLocal();$('saveStatus').textContent='Đã lưu tạm trong trình duyệt';}catch(e){$('saveStatus').textContent='Không lưu tạm được'}} ,320)}
-function performStroke(st,c,erase=false){if(!erase&&(!selectedCode||!TILE_SOURCES[selectedCode]))return;addChange(st,c.x,c.y,erase?null:{code:selectedCode,rotation:selectedRotation,landType:selectedCode==='313'?1:selectedCode==='314'?2:0})}
-function bresenham(x0,y0,x1,y1){const result=[];let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,err=dx+dy;while(true){result.push({x:x0,y:y0});if(x0===x1&&y0===y1)break;let e2=err*2;if(e2>=dy){err+=dy;x0+=sx}if(e2<=dx){err+=dx;y0+=sy}if(result.length>100000)break}return result}
-function paintSegment(st,a,b,erase){for(const c of bresenham(a.x,a.y,b.x,b.y))performStroke(st,c,erase)}
-// Drag road straight tiles as an orthogonal path. Paths alone never auto-create 3/4-way junctions.
-function tileMatchingPorts(group,want){const codes=group==='road'?[300,301]:group==='river'?[306,308,309]:[];
- const sig=[...want].sort().join(',');for(const code of codes)for(let r=0;r<4;r++){
-  const got=(PORTS[code]||[]).map(d=>(d+r)%4).sort().join(',');if(got===sig)return{code:String(code),rotation:r*90};}
- return null;}
-function directionBetween(a,b){if(a.x===b.x&&a.y===b.y-1)return 2;if(a.x===b.x&&a.y===b.y+1)return 0;
- if(a.y===b.y&&a.x===b.x-1)return 1;if(a.y===b.y&&a.x===b.x+1)return 3;return null;}
-function drawRoadPathPoint(state,c){const path=state.path,prev=path[path.length-1];if(prev&&prev.x===c.x&&prev.y===c.y)return;
- if(prev&&Math.abs(prev.x-c.x)+Math.abs(prev.y-c.y)!==1)return;
- let backtracked=false;
- if(path.length>=2&&path[path.length-2].x===c.x&&path[path.length-2].y===c.y){
-   const removed=path.pop(),before=state.stroke.changes.get(key(removed.x,removed.y))?.before||null;
-   addChange(state.stroke,removed.x,removed.y,before);backtracked=true;
- }else path.push({x:c.x,y:c.y});
- const update=(index)=>{const at=path[index],k=key(at.x,at.y),existing=map.get(k);
-  if(existing&&['302','303'].includes(existing.code))return; // junctions are placed manually
-  let dirs=[];if(index>0){const d=directionBetween(at,path[index-1]);if(d!==null)dirs.push(d)}
-  if(index+1<path.length){const d=directionBetween(at,path[index+1]);if(d!==null)dirs.push(d)}
-  if(dirs.length===1){const d=dirs[0];dirs=[d,(d+2)%4]}
-  const tile=tileMatchingPorts('road',dirs);
-  if(tile)addChange(state.stroke,at.x,at.y,tile);};
- update(path.length-1);if(!backtracked&&path.length>1)update(path.length-2);
-}
-function orthogonalSteps(from,to){const steps=[];let a={...from};let dx=to.x-a.x,dy=to.y-a.y;let guard=0;
- while((dx||dy)&&guard++<10000){const chooseX=Math.abs(dx)>=Math.abs(dy);if(chooseX&&dx)a.x+=Math.sign(dx);
- else if(dy)a.y+=Math.sign(dy);else if(dx)a.x+=Math.sign(dx);steps.push({...a});dx=to.x-a.x;dy=to.y-a.y;}
- return steps;}
-
-canvas.addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('pointerdown',e=>{if(e.button!==0&&e.button!==1&&e.button!==2)return;e.preventDefault();const p=position(e),c=cellAt(p);hovering=c;const isPan=tool==='pan'||pressedSpace||e.button===1;if(!simMode&&!isPan&&!e.shiftKey&&e.button===0&&((tool==='decorate'&&typeof openDecoEditorForTile==='function'&&openDecoEditorForTile(c))||(typeof tryOpenConstructionAt==='function'&&tryOpenConstructionAt(p,c))))return;canvas.setPointerCapture(e.pointerId);if(isPan){pointerState={kind:'pan',start:p,last:p,camera:{...cam},pan:true};viewport.classList.add('panning')}else if(tool==='pick'&&e.button!==2){const t=map.get(key(c.x,c.y));if(t){selectTile(t.code,t.rotation);setTool('paint');notify(`Đã hút mẫu ${t.code}`)}pointerState=null}else if(e.shiftKey&&e.button!==2&&(tool==='paint'||tool==='erase')){pointerState={kind:'rect',start:c,last:c,erase:tool==='erase',stroke:beginStroke()}}else if(tool==='line'&&e.button!==2){pointerState={kind:'line',start:c,last:c,stroke:beginStroke()}}else{const erase=e.button===2||tool==='erase';const autoRoad=!erase&&tool==='paint'&&selectedCode==='300'&&materialLevel===4;pointerState={kind:'stroke',last:c,stroke:beginStroke(),erase,autoRoad,path:[]};if(autoRoad)drawRoadPathPoint(pointerState,c);else performStroke(pointerState.stroke,c,erase)}requestDraw()});
-canvas.addEventListener('pointermove',e=>{const p=position(e),c=cellAt(p);hovering=c;updateHover();if(pointerState){if(pointerState.kind==='pan'){cam.x=pointerState.camera.x-(p.x-pointerState.start.x)/zoom;cam.y=pointerState.camera.y-(p.y-pointerState.start.y)/zoom}else if(pointerState.kind==='line'||pointerState.kind==='rect'){pointerState.last=c}else if(pointerState.kind==='stroke'){if(pointerState.autoRoad){for(const p2 of orthogonalSteps(pointerState.last,c))drawRoadPathPoint(pointerState,p2)}else paintSegment(pointerState.stroke,pointerState.last,c,pointerState.erase);pointerState.last=c}}requestDraw()});
-function endPointer(){if(!pointerState)return;if(pointerState.kind==='stroke')recordStroke(pointerState.stroke);if(pointerState.kind==='line'){const s=pointerState;paintSegment(s.stroke,s.start,s.last,false);recordStroke(s.stroke)}if(pointerState.kind==='rect'){const s=pointerState;for(const c of rectCells(s.start,s.last))performStroke(s.stroke,c,s.erase);recordStroke(s.stroke)}pointerState=null;viewport.classList.remove('panning');requestDraw()}
-canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);canvas.addEventListener('pointerleave',()=>{if(!pointerState){hovering=null;requestDraw()}});
-canvas.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy'});
-canvas.addEventListener('drop',e=>{e.preventDefault();try{const d=JSON.parse(e.dataTransfer.getData('application/x-map-tile'));if(!META_MAP[d.code])throw new Error();selectTile(d.code,safeRotation(d.rotation));const c=cellAt(position(e)),st=beginStroke();addChange(st,c.x,c.y,{code:d.code,rotation:d.rotation,landType:d.code==='313'?1:d.code==='314'?2:0});recordStroke(st);notify(`Đã đặt ô ${d.code} tại (${c.x}, ${c.y})`)}catch(err){notify('Không đọc được sprite kéo thả')}requestDraw()});
+installMapEditing();
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoomTo(zoom*Math.exp(-e.deltaY*.0012),position(e))},{passive:false});
 function zoomTo(n,p={x:vw/2,y:vh/2}){n=Math.max(.25,Math.min(5,n));const wx=(p.x-vw/2)/zoom+cam.x,wy=(p.y-vh/2)/zoom+cam.y;zoom=n;cam.x=wx-(p.x-vw/2)/zoom;cam.y=wy-(p.y-vh/2)/zoom;$('zoomLabel').textContent=Math.round(zoom*100)+'%';$('zoomLabel').title='Camera zoom, vẽ lại từ texture gốc';requestDraw()}
 $('zoomOut').onclick=()=>zoomTo(zoom/1.25);$('zoomIn').onclick=()=>zoomTo(zoom*1.25);$('fitBtn').onclick=fitMap;
@@ -871,21 +824,22 @@ function rotate(delta){selectedRotation=safeRotation(selectedRotation+delta);upd
 $('rotateBtn').onclick=()=>rotate(90);$('rotateRight').onclick=()=>rotate(90);$('rotateLeft').onclick=()=>rotate(-90);
 function updateSelected(){$('selectedName').textContent=META_MAP[selectedCode]?.name||'Không có ảnh';$('selectedGroup').textContent=GROUP_LABEL[META_MAP[selectedCode]?.group]||'Ngoài bộ';$('selectedCode').textContent='Index '+selectedCode;$('selectedRot').textContent='Góc xoay: '+selectedRotation+'° · N S T P = '+portsBits({code:selectedCode,rotation:selectedRotation});$('selectedImg').src=TILE_SOURCES[selectedCode]||'';$('selectedImg').style.transform='rotate('+selectedRotation+'deg)';document.querySelectorAll('.tile-option').forEach(el=>el.classList.toggle('selected',el.dataset.code===selectedCode))}
 function selectTile(code,rotation=0){selectedCode=normalizeCode(code);selectedRotation=safeRotation(rotation);const gr=META_MAP[selectedCode]?.group;if(gr&&gr!==activeGroup){activeGroup=gr;renderPalette()}updateSelected()}
-function renderPalette(){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.group===activeGroup));const a=META.filter(m=>m[2]===activeGroup&&Math.floor(Number(m[0])/100)===materialLevel-1&&TILE_SOURCES[m[0]]);$('paletteTitle').textContent=GROUP_LABEL[activeGroup];$('tileCount').textContent=a.length+' tile';const p=$('palette');p.replaceChildren();if(!a.length){const msg=document.createElement('div');msg.className='emptylabel';msg.textContent='Level '+materialLevel+' chưa có sprite. Thêm PNG vào Asset/Sprites/Roads/Level_'+materialLevel+'. Tải lại trang để editor đọc ảnh mới.';p.append(msg)}for(const [code,name,group] of a){const b=document.createElement('button');b.type='button';b.draggable=true;b.className='tile-option'+(selectedCode===code?' selected':'');b.dataset.code=code;b.title=`Mã ${code} – ${name}; ${code==='300'?'kéo bút vẽ sẽ tự nối thẳng hoặc rẽ góc':'có thể kéo thả'}`;
-const im=document.createElement('img');im.className='tile-preview';im.src=TILE_SOURCES[code];im.alt=name;const label=document.createElement('div');label.className='tile-name';label.textContent=name;const cd=document.createElement('div');cd.className='tile-code';cd.textContent=code;const drag=document.createElement('span');drag.className='dragmark';drag.textContent='⠿';b.append(im,label,cd,drag);b.onclick=()=>{selectTile(code);setTool('paint')};b.addEventListener('dragstart',e=>{selectTile(code);e.dataTransfer.setData('application/x-map-tile',JSON.stringify({code,rotation:selectedRotation}));e.dataTransfer.effectAllowed='copy'});p.append(b)}}
+function renderPalette(){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.group===activeGroup));const a=META.filter(m=>m[2]===activeGroup&&(supplementalTiles[m[0]]||Math.floor(Number(m[0])/100)===materialLevel-1)&&TILE_SOURCES[m[0]]);$('paletteTitle').textContent=GROUP_LABEL[activeGroup];$('tileCount').textContent=a.length+' tile';const p=$('palette');p.replaceChildren();if(!a.length){const msg=document.createElement('div');msg.className='emptylabel';msg.textContent='Level '+materialLevel+' chưa có sprite. Thêm PNG vào Asset/Sprites/Roads/Level_'+materialLevel+'. Tải lại trang để editor đọc ảnh mới.';p.append(msg)}for(const [code,name,group] of a){const b=document.createElement('button');b.type='button';b.draggable=true;b.className='tile-option'+(selectedCode===code?' selected':'');b.dataset.code=code;b.title=`Mã ${code} – ${name}; ${[0,8,9].includes(Number(code)%100)?'kéo để tự nối và tạo nút giao':'có thể kéo thả'}`;
+const im=document.createElement('img');im.className='tile-preview';im.src=TILE_SOURCES[code];im.alt=name;const label=document.createElement('div');label.className='tile-name';label.textContent=name;const cd=document.createElement('div');cd.className='tile-code';cd.textContent=code;const drag=document.createElement('span');drag.className='dragmark';drag.textContent='⠿';b.append(im,label,cd,drag);b.onclick=()=>{selectTile(code);setTool('paint')};b.addEventListener('dragstart',e=>{const rotation=selectedCode===code?selectedRotation:0;selectTile(code,rotation);e.dataTransfer.setData(MAP_TILE_DRAG_TYPE,JSON.stringify({code,rotation}));e.dataTransfer.effectAllowed='copy'});p.append(b)}}
 $('materialLevel').addEventListener('change',e=>{materialLevel=Number(e.target.value);$('levelTitle').textContent=materialLevel;$('levelHint').textContent=Object.keys(TILE_SOURCES).some(c=>Math.floor(+c/100)===materialLevel-1)?'Sprite tự đọc từ Roads/Level_'+materialLevel+'.':'Chưa có PNG trong Roads/Level_'+materialLevel+'.';renderPalette();requestDraw()});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;const first=META.find(m=>m[2]===activeGroup&&String(m[0]).startsWith(String(materialLevel-1)));if(first)selectedCode=first[0];selectedRotation=0;renderPalette();updateSelected();setTool('paint')});
 function updateHover(){if(!hovering)return;const t=map.get(key(hovering.x,hovering.y));$('coordText').textContent=`Tọa độ ô: (${hovering.x}, ${hovering.y})`;$('cellCoord').textContent=`${hovering.x} / ${hovering.y}`;$('cellCode').textContent=t?(t.code==='305'?`305 · Đất ${t.landType||0}`:t.code):'Trống';$('cellPorts').textContent=t?portsBits(t):'—';$('cellRot').textContent=t?t.rotation+'°':'—';$('axisLabel').textContent=`Lưới vô hạn · 120 × 120 px · (${hovering.x}, ${hovering.y})`}
 function updateStats(){validationDirty=true;rebuildValidation();let r=0,s=0,w=0;for(const t of map.values()){const g=META_MAP[t.code]?.group;if(g==='road')r++;else if(g==='river')s++;else if(g==='sidewalk')w++;else if(g==='bridge')r++}$('totalPlaced').textContent=map.size.toLocaleString('vi');$('roadPlaced').textContent=r.toLocaleString('vi');$('riverPlaced').textContent=s.toLocaleString('vi');$('walkPlaced').textContent=w.toLocaleString('vi');$('statusCount').textContent=map.size+' ô đã đặt';$('undoBtn').disabled=!history.length;$('redoBtn').disabled=!future.length;requestDraw()}
 function undoRedo(target,other,reverse){const h=target.pop();if(!h)return;if(h.type==='stroke'){for(const c of h.changes){const t=reverse?c.before:c.after;if(t)map.set(c.key,clone(t));else map.delete(c.key);if(typeof restoreDecorationsAt==='function')restoreDecorationsAt(c.key,reverse?c.decoBefore:c.decoAfter)}}else if(h.type==='deco'){if(typeof restoreDecorationsAt==='function')restoreDecorationsAt(h.key,reverse?h.before:h.after)}else if(h.type==='snapshot'){const src=reverse?h.before:h.after;map=new Map(src.map(([k,v])=>[k,clone(v)]));generatedBounds=reverse?(h.beforeBounds||null):(h.afterBounds||null);if(typeof restoreAllDecorations==='function')restoreAllDecorations(reverse?h.beforeDeco:h.afterDeco);if(typeof constructionObjects!=='undefined'){constructionObjects.clear();for(const [k,v] of (reverse?h.beforeBuildings:h.afterBuildings)||[])constructionObjects.set(k,v)}}other.push(h);updateStats();saveSoon()}
 $('undoBtn').onclick=()=>undoRedo(history,future,true);$('redoBtn').onclick=()=>undoRedo(future,history,false);
-function replaceMap(newMap,bounds=null){const beforeBounds=generatedBounds;generatedBounds=bounds;const before=[...map].map(([k,v])=>[k,clone(v)]),after=[...newMap].map(([k,v])=>[k,clone(v)]);const beforeBuildings=typeof constructionObjects!=='undefined'?[...constructionObjects]:[];const beforeDeco=typeof allDecorations==='function'?allDecorations():[];if(typeof clearAllDecorations==='function')clearAllDecorations();if(typeof constructionObjects!=='undefined')constructionObjects.clear();history.push({type:'snapshot',before,after,beforeBounds,afterBounds:bounds,beforeBuildings,afterBuildings:[],beforeDeco,afterDeco:[]});if(history.length>80)history.shift();future=[];map=newMap;updateStats();saveSoon()}
+function replaceMap(newMap,bounds=null){for(const [cell,tile] of newMap)newMap.set(cell,normalizeLandTile(tile));const beforeBounds=generatedBounds;generatedBounds=bounds;const before=[...map].map(([k,v])=>[k,clone(v)]),after=[...newMap].map(([k,v])=>[k,clone(v)]);const beforeBuildings=typeof constructionObjects!=='undefined'?[...constructionObjects]:[];const beforeDeco=typeof allDecorations==='function'?allDecorations():[];if(typeof clearAllDecorations==='function')clearAllDecorations();if(typeof constructionObjects!=='undefined')constructionObjects.clear();history.push({type:'snapshot',before,after,beforeBounds,afterBounds:bounds,beforeBuildings,afterBuildings:[],beforeDeco,afterDeco:[]});if(history.length>80)history.shift();future=[];map=newMap;updateStats();saveSoon()}
 $('clearBtn').onclick=()=>{if(!map.size)return;if(confirm('Xóa toàn bộ ô trên map hiện tại? Có thể hoàn tác bằng Ctrl+Z.')){replaceMap(new Map());notify('Đã xóa map')}};
 $('centerBtn').onclick=()=>{cam={x:0,y:0};zoom=1;$('zoomLabel').textContent='100%';requestDraw()};
-function serializeMap(){const tiles=[...map.entries()].map(([k,v])=>{const [x,y]=k.split(',').map(Number);return{x,y,code:v.code,rotation:v.rotation,landType:v.code==='305'?(v.landType||0):undefined}}).sort((a,b)=>a.y-b.y||a.x-b.x);return {format:'thất-nghiệp-về-quê-map',schemaVersion:4,landTypeLegend:{0:'sidewalk',1:'construction',2:'administrative'},generatedBounds:generatedBounds?{...generatedBounds}:null,mapName:$('mapName').value.trim()||'Map mới',tileSize:120,origin:'signed-grid',levelIndex:3,sourceAsset:'Asset/Sprites/Roads/Level_4',codeScheme:'xab: x=level-1, ab=tile-type 00..12; rotation=90*n',simulation:{headlights:{...headlights},trafficLights:{enabled:trafficConfig.enabled,green:trafficConfig.green,yellow:trafficConfig.yellow},weather:{mode:weather.mode,intensity:weather.intensity,wind:weather.wind},vehicleCount:simConfig.count,carCount:simConfig.carCount,bikeInnerPercent:simConfig.bikeInnerPercent,enabledCars:[...enabledCarIds],trafficDensity:[...trafficDensity],pedestrians:{...pedestrianConfig,enabledIds:[...enabledPedestrianIds]},hand:simConfig.hand,speedMin:simConfig.speedMin,speedMax:simConfig.speedMax,vehicleScale:simConfig.vehicleScale,carScale:simConfig.carScale,roadCurbWidth:simConfig.roadCurbWidth,roadCharacterScale:simConfig.roadCharacterScale,shadows:simConfig.shadows,enabledBikes:[...enabledBikeIds],shadowSettings:{...shadowSettings},dayNight:{enabled:dayNight.enabled,minute:Math.floor(dayNight.minute),speed:dayNight.speed}},tiles}}
+function serializeSimulationSettings(){return {headlights:{...headlights},trafficLights:{enabled:trafficConfig.enabled,green:trafficConfig.green,yellow:trafficConfig.yellow},weather:{mode:weather.mode,intensity:weather.intensity,wind:weather.wind},vehicleCount:simConfig.count,carCount:simConfig.carCount,bikeInnerPercent:simConfig.bikeInnerPercent,enabledCars:[...enabledCarIds],trafficDensity:[...trafficDensity],pedestrians:{...pedestrianConfig,enabledIds:[...enabledPedestrianIds]},hand:simConfig.hand,speedMin:simConfig.speedMin,speedMax:simConfig.speedMax,vehicleScale:simConfig.vehicleScale,carScale:simConfig.carScale,roadCurbWidth:simConfig.roadCurbWidth,roadCharacterScale:simConfig.roadCharacterScale,shadows:simConfig.shadows,showNetwork:simShowNetwork,enabledBikes:[...enabledBikeIds],shadowSettings:{...shadowSettings},dayNight:{enabled:dayNight.enabled,minute:Math.floor(dayNight.minute),speed:dayNight.speed}}}
+function serializeMap(){const tiles=[...map.entries()].map(([k,v])=>{const [x,y]=k.split(',').map(Number);return{x,y,code:v.code,level:activeMapLevel(),artCode:mapTileArtCode(v),rotation:v.rotation,...tileEconomyData(v.code,v.landType,v.builtLot),builtLot:v.builtLot||undefined,landType:v.code==='305'?(v.landType||0):undefined}}).sort((a,b)=>a.y-b.y||a.x-b.x);return {format:'thất-nghiệp-về-quê-map',schemaVersion:4,landTypeLegend:{0:'free',1:'construction',2:'administrative'},generatedBounds:generatedBounds?{...generatedBounds}:null,mapName:$('mapName').value.trim()||'Map mới',tileSize:120,origin:'signed-grid',mapLevel:activeMapLevel(),levelIndex:activeMapLevel()-1,sourceAsset:'Asset/Sprites/Roads/Level_'+activeMapLevel(),codeScheme:'xab: x=level-1, ab=tile-type 00..12; rotation=90*n',tiles}}
 function download(filename,text){const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportBtn').onclick=()=>{const data=serializeMap();download((data.mapName.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'_')||'map')+'.json',JSON.stringify(data,null,2));notify(`Đã xuất JSON: ${data.tiles.length} ô`)};
-$('fileImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.tileSize!==120)throw new Error('JSON có tileSize khác 120 px.');if(!Array.isArray(obj.tiles))throw new Error('JSON không có danh sách tiles.');if(Number(obj.schemaVersion||1)<2)throw new Error('JSON v1 dùng bảng mã tile cũ. Hãy dùng file JSON v2 vì mã 300–312 đã được cấp lại cho ZIP mới.');const m=new Map();for(const v of obj.tiles){const x=Number(v.x),y=Number(v.y),code=normalizeCode(v.code),rotation=safeRotation(v.rotation||0);if(!Number.isInteger(x)||!Number.isInteger(y)||Math.abs(x)>500000||Math.abs(y)>500000)throw new Error('Tọa độ ô không hợp lệ');if(!/^\d{3}$/.test(code))throw new Error('Mã ô không đúng cấu trúc xab');m.set(key(x,y),{code:code==='313'||code==='314'?'305':code,rotation,landType:code==='313'?1:code==='314'?2:Math.max(0,Math.min(2,Number(v.landType)||0))})}if(map.size&&!confirm(`Nạp ${m.size} ô từ JSON và thay thế map hiện tại?`))return;replaceMap(m,obj.generatedBounds||null);if(obj.simulation){restoreHeadlights(obj.simulation.headlights);restoreTrafficConfig(obj.simulation.trafficLights);restoreWeather(obj.simulation.weather);simConfig.count=Math.max(0,Math.min(300,Number(obj.simulation.vehicleCount)||0));simConfig.carCount=Math.max(0,Math.min(200,Number(obj.simulation.carCount??12)||0));simConfig.bikeInnerPercent=Math.max(0,Math.min(100,Number(obj.simulation.bikeInnerPercent??25)||0));restoreTrafficDensity(obj.simulation.trafficDensity);simConfig.hand=obj.simulation.hand==='left'?'left':'right';simConfig.speedMin=Math.max(10,Math.min(180,Number(obj.simulation.speedMin??(obj.simulation.speed?Number(obj.simulation.speed)*.7:35))));simConfig.speedMax=Math.max(simConfig.speedMin,Math.min(210,Number(obj.simulation.speedMax??(obj.simulation.speed?Number(obj.simulation.speed)*1.3:105))));simConfig.vehicleScale=Math.max(15,Math.min(120,Number(obj.simulation.vehicleScale??30)));simConfig.carScale=Math.max(20,Math.min(120,Number(obj.simulation.carScale??42)));wm53RestoreRoadCharacterScale(obj.simulation.roadCharacterScale);wm54RestoreRoadCurbWidth(obj.simulation.roadCurbWidth);simConfig.shadows=obj.simulation.shadows!==false;restoreShadowSettings(obj.simulation.shadowSettings);restoreDayNight(obj.simulation.dayNight);restoreEnabledBikes(obj.simulation.enabledBikes);restoreEnabledCars(obj.simulation.enabledCars);restorePedestrianConfig(obj.simulation.pedestrians);updateSimUI();syncDayNightUI(true)}$('mapName').value=obj.mapName||'Map nhập từ JSON';saveSoon();fitMap();const misses=[...new Set([...m.values()].map(t=>t.code))].filter(c=>!TILE_SOURCES[c]);notify(`Đã nhập ${m.size} ô${misses.length?'; thiếu sprite cho: '+misses.join(', '):''}`)}catch(err){alert('Không thể nhập file JSON: '+err.message)}finally{e.target.value=''}});
+$('fileImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.tileSize!==120)throw new Error('JSON có tileSize khác 120 px.');if(!Array.isArray(obj.tiles))throw new Error('JSON không có danh sách tiles.');if(Number(obj.schemaVersion||1)<2)throw new Error('JSON v1 dùng bảng mã tile cũ. Hãy dùng file JSON v2 vì mã 300–312 đã được cấp lại cho ZIP mới.');const m=new Map();for(const v of obj.tiles){const x=Number(v.x),y=Number(v.y),code=normalizeCode(v.code),rotation=safeRotation(v.rotation||0);if(!Number.isInteger(x)||!Number.isInteger(y)||Math.abs(x)>500000||Math.abs(y)>500000)throw new Error('Tọa độ ô không hợp lệ');if(!/^\d{3}$/.test(code))throw new Error('Mã ô không đúng cấu trúc xab');m.set(key(x,y),{code:code==='313'||code==='314'?'305':code,rotation,landType:code==='313'?1:code==='314'?2:Math.max(0,Math.min(2,Number(v.landType)||0))})}if(map.size&&!confirm(`Nạp ${m.size} ô từ JSON và thay thế map hiện tại?`))return;replaceMap(m,obj.generatedBounds||null);$('mapName').value=obj.mapName||'Map nhập từ JSON';saveSoon();fitMap();const misses=[...new Set([...m.values()].map(t=>t.code))].filter(c=>!TILE_SOURCES[c]);notify(`Đã nhập ${m.size} ô${misses.length?'; thiếu sprite cho: '+misses.join(', '):''}`)}catch(err){alert('Không thể nhập file JSON: '+err.message)}finally{e.target.value=''}});
 $('mapName').addEventListener('input',saveSoon);
 
 // ---------- CONNECTIVITY / RECTANGLE VALIDATION ----------
@@ -894,8 +848,15 @@ let validationDirty=true,invalidCells=new Map();
 function markInvalid(k,msg){if(!invalidCells.has(k))invalidCells.set(k,msg)}
 function riverOpen(tile,dir){if(!tile)return false;if(isRiver(tile))return containsPort(tile,dir);
  return isBridge(tile)&&!containsPort(tile,dir)}
-function isBoundaryCell(x,y){if(generatedBounds){const b=generatedBounds;return x===b.x||y===b.y||x===b.x+b.width-1||y===b.y+b.height-1}
- if(!map.size)return false;const b=extent();return x===b.minX||y===b.minY||x===b.maxX||y===b.maxY}
+function isBoundaryCell(x,y,actual){
+ if(x===actual.minX||x===actual.maxX||y===actual.minY||y===actual.maxY)return true;
+ if(!generatedBounds)return false;
+ const b=generatedBounds;
+ const inside=(px,py)=>px>=b.x&&px<b.x+b.width&&py>=b.y&&py<b.y+b.height;
+ if(inside(x,y))return x===b.x||y===b.y||x===b.x+b.width-1||y===b.y+b.height-1;
+ // Manually added land can extend the edge beyond the original generated rectangle.
+ return DIRS.some(({dx,dy})=>!inside(x+dx,y+dy)&&!map.has(key(x+dx,y+dy)));
+}
 function sidewalkComponents(){const visited=new Set(),result=[];
  for(const [k,t]of map){if(tileGroup(t)!=='sidewalk'||visited.has(k))continue;
  const q=[k],arr=[],bb={minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity};visited.add(k);
@@ -906,6 +867,7 @@ function sidewalkComponents(){const visited=new Set(),result=[];
  return result;
 }
 function rebuildValidation(){if(!validationDirty)return invalidCells;validationDirty=false;invalidCells=new Map();
+ const actualBounds=extent();
  for(const [k,t]of map){const group=tileGroup(t);if(!['road','river','bridge'].includes(group))continue;
  const [x,y]=k.split(',').map(Number),ports=baseDirs(t);
  for(let d=0;d<4;d++){
@@ -927,7 +889,8 @@ function rebuildValidation(){if(!validationDirty)return invalidCells;validationD
    const sidewalks=adjacentGroups.filter(g=>g==='sidewalk').length;
    const rivers=adjacentGroups.filter(g=>g==='river').length;
    // Perimeter remains exempt because a neighboring tile may be painted later.
-   if(!sidewalks&&!rivers&&!isBoundaryCell(x,y))markInvalid(k,'Đường cần giáp ít nhất một ô vỉa hè hoặc sông');
+   const hasAdjacentLand=adjacentGroups.some(group=>group==='farm'||group==='public');
+   if(!sidewalks&&!rivers&&!hasAdjacentLand&&!isBoundaryCell(x,y,actualBounds))markInvalid(k,'Đường cần giáp ít nhất một ô vỉa hè, đất hoặc sông');
    if(sidewalks>3)markInvalid(k,'Đường không được giáp quá ba ô vỉa hè');
  }
  }
@@ -955,15 +918,15 @@ function focusFirstInvalid(){rebuildValidation();const first=invalidCells.keys()
  const [x,y]=first.split(',').map(Number);cam.x=(x+.5)*TS;cam.y=(y+.5)*TS;requestDraw();notify(`Lỗi tại (${x},${y}): ${invalidCells.get(first)}`)}
 $('focusInvalid').onclick=focusFirstInvalid;
 
-// ---------- RECTANGULAR BLOCK GENERATOR / CLOSED CANAL LOOP ----------
+// ---------- RECTANGULAR BLOCK GENERATOR / CONNECTED WATERWAYS ----------
 // Build exact NxM cells. Step 1: fill with sidewalk. Step 2: add optional CLOSED river ring.
-// Step 3: carve one-cell-wide road grid, bridge river-road crossings, and decorate turn approaches.
+// Step 3: carve local streets with independent block widths, then connect roads and bridges.
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function divideBands(total,min,max,includeRiver=false){const memo=new Map();
+function divideBands(total,min,max,includeRiver=false,riverMinWidth=3*min+2){const memo=new Map();
  const recur=(left,needRiver)=>{const cache=left+','+needRiver;if(memo.has(cache))return memo.get(cache);
   if(left===0){const res=needRiver?null:[];memo.set(cache,res);return res}
   const choices=[];for(let n=min;n<=max;n++)choices.push({width:n,river:false});
-  if(needRiver){for(let n=3*min+2;n<=3*max+2;n++)choices.push({width:n,river:true})}
+  if(needRiver){for(let n=riverMinWidth;n<=3*max+2;n++)choices.push({width:n,river:true})}
   shuffle(choices);
   for(const piece of choices){if(piece.width>left)continue;
    if(piece.width===left){if(needRiver&&!piece.river)continue;const res=[piece];memo.set(cache,res);return res;}
@@ -978,42 +941,149 @@ function makeTileForPorts(kind,dirs){const codes=kind==='river'?[306,307,308,309
  const signature=[...dirs].sort().join(',');for(const code of codes)for(let r=0;r<4;r++){
   const sig=PORTS[code].map(d=>(d+r)%4).sort().join(',');if(sig===signature)return{code:String(code),rotation:r*90}}
  return null;}
+function differentBands(width,min,max,previous){
+ let bands=null;
+ for(let attempt=0;attempt<8;attempt++){
+  bands=divideBands(width,min,max,false);
+  if(!bands||bands.map(part=>part.width).join(',')!==previous)break;
+ }
+ return bands;
+}
+function layoutLocalStreets(roadSet,rows,W,H,min,max,canal){
+ const segments=canal
+  ? [{left:0,right:canal.xA},{left:canal.xA,right:canal.xB,canal:true},{left:canal.xB,right:W-1}]
+  : [{left:0,right:W-1}];
+ const previous=new Map();
+ let bandTop=0;
+ for(const row of rows){
+  const bandBottom=bandTop+row.width+1;
+  for(let x=0;x<W;x++)roadSet.add(key(x,bandTop));
+  for(const segment of segments){
+   if(segment.canal)continue;
+   const width=segment.right-segment.left-1;
+   const parts=differentBands(width,min,max,previous.get(segment.left));
+   if(!parts)return false;
+   previous.set(segment.left,parts.map(part=>part.width).join(','));
+   let left=segment.left;
+   const blocks=[];
+   for(const [index,part] of parts.entries()){
+    const right=left+part.width+1;
+    if(index<parts.length-1){
+     for(let y=bandTop+1;y<bandBottom;y++)roadSet.add(key(right,y));
+    }
+    blocks.push({left,right});
+    left=right;
+   }
+   // A short cross street can divide just one block of a three-tile band.
+   if(row.width===3){
+    const y=bandTop+2;
+    const eligible=blocks.filter(block=>
+     (block.left!==segment.left||segment.left===0)&&
+     (block.right!==segment.right||segment.right===W-1));
+    if(eligible.length){
+     shuffle(eligible);
+     const limit=Math.max(1,Math.floor(eligible.length/2));
+     if(blocks.length>1||segments.length>1){
+      for(const block of eligible.slice(0,limit)){
+       for(let x=block.left+1;x<block.right;x++)roadSet.add(key(x,y));
+      }
+     }
+    }
+   }
+  }
+  bandTop=bandBottom;
+ }
+ for(let x=0;x<W;x++)roadSet.add(key(x,H-1));
+ for(let y=0;y<H;y++){
+  roadSet.add(key(0,y));
+  roadSet.add(key(W-1,y));
+ }
+ return true;
+}
+function placeRiverNetwork(canal,rowRoads,min,waterSet,bridgeSet){
+ const {xA,xB,yT,yB}=canal;
+ for(let y=yT;y<=yB;y++){
+  waterSet.add(key(xA,y));
+  waterSet.add(key(xB,y));
+ }
+ function connectBanks(y){
+  for(let x=xA+1;x<xB;x++)waterSet.add(key(x,y));
+ }
+ connectBanks(yT);
+ connectBanks(yB);
+
+ // The links stay inside individual city bands so a water junction never sits on a bridge.
+ const available=[];
+ for(let y=yT+4;y<=yB-4;y++){
+  if(!rowRoads.has(y))available.push(y);
+ }
+ const links=[];
+ const span=yB-yT;
+ const targets=span>=30?[.24,.51,.77]:span>=18?[.32,.68]:[.5];
+ for(const fraction of targets){
+  const target=yT+span*fraction+(Math.random()-.5)*3;
+  const options=available.filter(y=>links.every(link=>Math.abs(link-y)>=4));
+  if(!options.length)continue;
+  options.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target));
+  links.push(options[0]);
+ }
+ links.sort((a,b)=>a-b);
+ for(const y of links)connectBanks(y);
+
+ // Split one reach into two channels, leaving walkable blocks of different sizes between them.
+ const leftmost=xA+min+1;
+ const rightmost=xB-min-1;
+ if(links.length>=2&&leftmost<=rightmost){
+  const start=links.length===3&&Math.random()<.5?1:0;
+  const branchX=Math.random()<.5?leftmost:rightmost;
+  for(let y=links[start];y<=links[start+1];y++)waterSet.add(key(branchX,y));
+ }
+
+ for(const y of rowRoads){
+  if(y<=yT||y>=yB)continue;
+  for(let x=xA;x<=xB;x++){
+   const cell=key(x,y);
+   if(!waterSet.has(cell))continue;
+   bridgeSet.set(cell,{code:'312',rotation:0});
+   waterSet.delete(cell);
+  }
+ }
+}
 function generateValidMap(W,H,ask=true,withWater=false){
  W=Math.max(10,Math.min(120,Math.round(Number(W)||30)));H=Math.max(10,Math.min(120,Math.round(Number(H)||20)));
  const min=Math.max(1,Math.min(12,Math.round(Number($('sideMin').value)||2)));
  const max=Math.max(min,Math.min(16,Math.round(Number($('sideMax').value)||6)));
  if(ask&&map.size&&!confirm('Sinh map mới sẽ thay toàn bộ map hiện tại. Tiếp tục?'))return null;
- let cols=withWater?divideBands(W-2,min,max,true):null;
- const addRiver=!!cols;
+ const branchWidth=2*min+Math.min(max,2*min+1)+2;
+ let cols=withWater?(divideBands(W-2,min,max,true,branchWidth)||divideBands(W-2,min,max,true)):null;
  if(!cols)cols=divideBands(W-2,min,max,false);
- const rows=divideBands(H-2,1,3,false);
+ const rows=divideBands(H-6,1,3,false);
+ if(rows)rows.splice(Math.floor(Math.random()*(rows.length+1)),0,{width:3});
  if(!cols||!rows){notify('Kích thước hoặc min/max vỉa hè không thể chia kín hình chữ nhật. Hãy đổi cấu hình.');return null;}
- const m=new Map(),roadSet=new Set(),waterSet=new Set(),bridgeSet=new Map(),rowRoads=new Set([0,H-1]),colRoads=new Set([0,W-1]);
+ const m=new Map(),roadSet=new Set(),waterSet=new Set(),bridgeSet=new Map(),rowRoads=new Set([0,H-1]);
  // Step 1: no empty cells; the base is uniform sidewalk.
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)m.set(key(x,y),{code:'305',rotation:0});
  let x=1,canal=null;
  for(let i=0;i<cols.length;i++){const part=cols[i];if(part.river){
-   let found=null;for(let L=min;L<=max&&!found;L++)for(let C=min;C<=max&&!found;C++){
-     const R=part.width-L-C-2;if(R>=min&&R<=max)found={L,C,R};}
+   const candidates=[];
+   for(let L=min;L<=max;L++)for(let C=min;C<=max;C++){
+    const R=part.width-L-C-2;
+    if(R>=min&&R<=max)candidates.push({L,C});
+   }
+   const branching=candidates.filter(part=>part.C>=2*min+1);
+   const options=branching.length?branching:candidates;
+   const found=options.length?options[Math.floor(Math.random()*options.length)]:null;
    if(!found)throw new Error('Không thể chia hình chữ nhật chứa sông');
    canal={xA:x+found.L,xB:x+found.L+1+found.C,yT:1,yB:H-2};
   }
-  x+=part.width;if(i<cols.length-1){colRoads.add(x);x++}}
+  x+=part.width+1;}
  let y=1;for(let i=0;i<rows.length;i++){y+=rows[i].width;if(i<rows.length-1){rowRoads.add(y);y++}}
- // Step 2: a genuine closed rectangular water loop; water never leaves an open port.
- // The two vertical river strips divide every block into three rectangles; upper and lower water caps
- // cut the central block only across its full width (therefore no concave sidewalk blocks).
- if(canal){const{xA,xB,yT,yB}=canal;
-  for(let cy=yT;cy<=yB;cy++){waterSet.add(key(xA,cy));waterSet.add(key(xB,cy))}
-  for(let cx=xA+1;cx<xB;cx++){waterSet.add(key(cx,yT));waterSet.add(key(cx,yB))}
-  // At each road across the canal, crossing water is replaced with a horizontal bridge.
-  for(const ry of rowRoads)if(ry>yT&&ry<yB){for(const bx of [xA,xB]){
-    bridgeSet.set(key(bx,ry),{code:'312',rotation:0});waterSet.delete(key(bx,ry));
-   }}
+ // Build the waterways before laying streets so every crossing receives a bridge.
+ if(canal)placeRiverNetwork(canal,rowRoads,min,waterSet,bridgeSet);
+ // Step 3: short streets may start and end at different columns in neighboring bands.
+ if(!layoutLocalStreets(roadSet,rows,W,H,min,max,canal)){
+  notify('Không thể chia ô phố theo kích thước đã chọn.');return null;
  }
- // Step 3: carve 1x1 roads through the FULL area; bridges connect roads and carry the river beneath.
- for(const ry of rowRoads)for(let rx=0;rx<W;rx++)roadSet.add(key(rx,ry));
- for(const rx of colRoads)for(let ry=0;ry<H;ry++)roadSet.add(key(rx,ry));
  for(const k of roadSet){if(waterSet.has(k))throw new Error('Lỗi quy hoạch: đường đè lên sông');}
  const roadCell=(x,y)=>roadSet.has(key(x,y))||bridgeSet.has(key(x,y));
  for(const k of roadSet){const [rx,ry]=k.split(',').map(Number),ports=[];
@@ -1052,7 +1122,44 @@ $('demoBtn').onclick=()=>{if(map.size&&!confirm('Thay map hiện tại bằng ma
 window.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;if(simMode){if(e.key==='Escape'&&!document.fullscreenElement)toggleSimulation(false);return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undoBtn').click();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('redoBtn').click();return}if(e.code==='Space'){pressedSpace=true;viewport.classList.add('pan');e.preventDefault();return}const k=e.key.toLowerCase();if(k==='b')setTool('paint');else if(k==='e')setTool('erase');else if(k==='h')setTool('pan');else if(k==='l')setTool('line');else if(k==='i')setTool('pick');else if(k==='r')rotate(90);else if(k==='g')$('gridBtn').click()});
 window.addEventListener('keyup',e=>{if(e.code==='Space'){pressedSpace=false;viewport.classList.toggle('pan',tool==='pan')}});
 window.addEventListener('blur',()=>{pressedSpace=false;endPointer()});
-function initialLoad(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem('tnvq_world_builder_v12')||'null');if(data&&data.tileSize===120&&Array.isArray(data.tiles)){for(const v of data.tiles){const x=Number(v.x),y=Number(v.y);if(Number.isInteger(x)&&Number.isInteger(y))map.set(key(x,y),{code:['313','314'].includes(normalizeCode(v.code))?'305':normalizeCode(v.code),rotation:safeRotation(v.rotation),landType:normalizeCode(v.code)==='313'?1:normalizeCode(v.code)==='314'?2:Math.max(0,Math.min(2,Number(v.landType)||0))})}generatedBounds=data.generatedBounds||null;$('mapName').value=data.mapName||$('mapName').value;if(data.simulation){restoreHeadlights(data.simulation.headlights);restoreTrafficConfig(data.simulation.trafficLights);restoreWeather(data.simulation.weather);simConfig.count=Math.max(0,Math.min(300,Number(data.simulation.vehicleCount)||0));simConfig.carCount=Math.max(0,Math.min(200,Number(data.simulation.carCount??12)||0));simConfig.bikeInnerPercent=Math.max(0,Math.min(100,Number(data.simulation.bikeInnerPercent??25)||0));restoreTrafficDensity(data.simulation.trafficDensity);simConfig.hand=data.simulation.hand==='left'?'left':'right';simConfig.speedMin=Math.max(10,Math.min(180,Number(data.simulation.speedMin??(data.simulation.speed?Number(data.simulation.speed)*.7:35))));simConfig.speedMax=Math.max(simConfig.speedMin,Math.min(210,Number(data.simulation.speedMax??(data.simulation.speed?Number(data.simulation.speed)*1.3:105))));simConfig.vehicleScale=Math.max(15,Math.min(120,Number(data.simulation.vehicleScale??30)));simConfig.carScale=Math.max(20,Math.min(120,Number(data.simulation.carScale??42)));wm53RestoreRoadCharacterScale(data.simulation.roadCharacterScale);wm54RestoreRoadCurbWidth(data.simulation.roadCurbWidth);simConfig.shadows=data.simulation.shadows!==false;restoreShadowSettings(data.simulation.shadowSettings);restoreDayNight(data.simulation.dayNight);restoreEnabledBikes(data.simulation.enabledBikes);restoreEnabledCars(data.simulation.enabledCars);restorePedestrianConfig(data.simulation.pedestrians)}if(map.size){notify('Đã khôi phục bản đồ lưu tạm');setTimeout(fitMap,70)}}}catch(err){console.warn('Could not read saved map',err)}renderPalette();updateSelected();updateStats();resize();loadTileImages();}// Vehicle simulation – top-down, 120px grid, connected roads only.
+function restoreSimulationSettings(saved){
+ if(!saved||typeof saved!=='object')return;
+ for(const [field,key,min,max] of [
+  ['vehicleCount','count',0,300],['carCount','carCount',0,200],
+  ['bikeInnerPercent','bikeInnerPercent',0,100],['vehicleScale','vehicleScale',15,120],
+  ['carScale','carScale',20,120],['speedMin','speedMin',10,180],['speedMax','speedMax',10,210]
+ ]){
+  const value=saved[field];
+  if(value!=null&&Number.isFinite(Number(value)))simConfig[key]=Math.max(min,Math.min(max,Number(value)));
+ }
+ if(saved.speed!=null&&saved.speedMin==null&&saved.speedMax==null){
+  const value=Number(saved.speed);
+  if(Number.isFinite(value)){
+   simConfig.speedMin=Math.max(10,Math.min(180,value*.7));
+   simConfig.speedMax=Math.max(10,Math.min(210,value*1.3));
+  }
+ }
+ simConfig.speedMax=Math.max(simConfig.speedMin,simConfig.speedMax);
+ if(saved.hand==='left'||saved.hand==='right')simConfig.hand=saved.hand;
+ if(typeof saved.shadows==='boolean')simConfig.shadows=saved.shadows;
+ if(typeof saved.showNetwork==='boolean')simShowNetwork=saved.showNetwork;
+ if(saved.roadCharacterScale!=null)wm53RestoreRoadCharacterScale(saved.roadCharacterScale);
+ if(saved.roadCurbWidth!=null)wm54RestoreRoadCurbWidth(saved.roadCurbWidth);
+ restoreHeadlights(saved.headlights);
+ restoreTrafficConfig(saved.trafficLights);
+ restoreWeather(saved.weather);
+ restoreTrafficDensity(saved.trafficDensity);
+ restoreShadowSettings(saved.shadowSettings);
+ restoreDayNight(saved.dayNight);
+ if(Array.isArray(saved.enabledBikes))restoreEnabledBikes(saved.enabledBikes);
+ if(Array.isArray(saved.enabledCars))restoreEnabledCars(saved.enabledCars);
+ if(saved.pedestrians)restorePedestrianConfig(saved.pedestrians);
+ updateShadowUI();
+ updateSimUI();
+ syncDayNightUI(true);
+ if(simMode){populateBikes(true);populatePedestrians(true);}
+}
+function initialLoad(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem('tnvq_world_builder_v12')||'null');if(data&&data.tileSize===120&&Array.isArray(data.tiles)){for(const v of data.tiles){const x=Number(v.x),y=Number(v.y);if(Number.isInteger(x)&&Number.isInteger(y))map.set(key(x,y),{code:['313','314'].includes(normalizeCode(v.code))?'305':normalizeCode(v.code),rotation:safeRotation(v.rotation),landType:normalizeCode(v.code)==='313'?1:normalizeCode(v.code)==='314'?2:Math.max(0,Math.min(2,Number(v.landType)||0))})}generatedBounds=data.generatedBounds||null;$('mapName').value=data.mapName||$('mapName').value;restoreSimulationSettings(data.simulation);if(map.size){notify('Đã khôi phục bản đồ lưu tạm');setTimeout(fitMap,70)}}}catch(err){console.warn('Could not read saved map',err)}renderPalette();updateSelected();updateStats();resize();loadTileImages();}// Vehicle simulation – top-down, 120px grid, connected roads only.
 const BIKE_SOURCES={},CAR_SOURCES={};
 let enabledBikeIds=new Set(),enabledCarIds=new Set();
 function applyBikeSources(){for(const id of Object.keys(BIKE_SOURCES))delete BIKE_SOURCES[id];for(const row of ASSET_MANIFEST.vehicles?.bikes||[])BIKE_SOURCES[row.id]={right:row.right,up:row.top,down:row.down};}
@@ -1705,7 +1812,9 @@ for(const id of ['simSpeedMin','simSpeedMax','simVehicleScale','simCarScale'])$(
  $('simSpeedMinNum').textContent=a+' px/s';$('simSpeedMaxNum').textContent=b+' px/s';
  $('simVehicleScaleNum').textContent=$('simVehicleScale').value+'%';
  $('simCarScaleNum').textContent=$('simCarScale').value+'%';
- if(id==='simVehicleScale'||id==='simCarScale'){
+ if(id==='simSpeedMin'||id==='simSpeedMax'){
+  simConfig.speedMin=a;simConfig.speedMax=Math.max(a,b);saveSoon();
+ }else{
   simConfig[id==='simCarScale'?'carScale':'vehicleScale']=Number($(id).value);requestDraw();saveSoon();
  }
 });
@@ -1721,14 +1830,14 @@ $('roadCharacterScale').addEventListener('input',e=>{
 });
 for(const id of ['trafficGreen','trafficYellow'])$(id).addEventListener('input',()=>{trafficConfig.green=Math.max(2,Math.min(30,Number($('trafficGreen').value)||7));trafficConfig.yellow=Math.max(1,Math.min(10,Number($('trafficYellow').value)||3));updateTrafficUI();requestDraw();saveSoon()});
 $('trafficEnable').onchange=()=>{trafficConfig.enabled=$('trafficEnable').checked;requestDraw();saveSoon()};
-$('simShadows').onchange=()=>{simConfig.shadows=$('simShadows').checked;requestDraw()};
-$('simCount').oninput=e=>{$('simCountNum').textContent=e.target.value;simConfig.count=Number(e.target.value);updateTrafficDensityUI()};
-$('simCarCount').oninput=e=>{$('simCarCountNum').textContent=e.target.value;simConfig.carCount=Number(e.target.value);updateTrafficDensityUI()};
+$('simShadows').onchange=()=>{simConfig.shadows=$('simShadows').checked;requestDraw();saveSoon()};
+$('simCount').oninput=e=>{$('simCountNum').textContent=e.target.value;simConfig.count=Number(e.target.value);updateTrafficDensityUI();saveSoon()};
+$('simCarCount').oninput=e=>{$('simCarCountNum').textContent=e.target.value;simConfig.carCount=Number(e.target.value);updateTrafficDensityUI();saveSoon()};
 $('simBikeInnerPercent').oninput=e=>{$('simBikeInnerPercentNum').textContent=e.target.value+'%';simConfig.bikeInnerPercent=Number(e.target.value);saveSoon()};
-$('simHand').onchange=e=>{readSimControls();populateBikes(true);notify(simConfig.hand==='right'?'Đang đi sát phải':'Đang đi sát trái')};
+$('simHand').onchange=e=>{readSimControls();populateBikes(true);saveSoon();notify(simConfig.hand==='right'?'Đang đi sát phải':'Đang đi sát trái')};
 $('simApply').onclick=()=>{readSimControls();populateBikes(true);populatePedestrians(true);saveSoon();notify(`Đã tạo ${simBikes.length} xe (rẽ 90°, được phép đi xuyên nhau) và ${simPedestrians.length} người đi bộ`)};
 $('simPause').onclick=()=>{simPaused=!simPaused;$('simPause').textContent=simPaused?'▶ Tiếp tục':'⏸ Tạm dừng';requestDraw()};
-$('simNetwork').onchange=e=>{simShowNetwork=e.target.checked;requestDraw()};
+$('simNetwork').onchange=e=>{simShowNetwork=e.target.checked;requestDraw();saveSoon()};
 $('simReset').onclick=()=>{populateBikes(true);populatePedestrians(true);notify('Đã khởi tạo lại xe và người đi bộ')};
 window.addEventListener('beforeunload',()=>cancelAnimationFrame(simFrame));
 
@@ -2365,12 +2474,12 @@ $('resetPedestrians').onclick=()=>{readPedestrianControls();populatePedestrians(
 
 installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI();updateShadowUI();syncDayNightUI(true);
 </script>
-<script src="construction_extension.js"></script>
+<script src="construction_extension.js?ground=2"></script>
 <script src="deco_editor.js"></script>
 <script src="asset_settings.js"></script>
 <script src="deco_lights.js"></script>
 <script src="deco_mesh.js"></script>
-<script src="v29_data.js"></script>
+<script src="v29_data.js?ground=2"></script>
 <script src="wm38_ground.js"></script>
 <script src="wm30_menu.js"></script>
 <script src="wm45_library.js?v=50"></script>
@@ -2378,5 +2487,23 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="game_sim.js?v=54"></script>
 <script src="contact_zones.js?v=54"></script>
 <script>if(!window.WM45_VIEW){assetCategory='deco';setLibraryView('assets');}else wm45StartView();</script>
+<script>
+const playButton=$('wm54OpenGameplay');
+playButton.addEventListener('click',async()=>{
+ if(playButton.disabled)return;
+ playButton.disabled=true;
+ try{
+  await window.wm45Ready;
+  if(!map.size){notify('Hãy dựng hoặc mở một bản đồ trước.');return;}
+  if(!WM29.server){notify('Hãy mở bằng START_EDITOR_WINDOWS.bat để lưu và chơi map.');return;}
+  const saved=await wm29SaveWorld(true);
+  if(!saved){notify('Chưa lưu được dữ liệu. Kiểm tra trạng thái lưu rồi thử lại.');return;}
+  location.assign('/view/?play=1');
+ }catch(error){
+  console.error(error);
+  notify('Không mở được màn chơi.');
+ }finally{playButton.disabled=false;}
+});
+</script>
 </body>
 </html>
