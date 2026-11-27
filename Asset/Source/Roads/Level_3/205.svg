@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+<title>Gold paving</title>
+<defs>
+  <linearGradient id="stone" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop stop-color="#f9e5a7"/>
+    <stop offset=".56" stop-color="#ebca83"/>
+    <stop offset="1" stop-color="#d3aa64"/>
+  </linearGradient>
+  <pattern id="pavers" width="60" height="60" patternUnits="userSpaceOnUse">
+    <rect width="60" height="60" fill="#a98b59"/>
+    <g transform="translate(0 0)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff0bf" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(15 0)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#bd9249" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(30 0)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff7d8" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(45 0)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff0bf" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(0 15)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff7d8" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(15 15)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff0bf" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(30 15)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#e5c377" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(45 15)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff7d8" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(0 30)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff0bf" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(15 30)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#e5c377" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(30 30)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff0bf" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(45 30)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#bd9249" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(0 45)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#bd9249" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(15 45)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff7d8" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(30 45)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#fff0bf" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+    <g transform="translate(45 45)">
+      <rect x=".2" y=".2" width="14.6" height="14.6" rx=".35" fill="url(#stone)"/>
+      <rect x=".4" y=".4" width="14.2" height="14.2" rx=".3" fill="#e5c377" opacity=".17"/>
+      <path d="M.85 14V.85H14" fill="none" stroke="#fff1c6" stroke-width=".55" opacity=".9"/>
+      <path d="M1 14.24H14.24V1" fill="none" stroke="#ac8348" stroke-width=".6" opacity=".39"/>
+    </g>
+  </pattern>
+</defs>
+<rect width="120" height="120" fill="url(#pavers)"/>
+</svg>

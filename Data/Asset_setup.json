@@ -9708,13 +9708,13 @@
     },
     "L5:house_09": {
       "rect": {
-        "x": 71.22412790868947,
-        "y": 168.86474504809107,
-        "width": 345.96051068077765,
-        "height": 220.71142980817396
+        "x": 83.06296101306651,
+        "y": 201.4214994259906,
+        "width": 315.6235039556655,
+        "height": 273.246206102784
       },
-      "imageWidth": 488,
-      "imageHeight": 399,
+      "imageWidth": 484,
+      "imageHeight": 488,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
@@ -10725,7 +10725,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-27T10:17:35.535Z",
+  "updatedAt": "2026-11-27T11:21:38.248Z",
   "vehicleVisualHeights": {
     "Vehicles/Cars/1.xe": 61,
     "Vehicles/Cars/3.xe": 69,
@@ -11304,18 +11304,25 @@
       "y": 0.7655435009587701,
       "w": 0.7795491073627159,
       "h": 0.19518095129648594
+    },
+    "House/L5:house_09": {
+      "enabled": false,
+      "x": 0.0644086532515769,
+      "y": 0.4437635413622348,
+      "w": 0.8687531487684355,
+      "h": 0.5462364586377653
     }
   },
   "fixedInteriorIndustryCount": 35,
   "gamePreview": {
     "characters": {
       "main": {
-        "height": 28,
+        "height": 30,
         "speed": 35
       }
     },
     "selectedCharacterId": "main",
-    "zoom": 5
+    "zoom": 2.236077667819966
   },
   "simulation": {
     "headlights": {
@@ -11427,8 +11434,8 @@
     },
     "dayNight": {
       "enabled": true,
-      "minute": 1424,
-      "speed": 360
+      "minute": 540,
+      "speed": 1
     }
   }
 }
