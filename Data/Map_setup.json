@@ -13,7 +13,7 @@
       "schemaVersion": 5,
       "tileSize": 120,
       "createdAt": "2026-11-27T00:00:00+07:00",
-      "updatedAt": "2026-11-27T11:21:38.227Z",
+      "updatedAt": "2026-11-27T12:10:58.893Z",
       "generatedBounds": {
         "x": 0,
         "y": 0,
@@ -6091,49 +6091,43 @@
           "x": 20,
           "y": 17,
           "code": "305",
-          "landType": 0,
-          "rotation": 0,
-          "economyLandType": "free"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 21,
           "y": 17,
           "code": "305",
-          "landType": 0,
-          "rotation": 0,
-          "economyLandType": "free"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 22,
           "y": 17,
           "code": "305",
-          "landType": 0,
-          "rotation": 0,
-          "economyLandType": "free"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 23,
           "y": 17,
           "code": "305",
-          "landType": 0,
-          "rotation": 0,
-          "economyLandType": "free"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 24,
           "y": 17,
           "code": "305",
-          "landType": 0,
-          "rotation": 0,
-          "economyLandType": "free"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 25,
           "y": 17,
           "code": "305",
-          "landType": 0,
-          "rotation": 0,
-          "economyLandType": "free"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 26,
@@ -6738,10 +6732,8 @@
           "x": 19,
           "y": 19,
           "code": "305",
-          "landType": 0,
-          "builtLot": true,
-          "rotation": 0,
-          "economyLandType": "civil"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 20,
@@ -6763,28 +6755,22 @@
           "x": 22,
           "y": 19,
           "code": "305",
-          "landType": 0,
-          "builtLot": true,
-          "rotation": 0,
-          "economyLandType": "civil"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 23,
           "y": 19,
           "code": "305",
-          "landType": 0,
-          "builtLot": true,
-          "rotation": 0,
-          "economyLandType": "civil"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 24,
           "y": 19,
           "code": "305",
-          "landType": 0,
-          "builtLot": true,
-          "rotation": 0,
-          "economyLandType": "civil"
+          "landType": 1,
+          "rotation": 0
         },
         {
           "x": 25,
@@ -21593,61 +21579,55 @@
               "x": 20,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 21,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 22,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 23,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 24,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 25,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 26,
@@ -22418,12 +22398,10 @@
               "x": 19,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 20,
@@ -22449,34 +22427,28 @@
               "x": 22,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 23,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 24,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 1,
-              "artCode": "005"
+              "artCode": "013"
             },
             {
               "x": 25,
@@ -39235,61 +39207,55 @@
               "x": 20,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 21,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 22,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 23,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 24,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 25,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 26,
@@ -40060,12 +40026,10 @@
               "x": 19,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 20,
@@ -40091,34 +40055,28 @@
               "x": 22,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 23,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 24,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 2,
-              "artCode": "105"
+              "artCode": "113"
             },
             {
               "x": 25,
@@ -56864,61 +56822,55 @@
               "x": 20,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 21,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 22,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 23,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 24,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 25,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 26,
@@ -57689,12 +57641,10 @@
               "x": 19,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 20,
@@ -57720,34 +57670,28 @@
               "x": 22,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 23,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 24,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 3,
-              "artCode": "205"
+              "artCode": "213"
             },
             {
               "x": 25,
@@ -74493,61 +74437,55 @@
               "x": 20,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 21,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 22,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 23,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 24,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 25,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 26,
@@ -75318,12 +75256,10 @@
               "x": 19,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 20,
@@ -75349,34 +75285,28 @@
               "x": 22,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 23,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 24,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 4,
-              "artCode": "305"
+              "artCode": "313"
             },
             {
               "x": 25,
@@ -92226,61 +92156,55 @@
               "x": 20,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 21,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 22,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 23,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 24,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 25,
               "y": 17,
               "code": "305",
-              "landType": 0,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "free",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 26,
@@ -93051,12 +92975,10 @@
               "x": 19,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 20,
@@ -93082,34 +93004,28 @@
               "x": 22,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 23,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 24,
               "y": 19,
               "code": "305",
-              "landType": 0,
-              "builtLot": true,
+              "landType": 1,
               "rotation": 0,
-              "economyLandType": "civil",
               "level": 5,
-              "artCode": "405"
+              "artCode": "413"
             },
             {
               "x": 25,

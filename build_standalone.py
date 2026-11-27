@@ -74,7 +74,7 @@ def build() -> None:
     assert marker in source, 'Missing manifest script tag'
     source=source.replace(marker, '<script>window.__ASSET_MANIFEST__='+json.dumps(manifest,ensure_ascii=False,separators=(',',':'))+';</script>',1)
     construction=(ROOT/'construction_extension.js').read_text(encoding='utf-8')
-    source=source.replace('<script src="construction_extension.js?ground=2"></script>', '<script>'+construction+'</script>',1)
+    source=source.replace('<script src="construction_extension.js?ground=5"></script>', '<script>'+construction+'</script>',1)
     source=source.replace('<script src="deco_editor.js"></script>', '<script>'+(ROOT/'deco_editor.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="asset_settings.js"></script>', '<script>'+(ROOT/'asset_settings.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="deco_lights.js"></script>', '<script>'+(ROOT/'deco_lights.js').read_text(encoding='utf-8')+'</script>',1)

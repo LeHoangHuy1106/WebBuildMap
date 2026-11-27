@@ -7,6 +7,7 @@ const CONSTRUCTION_INDUSTRIES=[
 let constructionRegistry={houses:[],interiors:[],doors:[]};
 const constructionImages=new Map();
 const constructionObjects=new Map();
+let simulationHouseLayout=null;
 const constructionShadowCache=new Map();
 let houseRects=new Map();
 const constructionSettings={widthPercent:110,offsetY:30,randomHouseOnBuild:false};
@@ -17,7 +18,10 @@ function constructionImage(path){return constructionImages.get(path)}
 function preloadConstructionImages(){
  for(const group of ['houses','interiors','doors'])for(const item of constructionRegistry[group]){
   if(constructionImages.has(item.path))continue;
-  const image=new Image();image.onload=()=>{requestDraw();if(!$('buildingModal').hidden)drawBuildingPreview();if(!$('maskModal').hidden)renderMaskCanvas()};
+  const image=new Image();image.onload=()=>{
+   if(group==='houses'&&typeof wm51ResetCache==='function')wm51ResetCache();
+   requestDraw();if(!$('buildingModal').hidden)drawBuildingPreview();if(!$('maskModal').hidden)renderMaskCanvas();
+  };
   image.onerror=()=>console.warn('Construction PNG not found',item.id,item.path);
   image.src=item.path;constructionImages.set(item.path,image);
  }
@@ -62,6 +66,7 @@ function rectify(r,w,h){const x=Math.min(Math.max(0,r.x),w-2),y=Math.min(Math.ma
 function rectForHouse(item){if(!item)return null;const im=constructionImage(item.path);const record=houseRects.get(item.id)||rectDefaults(item);if(!im?.naturalWidth)return record.rect;return rectify(copyRect(record.rect),im.naturalWidth,im.naturalHeight)}
 function loadConstructionRegistry(manifest){
  constructionShadowCache.clear();
+ if(typeof wm51ResetCache==='function')wm51ResetCache();
  const incoming=manifest?.constructionAssets||{};
  constructionRegistry={houses:(incoming.houses||[]).map(h=>({...h,level:Number(h.level),sourceId:h.sourceId||h.id,id:wm44HouseIdentity(h)})),interiors:[...(incoming.interiors||[])],doors:(incoming.doors||[]).map(d=>({...d,sourceId:d.sourceId||d.id,id:d.assetId||d.id}))};
  const fromSource=manifest?.houseConfigs||{};
@@ -111,6 +116,62 @@ function chooseRandomHouse(level,currentId='',avoidSame=true){
  const alternatives=avoidSame&&choices.length>1?choices.filter(h=>h.id!==currentId):choices;
  return alternatives[Math.floor(Math.random()*alternatives.length)]||choices[0];
 }
+function scatterSimulationHouses(report=notify){
+ const level=activeMapLevel();
+ const houses=availableHousesForLevel(level);
+ if(!houses.length){report('Level '+level+' chưa có mẫu nhà');return 0;}
+ const industries=constructionRegistry.interiors.filter(item=>Number(item.level)===level);
+ const doors=constructionRegistry.doors.filter(item=>Number(item.level)===level);
+ const pick=items=>items[Math.floor(Math.random()*items.length)];
+ const lots=new Map();
+ for(const [id,tile] of map){
+  if(tile.code!=='305'||tile.landType!==1||tile.builtLot||constructionObjects.has(id))continue;
+  const [x,y]=id.split(',').map(Number);
+  lots.set(id,{tile,building:{
+   x,y,level,houseId:pick(houses).id,
+   industry:Number(pick(industries)?.industry)||1,doorId:pick(doors)?.id||''
+  }});
+ }
+ simulationHouseLayout={level,lots};
+ if(typeof wm51ResetCache==='function')wm51ResetCache();
+ const player=window.wm46Game;
+ if(player?.active&&typeof wm51Obstacles==='function'){
+  const housesInWorld=wm51Obstacles(false).filter(obstacle=>obstacle.kind==='house');
+  if(housesInWorld.some(obstacle=>wm51HitObstacle(player.x,player.y,6,obstacle))){
+   const spawn=wm46NearestSpawn();
+   if(spawn){
+    player.x=spawn.x;player.y=spawn.y;player.waypoints=[];player.marker=null;
+    player.blockedTime=0;player.moving=false;player.centerCamera();
+   }
+  }
+ }
+ const hidePreview=$('hideSimulationHouses');
+ if(hidePreview)hidePreview.hidden=!lots.size;
+ requestDraw();
+ report(lots.size?'Đã rải '+lots.size+' nhà Level '+level+' để mô phỏng':'Không có lô xây dựng trống');
+ return lots.size;
+}
+function clearSimulationHouses(){
+ simulationHouseLayout=null;
+ if(typeof wm51ResetCache==='function')wm51ResetCache();
+ const hidePreview=$('hideSimulationHouses');
+ if(hidePreview)hidePreview.hidden=true;
+}
+function simulationHouseAt(id){
+ if(!simulationHouseLayout||simulationHouseLayout.level!==activeMapLevel())return null;
+ const lot=simulationHouseLayout.lots.get(id);
+ const tile=map.get(id);
+ if(lot&&tile===lot.tile&&tile.landType===1&&!tile.builtLot&&!constructionObjects.has(id))return lot.building;
+ return null;
+}
+function* renderedConstructionBuildings(){
+ yield* constructionObjects.values();
+ if(!simulationHouseLayout)return;
+ for(const id of simulationHouseLayout.lots.keys()){
+  const building=simulationHouseAt(id);
+  if(building)yield building;
+ }
+}
 function randomizeSelectedHouse(){
  const level=Number($('buildingLevel').value),old=$('buildingHouse').value,chosen=chooseRandomHouse(level,old);
  if(!chosen){notify('Level '+level+' chưa có House để random');return}
@@ -136,7 +197,7 @@ function fillBuildingForm(existing){
 }
 function tryOpenConstructionAt(point,cell){
  // House sprites extend well above their anchor tile. Hit test them first from front to back.
- const items=constructionSceneItems().reverse();
+ const items=constructionSceneItems(false).reverse();
  for(const o of items){const box=o.bounds();if(point.x>=box.x&&point.x<=box.x+box.w&&point.y>=box.y&&point.y<=box.y+box.h){
   editCell={x:o.building.x,y:o.building.y};if(typeof showTileActions==='function')showTileActions(editCell);else openBuildingEditor(editCell);return true;
  }}
@@ -248,7 +309,7 @@ function paintHouseLight(g,light,x,y,sx,sy,dark){
 function hexToRgb(s){const n=parseInt(rgbNight(s).slice(1),16);return{r:n>>16,g:(n>>8)&255,b:n&255}}
 function drawConstructionNightLights(){
  const dark=1-daylightFactor();if(!simMode||dark<=.02)return;
- for(const b of constructionObjects.values()){
+ for(const b of renderedConstructionBuildings()){
   const house=getHouse(b.houseId),lights=getHouseLights(house);if(!house||!lights.length)continue;
   const pos=constructionPlacement(b);if(!pos)continue;
   const p=toScreen(pos.left,pos.top),w=pos.width*zoom,h=pos.height*zoom;
@@ -258,8 +319,9 @@ function drawConstructionNightLights(){
  }
 }
 
-function constructionSceneItems(){
- const list=[];for(const building of constructionObjects.values()){
+function constructionSceneItems(includePreview=true){
+ const buildings=includePreview?renderedConstructionBuildings():constructionObjects.values();
+ const list=[];for(const building of buildings){
   const pos=constructionPlacement(building);if(!pos)continue;
   const s=toScreen(pos.left,pos.top),dw=pos.width*zoom,dh=pos.height*zoom;
   if(s.x>vw+100||s.x+dw<-100||s.y>vh+100||s.y+dh<-100)continue;
@@ -502,6 +564,12 @@ function initConstructionSystem(){
  $('buildingLevel').onchange=()=>{updateConstructionSelects();drawBuildingPreview()};
  $('randomBuildingHouse').onclick=randomizeSelectedHouse;
  $('randomizeAllHouses').onclick=randomizeAllHouses;
+ $('simScatterHouses').onclick=()=>scatterSimulationHouses();
+ $('hudScatterHouses').onclick=()=>scatterSimulationHouses();
+ const editorPreview=$('editorScatterHouses');
+ if(editorPreview)editorPreview.onclick=()=>scatterSimulationHouses();
+ const hidePreview=$('hideSimulationHouses');
+ if(hidePreview)hidePreview.onclick=()=>{clearSimulationHouses();requestDraw()};
  $('randomHouseOnBuild').onchange=()=>{constructionSettings.randomHouseOnBuild=$('randomHouseOnBuild').checked;saveSoon()};
  for(const id of ['buildingHouse','buildingIndustry','buildingDoor','doorPreviewClosed'])$(id).addEventListener('change',drawBuildingPreview);
  $('editBuildingHouseMask').onclick=()=>openMaskEditor($('buildingHouse').value,Number($('buildingLevel').value));

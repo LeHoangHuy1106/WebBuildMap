@@ -12,47 +12,15 @@
           "name": "Thiết lập nhà",
           "buildings": [
             {
-              "houseId": "L5:house_09",
-              "level": 5,
-              "doorId": "doors_3ff5b1450942",
-              "industry": 2,
-              "x": 22,
-              "y": 19
-            },
-            {
-              "houseId": "L5:house_01",
-              "level": 5,
-              "doorId": "doors_09fb9108e305",
-              "industry": 1,
-              "x": 23,
-              "y": 19
-            },
-            {
-              "houseId": "L5:house_01",
-              "level": 5,
-              "doorId": "doors_7d207d61538e",
-              "industry": 1,
-              "x": 24,
-              "y": 19
-            },
-            {
               "houseId": "L1:house_09",
               "level": 3,
               "doorId": "doors_462408fad492",
               "industry": 1,
               "x": 20,
               "y": 19
-            },
-            {
-              "houseId": "L2:house_02",
-              "level": 2,
-              "doorId": "doors_09fb9108e305",
-              "industry": 1,
-              "x": 19,
-              "y": 19
             }
           ],
-          "updatedAt": "2026-11-27T11:21:38.234Z"
+          "updatedAt": "2026-11-27T12:10:58.896Z"
         }
       }
     },

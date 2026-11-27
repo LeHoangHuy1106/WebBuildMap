@@ -6971,6 +6971,102 @@
         "Asset/Sprites/MainCharacters/main/main_020.png",
         "Asset/Sprites/MainCharacters/main/main_021.png"
       ]
+    },
+    "houses_673f13e91e78": {
+      "id": "houses_673f13e91e78",
+      "kind": "houses",
+      "name": "image 89_001",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_001.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_b0b7bcb62192": {
+      "id": "houses_b0b7bcb62192",
+      "kind": "houses",
+      "name": "image 89_002",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_002.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_5a92f16a547f": {
+      "id": "houses_5a92f16a547f",
+      "kind": "houses",
+      "name": "image 89_003",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_003.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_e4e13b5703e7": {
+      "id": "houses_e4e13b5703e7",
+      "kind": "houses",
+      "name": "image 89_011",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_011.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_5e61659e0d7b": {
+      "id": "houses_5e61659e0d7b",
+      "kind": "houses",
+      "name": "image 89_012",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_012.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_231953727c06": {
+      "id": "houses_231953727c06",
+      "kind": "houses",
+      "name": "image 89_013",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_013.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_100bb0f09766": {
+      "id": "houses_100bb0f09766",
+      "kind": "houses",
+      "name": "image 91_001",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_001.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_d01ed6b48869": {
+      "id": "houses_d01ed6b48869",
+      "kind": "houses",
+      "name": "image 91_003",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_003.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_a14b99238c56": {
+      "id": "houses_a14b99238c56",
+      "kind": "houses",
+      "name": "image 91_004",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_004.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_fb828ded7fd5": {
+      "id": "houses_fb828ded7fd5",
+      "kind": "houses",
+      "name": "image 91_005",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_005.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_4c95d15a404d": {
+      "id": "houses_4c95d15a404d",
+      "kind": "houses",
+      "name": "image 91_006",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_006.png",
+      "level": 1,
+      "industry": null
+    },
+    "houses_3630cf238419": {
+      "id": "houses_3630cf238419",
+      "kind": "houses",
+      "name": "image 91_007",
+      "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_007.png",
+      "level": 1,
+      "industry": null
     }
   },
   "assetSortY": {
@@ -7094,7 +7190,18 @@
     "Deco/_flat/84.decor/Level_1": 0.844,
     "Deco/_flat/85.decor/Level_1": 0.848,
     "Deco/_flat/86.decor/Level_1": 0.84,
-    "Deco/_flat/15.decor/Level_1": 1
+    "Deco/_flat/15.decor/Level_1": 1,
+    "Constructions/Level_1/Houses/L1:image 89_001": 1,
+    "Constructions/Level_1/Houses/L1:image 89_002": 1,
+    "Constructions/Level_1/Houses/L1:image 89_003": 1,
+    "Constructions/Level_1/Houses/L1:image 89_011": 1,
+    "Constructions/Level_1/Houses/L1:image 89_012": 1,
+    "Constructions/Level_1/Houses/L1:image 89_013": 1,
+    "Constructions/Level_1/Houses/L1:image 91_006": 1,
+    "Constructions/Level_1/Houses/L1:image 91_005": 1,
+    "Constructions/Level_1/Houses/L1:image 91_004": 1,
+    "Constructions/Level_1/Houses/L1:image 91_003": 1,
+    "Constructions/Level_1/Houses/L1:image 91_001": 1
   },
   "decoLights": {
     "Deco/_flat/108.decor": [
@@ -7167,206 +7274,137 @@
     }
   },
   "houseConfigs": {
-    "L1:house_01": {
+    "L1:image 89_001": {
       "rect": {
-        "x": 90.44942444269063,
-        "y": 179.36384102287764,
-        "width": 313.0219666421116,
-        "height": 234.2261369724355
+        "x": 227.43496411833394,
+        "y": 532.655181040878,
+        "width": 654.8144593600047,
+        "height": 475.2749065161433
       },
-      "imageWidth": 488,
-      "imageHeight": 433,
+      "imageWidth": 1114,
+      "imageHeight": 1052,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
         "enabled": true,
-        "x": 4.80978556221219,
-        "y": 99.33148996255485,
-        "width": 90.3804388316946,
-        "height": 5.980622165319339,
+        "x": 6.054334720228961,
+        "y": 96.99169361074354,
+        "width": 88.04915123682802,
+        "height": 7.8190303786701385,
         "startColor": "#000000",
         "endColor": "#000000",
         "startAlpha": 70,
         "endAlpha": 0
       }
     },
-    "L1:house_02": {
+    "L1:image 89_002": {
       "rect": {
-        "x": 86.28212184952645,
-        "y": 177.2523317017887,
-        "width": 322.5118802423135,
-        "height": 223.68080156927692
+        "x": 216.04649766925777,
+        "y": 520.8770357048486,
+        "width": 609.0724825235404,
+        "height": 468.2987382736481
       },
-      "imageWidth": 488,
-      "imageHeight": 414,
+      "imageWidth": 1021,
+      "imageHeight": 1041,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
         "enabled": true,
-        "x": 1.6347013128677297,
+        "x": 2.672720934888103,
         "y": 97.82733676792661,
-        "width": 96.58881297344011,
-        "height": 7.651908479685465,
+        "width": 96.35857691654816,
+        "height": 7.484775359947564,
         "startColor": "#000000",
         "endColor": "#000000",
         "startAlpha": 70,
         "endAlpha": 0
       }
     },
-    "L1:house_03": {
+    "L1:image 89_003": {
       "rect": {
-        "x": 93.55077711731161,
-        "y": 190.99126844957473,
-        "width": 309.969459528536,
-        "height": 224.0972559431091
+        "x": 253.72667734619503,
+        "y": 504.76240790757697,
+        "width": 618.1455944045085,
+        "height": 482.14648276191974
       },
-      "imageWidth": 488,
-      "imageHeight": 430,
+      "imageWidth": 1134,
+      "imageHeight": 1040,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
         "enabled": true,
-        "x": 7.349238271360806,
-        "y": 97.32595985021936,
-        "width": 85.89057942205622,
-        "height": 6.983387221487075,
+        "x": 6.474689929506547,
+        "y": 98.49584680537177,
+        "width": 85.21132815400416,
+        "height": 8.654673535853213,
         "startColor": "#000000",
         "endColor": "#000000",
         "startAlpha": 70,
         "endAlpha": 0
       }
     },
-    "L1:house_04": {
+    "L1:image 89_011": {
       "rect": {
-        "x": 93.37189344871547,
-        "y": 170.1429335476604,
-        "width": 300.08656034577456,
-        "height": 218.49622933975846
+        "x": 231.98977087411663,
+        "y": 486.543265245522,
+        "width": 640.5861320497644,
+        "height": 458.4688812684842
       },
-      "imageWidth": 488,
-      "imageHeight": 402,
+      "imageWidth": 1097,
+      "imageHeight": 1008,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
         "enabled": true,
-        "x": 3.2539115757255743,
-        "y": 97.8273367679266,
-        "width": 92.39076531918569,
-        "height": 5.646367146596765,
+        "x": 3.3965385109480466,
+        "y": 98.16159178664918,
+        "width": 93.05335458581942,
+        "height": 6.816254101749161,
         "startColor": "#000000",
         "endColor": "#000000",
         "startAlpha": 70,
         "endAlpha": 0
       }
     },
-    "L1:house_05": {
+    "L1:image 89_012": {
       "rect": {
-        "x": 96.1587374010154,
-        "y": 174.34293212208996,
-        "width": 302.0394934514581,
-        "height": 213.10444587476982
+        "x": 247.00660965232814,
+        "y": 525.7775741505561,
+        "width": 617.3572107954424,
+        "height": 460.5036063437696
       },
-      "imageWidth": 488,
-      "imageHeight": 400,
+      "imageWidth": 1094,
+      "imageHeight": 1046,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
         "enabled": true,
-        "x": 7.1232104570669055,
-        "y": 97.82734798867988,
-        "width": 87.94541523387674,
-        "height": 8.153262955886202,
+        "x": 6.963895860714906,
+        "y": 95.65467353585322,
+        "width": 87.98974434703399,
+        "height": 9.32318357329839,
         "startColor": "#000000",
         "endColor": "#000000",
         "startAlpha": 70,
         "endAlpha": 0
       }
     },
-    "L1:house_06": {
+    "L1:image 89_013": {
       "rect": {
-        "x": 95.00558092010273,
-        "y": 159.26117865220365,
-        "width": 297.7374481559468,
-        "height": 195.2025184412163
+        "x": 235.96232074722573,
+        "y": 530.9919407072482,
+        "width": 605.9535063337722,
+        "height": 428.9050854085345
       },
-      "imageWidth": 488,
-      "imageHeight": 367,
+      "imageWidth": 1091,
+      "imageHeight": 1021,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
         "enabled": true,
-        "x": 2.2073206679100377,
-        "y": 97.15882673048145,
-        "width": 94.83124691662131,
-        "height": 7.819030378670151,
-        "startColor": "#000000",
-        "endColor": "#000000",
-        "startAlpha": 70,
-        "endAlpha": 0
-      }
-    },
-    "L1:house_07": {
-      "rect": {
-        "x": 95.00558092010274,
-        "y": 163.8980161225752,
-        "width": 301.2150907875438,
-        "height": 203.8966251801981
-      },
-      "imageWidth": 488,
-      "imageHeight": 377,
-      "calibrated": true,
-      "lights": [],
-      "groundShadow": {
-        "enabled": true,
-        "x": 7.546847217727242,
-        "y": 96.82457171175888,
-        "width": 84.77719271645176,
-        "height": 12.498611861539512,
-        "startColor": "#000000",
-        "endColor": "#000000",
-        "startAlpha": 70,
-        "endAlpha": 0
-      }
-    },
-    "L1:house_08": {
-      "rect": {
-        "x": 85.15224067349288,
-        "y": 136.65642330250958,
-        "width": 328.4566831063087,
-        "height": 192.30444394738504
-      },
-      "imageWidth": 488,
-      "imageHeight": 336,
-      "calibrated": true,
-      "lights": [],
-      "groundShadow": {
-        "enabled": true,
-        "x": 3.9426107266394492,
-        "y": 96.2049418259889,
-        "width": 90.21441940769886,
-        "height": 8.687441263277295,
-        "startColor": "#000000",
-        "endColor": "#000000",
-        "startAlpha": 70,
-        "endAlpha": 0
-      }
-    },
-    "L1:house_09": {
-      "rect": {
-        "x": 71.22412790868947,
-        "y": 168.86474504809107,
-        "width": 345.96051068077765,
-        "height": 220.71142980817396
-      },
-      "imageWidth": 488,
-      "imageHeight": 399,
-      "calibrated": true,
-      "lights": [],
-      "groundShadow": {
-        "enabled": true,
-        "x": 2.8943228389779243,
-        "y": 97.66020364818868,
-        "width": 94.48465806609444,
+        "x": 0.6157054040010213,
+        "y": 97.66021486894196,
+        "width": 97.36094447755734,
         "height": 9.323183573298376,
         "startColor": "#000000",
         "endColor": "#000000",
@@ -7374,61 +7412,130 @@
         "endAlpha": 0
       }
     },
-    "L1:house_10": {
+    "L1:image 91_001": {
       "rect": {
-        "x": 90.45763799547444,
-        "y": 167.9686672714111,
-        "width": 304.30324361567085,
-        "height": 204.07675473670008
+        "x": 253.75088909941098,
+        "y": 523.2969581351406,
+        "width": 645.1589463479007,
+        "height": 485.0092546987557
       },
-      "imageWidth": 488,
-      "imageHeight": 383,
+      "imageWidth": 1141,
+      "imageHeight": 1048,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
         "enabled": true,
-        "x": 7.901312485054078,
-        "y": 97.32594862946613,
-        "width": 86.16489925358108,
-        "height": 8.15329661814598,
+        "x": 5.087817870157849,
+        "y": 97.49308174920404,
+        "width": 90.59190656639893,
+        "height": 6.482010303779828,
         "startColor": "#000000",
         "endColor": "#000000",
         "startAlpha": 70,
         "endAlpha": 0
       }
     },
-    "L1:house_11": {
+    "L1:image 91_003": {
       "rect": {
-        "x": 74.71927386453187,
-        "y": 138.39524465030595,
-        "width": 329.03630966865984,
-        "height": 212.01116371741847
+        "x": 221.9067783070572,
+        "y": 464.48805097604975,
+        "width": 650.5143756399857,
+        "height": 483.7536369611348
       },
-      "imageWidth": 488,
-      "imageHeight": 363,
+      "imageWidth": 1093,
+      "imageHeight": 986,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
         "enabled": true,
-        "x": 4.405664013431746,
-        "y": 96.99169361074354,
-        "width": 91.81026300573636,
-        "height": 8.821806655591141,
+        "x": 4.2708549562292015,
+        "y": 97.49307052845077,
+        "width": 91.3075185843128,
+        "height": 6.649132202764488,
         "startColor": "#000000",
         "endColor": "#000000",
         "startAlpha": 70,
         "endAlpha": 0
       }
     },
-    "L1:house_12": {
+    "L1:image 91_004": {
       "rect": {
-        "x": 81.67457858481087,
-        "y": 163.89805503674594,
-        "width": 329.61587785975604,
-        "height": 204.47625175321556
+        "x": 199.87274153273117,
+        "y": 515.6900215125862,
+        "width": 713.9721965462065,
+        "height": 502.862874218872
       },
-      "imageWidth": 488,
-      "imageHeight": 380,
+      "imageWidth": 1110,
+      "imageHeight": 1049,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 2.41870844781295,
+        "y": 97.15882673048145,
+        "width": 94.84669175890329,
+        "height": 8.821795434837886,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:image 91_005": {
+      "rect": {
+        "x": 199.06909807529462,
+        "y": 560.2205290929317,
+        "width": 693.3027365855752,
+        "height": 482.82575316138974
+      },
+      "imageWidth": 1095,
+      "imageHeight": 1088,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 3.523666787974899,
+        "y": 97.66020364818868,
+        "width": 93.9490099426387,
+        "height": 6.816265322502402,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:image 91_006": {
+      "rect": {
+        "x": 211.02928719734652,
+        "y": 527.8093139850236,
+        "width": 689.7122752871518,
+        "height": 493.1847356776966
+      },
+      "imageWidth": 1108,
+      "imageHeight": 1080,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 2.1805828856655145,
+        "y": 98.16159178664918,
+        "width": 94.98722889586992,
+        "height": 7.31764224020965,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:image 91_007": {
+      "rect": {
+        "x": 209.01869517158698,
+        "y": 515.3048344646771,
+        "width": 712.9987985561928,
+        "height": 507.98628812273057
+      },
+      "imageWidth": 1107,
+      "imageHeight": 1067,
       "calibrated": true,
       "lights": [],
       "groundShadow": {
@@ -7437,75 +7544,6 @@
         "y": 100,
         "width": 80,
         "height": 13,
-        "startColor": "#000000",
-        "endColor": "#000000",
-        "startAlpha": 70,
-        "endAlpha": 0
-      }
-    },
-    "L1:house_13": {
-      "rect": {
-        "x": 82.02736745320371,
-        "y": 177.4785134340956,
-        "width": 319.08210235961104,
-        "height": 225.3496365904395
-      },
-      "imageWidth": 488,
-      "imageHeight": 418,
-      "calibrated": true,
-      "lights": [],
-      "groundShadow": {
-        "enabled": true,
-        "x": 6.421132928357759,
-        "y": 95.9889285545758,
-        "width": 86.15565405436593,
-        "height": 8.153285397392725,
-        "startColor": "#000000",
-        "endColor": "#000000",
-        "startAlpha": 70,
-        "endAlpha": 0
-      }
-    },
-    "L1:house_14": {
-      "rect": {
-        "x": 93.94956486923911,
-        "y": 180.60046789798116,
-        "width": 300.47321086715874,
-        "height": 218.1186771534019
-      },
-      "imageWidth": 488,
-      "imageHeight": 417,
-      "calibrated": true,
-      "lights": [],
-      "groundShadow": {
-        "enabled": true,
-        "x": 4.858755158871887,
-        "y": 96.82457171175888,
-        "width": 88.14029793963587,
-        "height": 7.986163498408065,
-        "startColor": "#000000",
-        "endColor": "#000000",
-        "startAlpha": 70,
-        "endAlpha": 0
-      }
-    },
-    "L1:house_15": {
-      "rect": {
-        "x": 88.64577846087943,
-        "y": 187.78746295799982,
-        "width": 325.8869166868522,
-        "height": 250.1189465552839
-      },
-      "imageWidth": 488,
-      "imageHeight": 453,
-      "calibrated": true,
-      "lights": [],
-      "groundShadow": {
-        "enabled": true,
-        "x": 1.6223704410541497,
-        "y": 97.15882673048147,
-        "width": 97.06555133858038,
-        "height": 6.482010303779828,
         "startColor": "#000000",
         "endColor": "#000000",
         "startAlpha": 70,
@@ -9867,6 +9905,351 @@
         "endAlpha": 0
       }
     },
+    "L1:house_01": {
+      "rect": {
+        "x": 90.44942444269063,
+        "y": 179.36384102287764,
+        "width": 313.0219666421116,
+        "height": 234.2261369724355
+      },
+      "imageWidth": 488,
+      "imageHeight": 433,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 4.80978556221219,
+        "y": 99.33148996255485,
+        "width": 90.3804388316946,
+        "height": 5.980622165319339,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_02": {
+      "rect": {
+        "x": 86.28212184952645,
+        "y": 177.2523317017887,
+        "width": 322.5118802423135,
+        "height": 223.68080156927692
+      },
+      "imageWidth": 488,
+      "imageHeight": 414,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 1.6347013128677297,
+        "y": 97.82733676792661,
+        "width": 96.58881297344011,
+        "height": 7.651908479685465,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_03": {
+      "rect": {
+        "x": 93.55077711731161,
+        "y": 190.99126844957473,
+        "width": 309.969459528536,
+        "height": 224.0972559431091
+      },
+      "imageWidth": 488,
+      "imageHeight": 430,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 7.349238271360806,
+        "y": 97.32595985021936,
+        "width": 85.89057942205622,
+        "height": 6.983387221487075,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_04": {
+      "rect": {
+        "x": 93.37189344871547,
+        "y": 170.1429335476604,
+        "width": 300.08656034577456,
+        "height": 218.49622933975846
+      },
+      "imageWidth": 488,
+      "imageHeight": 402,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 3.2539115757255743,
+        "y": 97.8273367679266,
+        "width": 92.39076531918569,
+        "height": 5.646367146596765,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_05": {
+      "rect": {
+        "x": 96.1587374010154,
+        "y": 174.34293212208996,
+        "width": 302.0394934514581,
+        "height": 213.10444587476982
+      },
+      "imageWidth": 488,
+      "imageHeight": 400,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 7.1232104570669055,
+        "y": 97.82734798867988,
+        "width": 87.94541523387674,
+        "height": 8.153262955886202,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_06": {
+      "rect": {
+        "x": 95.00558092010273,
+        "y": 159.26117865220365,
+        "width": 297.7374481559468,
+        "height": 195.2025184412163
+      },
+      "imageWidth": 488,
+      "imageHeight": 367,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 2.2073206679100377,
+        "y": 97.15882673048145,
+        "width": 94.83124691662131,
+        "height": 7.819030378670151,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_07": {
+      "rect": {
+        "x": 95.00558092010274,
+        "y": 163.8980161225752,
+        "width": 301.2150907875438,
+        "height": 203.8966251801981
+      },
+      "imageWidth": 488,
+      "imageHeight": 377,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 7.546847217727242,
+        "y": 96.82457171175888,
+        "width": 84.77719271645176,
+        "height": 12.498611861539512,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_08": {
+      "rect": {
+        "x": 85.15224067349288,
+        "y": 136.65642330250958,
+        "width": 328.4566831063087,
+        "height": 192.30444394738504
+      },
+      "imageWidth": 488,
+      "imageHeight": 336,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 3.9426107266394492,
+        "y": 96.2049418259889,
+        "width": 90.21441940769886,
+        "height": 8.687441263277295,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_09": {
+      "rect": {
+        "x": 71.22412790868947,
+        "y": 168.86474504809107,
+        "width": 345.96051068077765,
+        "height": 220.71142980817396
+      },
+      "imageWidth": 488,
+      "imageHeight": 399,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 2.8943228389779243,
+        "y": 97.66020364818868,
+        "width": 94.48465806609444,
+        "height": 9.323183573298376,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_10": {
+      "rect": {
+        "x": 90.45763799547444,
+        "y": 167.9686672714111,
+        "width": 304.30324361567085,
+        "height": 204.07675473670008
+      },
+      "imageWidth": 488,
+      "imageHeight": 383,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 7.901312485054078,
+        "y": 97.32594862946613,
+        "width": 86.16489925358108,
+        "height": 8.15329661814598,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_11": {
+      "rect": {
+        "x": 74.71927386453187,
+        "y": 138.39524465030595,
+        "width": 329.03630966865984,
+        "height": 212.01116371741847
+      },
+      "imageWidth": 488,
+      "imageHeight": 363,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 4.405664013431746,
+        "y": 96.99169361074354,
+        "width": 91.81026300573636,
+        "height": 8.821806655591141,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_12": {
+      "rect": {
+        "x": 81.67457858481087,
+        "y": 163.89805503674594,
+        "width": 329.61587785975604,
+        "height": 204.47625175321556
+      },
+      "imageWidth": 488,
+      "imageHeight": 380,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": false,
+        "x": 10,
+        "y": 100,
+        "width": 80,
+        "height": 13,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_13": {
+      "rect": {
+        "x": 82.02736745320371,
+        "y": 177.4785134340956,
+        "width": 319.08210235961104,
+        "height": 225.3496365904395
+      },
+      "imageWidth": 488,
+      "imageHeight": 418,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 6.421132928357759,
+        "y": 95.9889285545758,
+        "width": 86.15565405436593,
+        "height": 8.153285397392725,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_14": {
+      "rect": {
+        "x": 93.94956486923911,
+        "y": 180.60046789798116,
+        "width": 300.47321086715874,
+        "height": 218.1186771534019
+      },
+      "imageWidth": 488,
+      "imageHeight": 417,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 4.858755158871887,
+        "y": 96.82457171175888,
+        "width": 88.14029793963587,
+        "height": 7.986163498408065,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
+    "L1:house_15": {
+      "rect": {
+        "x": 88.64577846087943,
+        "y": 187.78746295799982,
+        "width": 325.8869166868522,
+        "height": 250.1189465552839
+      },
+      "imageWidth": 488,
+      "imageHeight": 453,
+      "calibrated": true,
+      "lights": [],
+      "groundShadow": {
+        "enabled": true,
+        "x": 1.6223704410541497,
+        "y": 97.15882673048147,
+        "width": 97.06555133858038,
+        "height": 6.482010303779828,
+        "startColor": "#000000",
+        "endColor": "#000000",
+        "startAlpha": 70,
+        "endAlpha": 0
+      }
+    },
     "house_01": {
       "rect": {
         "x": 90.44942444269063,
@@ -10725,7 +11108,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-27T11:21:38.248Z",
+  "updatedAt": "2026-11-27T12:10:58.910Z",
   "vehicleVisualHeights": {
     "Vehicles/Cars/1.xe": 61,
     "Vehicles/Cars/3.xe": 69,
@@ -11311,6 +11694,90 @@
       "y": 0.4437635413622348,
       "w": 0.8687531487684355,
       "h": 0.5462364586377653
+    },
+    "House/L1:image 89_001": {
+      "enabled": false,
+      "x": 0.061740993122043675,
+      "y": 0.47267686297935063,
+      "w": 0.8742427211646768,
+      "h": 0.5173231370206494
+    },
+    "House/L1:image 89_002": {
+      "enabled": false,
+      "x": 0.039106129488602134,
+      "y": 0.2630547150696133,
+      "w": 0.9438970831650704,
+      "h": 0.7269452849303867
+    },
+    "House/L1:image 89_003": {
+      "enabled": false,
+      "x": 0.07917749208205385,
+      "y": 0.4534013152346067,
+      "w": 0.857112690485602,
+      "h": 0.5365986847653933
+    },
+    "House/L1:image 89_011": {
+      "enabled": false,
+      "x": 0.056940563997284255,
+      "y": 0.44376354136223484,
+      "w": 0.8971884384786759,
+      "h": 0.5462364586377652
+    },
+    "House/L1:image 89_012": {
+      "enabled": false,
+      "x": 0.07471166354351949,
+      "y": 0.46785805692682864,
+      "w": 0.8851320185310998,
+      "h": 0.5221419430731713
+    },
+    "House/L1:image 89_013": {
+      "enabled": false,
+      "x": 0.024024102295923,
+      "y": 0.3618420590287535,
+      "w": 0.972244904251643,
+      "h": 0.6281579409712466
+    },
+    "House/L1:image 91_007": {
+      "enabled": false,
+      "x": 0.0324620027425407,
+      "y": 0.37388943813654646,
+      "w": 0.9443653832722265,
+      "h": 0.6161105618634535
+    },
+    "House/L1:image 91_006": {
+      "enabled": false,
+      "x": 0.1793187517618998,
+      "y": 0.49195265337508653,
+      "w": 0.6460596556041249,
+      "h": 0.4691338632404697
+    },
+    "House/L1:image 91_005": {
+      "enabled": false,
+      "x": 0.06057426548344405,
+      "y": 0.3955744293493832,
+      "w": 0.8956095268836134,
+      "h": 0.5944255706506167
+    },
+    "House/L1:image 91_004": {
+      "enabled": false,
+      "x": 0.17553975257281046,
+      "y": 0.5136374828205953,
+      "w": 0.6580285676680437,
+      "h": 0.4643153807226038
+    },
+    "House/L1:image 91_003": {
+      "enabled": false,
+      "x": 0.20389979460365537,
+      "y": 0.4606295647552217,
+      "w": 0.6182826397371689,
+      "h": 0.5052760005638484
+    },
+    "House/L1:image 91_001": {
+      "enabled": false,
+      "x": 0.05697054679380194,
+      "y": 0.4268973562019201,
+      "w": 0.8749937341899724,
+      "h": 0.56310264379808
     }
   },
   "fixedInteriorIndustryCount": 35,
@@ -11322,7 +11789,7 @@
       }
     },
     "selectedCharacterId": "main",
-    "zoom": 2.236077667819966
+    "zoom": 5
   },
   "simulation": {
     "headlights": {
@@ -11434,8 +11901,8 @@
     },
     "dayNight": {
       "enabled": true,
-      "minute": 540,
-      "speed": 1
+      "minute": 953,
+      "speed": 360
     }
   }
 }

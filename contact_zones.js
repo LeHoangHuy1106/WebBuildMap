@@ -1,6 +1,6 @@
 'use strict';
 // v51: Sprite-local rectangular contact zones, independent of Sort Y and graphics.
-// A zone is inactive until enabled by the user. No PNGs or existing settings are moved.
+// Houses block at their base by default. Other sprites opt in to contact zones.
 const WM51_ZONE_KEY='contactZones';
 const wm51Clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function wm51NormZone(raw){
@@ -9,7 +9,7 @@ function wm51NormZone(raw){
 }
 function wm51DefaultZone(kind,dir){
  if(kind==='vehicle')return wm51NormZone({enabled:false,x:.14,y:dir==='right'?.65:.58,w:.72,h:.31});
- if(kind==='house')return wm51NormZone({enabled:false,x:.13,y:.81,w:.74,h:.18});
+ if(kind==='house')return wm51NormZone({enabled:true,x:.13,y:.81,w:.74,h:.18});
  return wm51NormZone({enabled:false,x:.16,y:.78,w:.68,h:.2});
 }
 function wm51Storage(){return typeof WM29!=='undefined'?(WM29.asset?.[WM51_ZONE_KEY]||{}):{};}
@@ -41,10 +41,10 @@ function wm51StaticObstacles(){
   const wx=(item.tileX+.5)*TS+item.x,wy=(item.tileY+.5)*TS+item.y;
   out.push(wm51Prepared({kind:'deco',wx,wy,w:item.width,h:item.height,angle:(Number(item.rotation)||0)*Math.PI/180,zone:config}));
  }
- for(const building of constructionObjects.values()){
+ for(const building of renderedConstructionBuildings()){
   const h=getHouse(building.houseId,building.level)||getHouse(building.houseId);
   if(!h)continue;
-  const config=wm51GetZone(wm51HouseKey(h.id));
+  const config=wm51GetZone(wm51HouseKey(h.id))??wm51DefaultZone('house');
   if(!config?.enabled)continue;
   const pos=constructionPlacement(building);
   if(pos)out.push(wm51Prepared({kind:'house',wx:pos.left+pos.width/2,wy:pos.top+pos.height,w:pos.width,h:pos.height,angle:0,zone:config}));
@@ -98,7 +98,7 @@ function wm51LineFree(a,b,obstacles,step=9,r=6){
 }
 function wm51HasZones(){
  const cfg=wm51Storage();
- return Object.values(cfg).some(z=>z&&z.enabled===true);
+ return wm51Obstacles(false).length>0||Object.entries(cfg).some(([key,z])=>key.startsWith('Vehicles/')&&z?.enabled===true);
 }
 function wm51FindRoute(start,dest,obstacles=null){
  const obs=obstacles||wm51Obstacles();

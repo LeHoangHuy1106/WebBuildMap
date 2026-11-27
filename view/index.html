@@ -37,11 +37,12 @@
  display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;
 }
 .wm54-play-actions{
- display:flex;align-items:center;gap:4px;padding:5px;border:1px solid #f5e3ae88;
+ display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:5px;border:1px solid #f5e3ae88;
  border-radius:9px;background:#172436e8;color:#fff4d8;box-shadow:0 3px 14px #0006;
 }
 .wm54-play-actions button{min-width:34px;min-height:34px;padding:4px 7px;border:0;border-radius:5px;background:#ffffff12;color:inherit}
 .wm54-play-actions button:hover{background:#ffffff2a}
+#hideSimulationHouses[hidden]{display:none}
 .wm54-play-actions output{min-width:52px;font:600 12px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
 .wm54-play-controls-status{max-width:230px;padding:6px 9px;border-radius:6px;background:#172436;color:#fff4d8;font-size:12px}
 .wm54-play-message{
@@ -70,7 +71,7 @@
 #viewport:fullscreen .zoomctl{bottom:18px;right:20px;z-index:15}
 #viewport:fullscreen .sun-handle{z-index:7}
 .sim-fullscreen-hud{display:none;position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(17,31,50,.93);color:#f4f7fc;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 13px;box-shadow:0 7px 30px #07142455;gap:10px;align-items:center;max-width:calc(100% - 32px);user-select:none;font-size:12px}
-#viewport:fullscreen .sim-fullscreen-hud{display:flex}
+#viewport:fullscreen .sim-fullscreen-hud{display:flex;flex-wrap:wrap;justify-content:center}
 .sim-fullscreen-hud label{white-space:nowrap;display:flex;align-items:center;gap:5px;font-weight:750}
 .sim-fullscreen-hud input[type=checkbox]{accent-color:#e5b77f;width:15px;height:15px}
 .sim-fullscreen-hud input[type=range]{width:min(150px,16vw);accent-color:#e5b77f;cursor:pointer}
@@ -490,6 +491,8 @@ body.wm35-server .wm35-manual-folder{display:none}
   <div class="wm30-context-spacer"></div>
   <div class="wm30-active-hint"><span class="wm30-status-dot"></span> Editor</div>
   <button class="btn" id="publicFullscreenBtn" type="button" title="Mở xem toàn màn hình">⛶ Toàn màn hình</button>
+  <button class="btn" id="editorScatterHouses" type="button">Rải nhà mô phỏng</button>
+  <button class="btn" id="hideSimulationHouses" type="button" hidden>Ẩn nhà thử</button>
   <button class="btn wm30-sim-button" id="gameSimToggle" type="button" title="Chọn nhân vật và thử đi bộ trong game">🎮 Mô phỏng Game</button>
   <button class="btn wm30-sim-button" id="simToggle" type="button" title="Bật/tắt mô phỏng giao thông">▶ Mô phỏng xe</button>
  </div>
@@ -510,7 +513,7 @@ body.wm35-server .wm35-manual-folder{display:none}
 </div></aside>
 <section class="workspace">
 <div class="toolsbar"><div class="toolgroup"><button class="toolbtn active" data-tool="paint" title="B: tô ô">✎ Vẽ <small>(B)</small></button><button class="toolbtn" data-tool="line" title="L: vẽ một đường thẳng liên tục">╱ Kẻ đường</button><button class="toolbtn" data-tool="erase" title="E: xóa ô">⌫ Xóa</button><button class="toolbtn" data-tool="pick" title="I: chọn sprite từ ô đang có">◉ Hút mẫu</button><button class="toolbtn" data-tool="decorate" title="D: mở Trang trí cho bất kỳ ô đã đặt">🌳 Trang trí</button><button class="toolbtn" data-tool="pan" title="H hoặc Space: kéo bản đồ">✥ Di chuyển</button></div><div class="toolgroup"><button class="toolbtn" id="rotateBtn" title="R: xoay sprite đang chọn">↻ Xoay 90°</button><button class="toolbtn" id="undoBtn" title="Ctrl+Z">↶</button><button class="toolbtn" id="redoBtn" title="Ctrl+Y">↷</button><button class="toolbtn" id="gridBtn" title="G: bật/tắt lưới">▦ Lưới</button><button class="toolbtn" id="sharpBtn" title="Chọn kiểu lọc ảnh">◈ Smooth</button><button class="toolbtn" id="renderQualityBtn" type="button" title="Chất lượng Canvas; đổi Eco / Auto / Ultra">◉ HQ Auto</button></div></div>
-<div class="viewport" id="viewport"><canvas id="mapCanvas"></canvas><div id="sunHandle" class="sun-handle" tabindex="0" role="slider" aria-label="Kéo mặt trời để đổi hướng bóng" title="Kéo mặt trời để đổi hướng bóng, có thể dùng phím mũi tên">☀️</div><div id="simFullscreenHud" class="sim-fullscreen-hud" aria-label="Điều khiển mô phỏng toàn màn hình"><strong id="hudClock">☀ 08:00</strong><label><input type="checkbox" id="hudDayNightEnable"/> Ngày/đêm</label><input id="hudTime" type="range" min="0" max="1439" step="1" value="480" title="Kéo chọn thời gian trong ngày"/><select id="hudTimeSpeed" aria-label="Tốc độ thời gian"><option value="1" selected>×1</option><option value="60">×60</option><option value="360">×360</option><option value="1440">×1440</option></select><span class="hud-hint">Kéo map · Cuộn để zoom</span><button type="button" id="hudPause">⏸ Tạm dừng</button><button type="button" id="hudPlayGame">🎮 Chơi Game</button><button type="button" id="hudExit">✕ Thoát toàn màn hình</button></div><div id="mapWarning" class="map-warning" hidden>⚠ Kết nối sai <b id="mapWarnCount">0</b> ô · Sửa các ô đỏ trước khi mô phỏng</div><div class="axislabel" id="axisLabel">Lưới vô hạn · 120 × 120 px · (0, 0)</div><div class="canvas-help"><b>HƯỚNG DẪN NHANH</b><div>Chọn tile rồi <kbd>click</kbd> hoặc <kbd>kéo chuột</kbd> để vẽ.</div><div><kbd>Chuột phải</kbd> xóa · <kbd>Space + kéo</kbd> di chuyển · <kbd>Con lăn</kbd> zoom.</div><div><kbd>Kéo ô đường hoặc sông thẳng</kbd> để tự nối · <kbd>Shift + kéo</kbd> tô chữ nhật.</div><div>Click ô công trình để chọn Trang trí/Thiết lập; công cụ 🌳 Trang trí dùng cho mọi ô; <kbd>R</kbd> xoay · <kbd>Ctrl+Z</kbd> hoàn tác.</div></div><div class="zoomctl"><button id="zoomOut" title="Thu nhỏ">−</button><label id="zoomLabel">100%</label><button id="zoomIn" title="Phóng to">+</button><button id="fitBtn" title="Canh vừa map" style="font-size:12px">⌗</button></div><div id="gameHud" class="game-hud" hidden><div class="game-hud-header"><b>🎮 GAME SIMULATION</b><button type="button" id="gameExit" class="game-hud-exit">✕ Thoát</button></div><div class="game-hud-row"><span id="gamePosInfo">X: 0 • Y: 0</span><span id="gameMotionInfo">Idle</span></div><div class="game-hud-row"><button id="gamePause" type="button">⏸ Tạm dừng</button><button id="gameSimControls" type="button">⚙ Điều khiển mô phỏng</button><button id="gameCancelMove" type="button">◎ Dừng tại đây</button></div><div class="game-hud-row"><label>Camera zoom <input type="range" id="gameZoom" min="35" max="500" value="100" step="5"/></label><output id="gameZoomLabel">100%</output></div><div class="game-hud-row"><label>Chiều cao Main <input type="range" id="gameLiveHeight" min="18" max="90" value="38" step="2"/></label><output id="gameLiveHeightLabel">38 px</output></div><small>Click điểm đến để đi bộ · Main luôn ở chính giữa.</small></div><div class="toast" id="toast"></div></div>
+<div class="viewport" id="viewport"><canvas id="mapCanvas"></canvas><div id="sunHandle" class="sun-handle" tabindex="0" role="slider" aria-label="Kéo mặt trời để đổi hướng bóng" title="Kéo mặt trời để đổi hướng bóng, có thể dùng phím mũi tên">☀️</div><div id="simFullscreenHud" class="sim-fullscreen-hud" aria-label="Điều khiển mô phỏng toàn màn hình"><strong id="hudClock">☀ 08:00</strong><label><input type="checkbox" id="hudDayNightEnable"/> Ngày/đêm</label><input id="hudTime" type="range" min="0" max="1439" step="1" value="480" title="Kéo chọn thời gian trong ngày"/><select id="hudTimeSpeed" aria-label="Tốc độ thời gian"><option value="1" selected>×1</option><option value="60">×60</option><option value="360">×360</option><option value="1440">×1440</option></select><span class="hud-hint">Kéo map · Cuộn để zoom</span><button type="button" id="hudPause">⏸ Tạm dừng</button><button type="button" id="hudScatterHouses" title="Phủ các lô xây dựng trống bằng mẫu nhà của level đang xem">Rải nhà</button><button type="button" id="hudPlayGame">🎮 Chơi Game</button><button type="button" id="hudExit">✕ Thoát toàn màn hình</button></div><div id="mapWarning" class="map-warning" hidden>⚠ Kết nối sai <b id="mapWarnCount">0</b> ô · Sửa các ô đỏ trước khi mô phỏng</div><div class="axislabel" id="axisLabel">Lưới vô hạn · 120 × 120 px · (0, 0)</div><div class="canvas-help"><b>HƯỚNG DẪN NHANH</b><div>Chọn tile rồi <kbd>click</kbd> hoặc <kbd>kéo chuột</kbd> để vẽ.</div><div><kbd>Chuột phải</kbd> xóa · <kbd>Space + kéo</kbd> di chuyển · <kbd>Con lăn</kbd> zoom.</div><div><kbd>Kéo ô đường hoặc sông thẳng</kbd> để tự nối · <kbd>Shift + kéo</kbd> tô chữ nhật.</div><div>Click ô công trình để chọn Trang trí/Thiết lập; công cụ 🌳 Trang trí dùng cho mọi ô; <kbd>R</kbd> xoay · <kbd>Ctrl+Z</kbd> hoàn tác.</div></div><div class="zoomctl"><button id="zoomOut" title="Thu nhỏ">−</button><label id="zoomLabel">100%</label><button id="zoomIn" title="Phóng to">+</button><button id="fitBtn" title="Canh vừa map" style="font-size:12px">⌗</button></div><div id="gameHud" class="game-hud" hidden><div class="game-hud-header"><b>🎮 GAME SIMULATION</b><button type="button" id="gameExit" class="game-hud-exit">✕ Thoát</button></div><div class="game-hud-row"><span id="gamePosInfo">X: 0 • Y: 0</span><span id="gameMotionInfo">Idle</span></div><div class="game-hud-row"><button id="gamePause" type="button">⏸ Tạm dừng</button><button id="gameSimControls" type="button">⚙ Điều khiển mô phỏng</button><button id="gameCancelMove" type="button">◎ Dừng tại đây</button></div><div class="game-hud-row"><label>Camera zoom <input type="range" id="gameZoom" min="35" max="500" value="100" step="5"/></label><output id="gameZoomLabel">100%</output></div><div class="game-hud-row"><label>Chiều cao Main <input type="range" id="gameLiveHeight" min="18" max="90" value="38" step="2"/></label><output id="gameLiveHeightLabel">38 px</output></div><small>Click điểm đến để đi bộ · Main luôn ở chính giữa.</small></div><div class="toast" id="toast"></div></div>
 <div class="status"><span id="coordText">Tọa độ ô: (0, 0)</span><span id="statusCount">0 ô đã đặt</span><span id="saveStatus">Chưa có dữ liệu</span></div>
 </section>
 <aside class="inspector"><div class="map-edit-inspector"><div class="ins-head"><span class="eyebrow">INSPECTOR</span><h2>Chi tiết bản đồ</h2><p>Cấp 4 dùng bộ ảnh gốc do mày cung cấp. Những cấp khác có thể thêm vào sau mà không cần đổi cấu trúc JSON.</p></div>
@@ -522,6 +525,7 @@ body.wm35-server .wm35-manual-folder{display:none}
 <div class="sim-panel">
   <div class="settings-hero"><div class="eyebrow">SIMULATION SETTINGS</div><h2>⚙️ Điều khiển mô phỏng</h2><p>Chọn từng hạng mục để điều chỉnh. Bấm vào tiêu đề để thu gọn.</p><div class="setting-chips"><span>🚶 Người đi bộ</span><span>🚥 Giao thông</span><span>🌗 Thời gian</span><span>🌧️ Thời tiết</span></div></div>
   <div class="setting-stack">
+    <button id="simScatterHouses" type="button" class="sim-action" title="Phủ các lô xây dựng trống bằng mẫu nhà của level đang xem">Rải nhà mô phỏng</button>
     <details class="setting-group" open id="panelVehicles"><summary>🛵 Xe & làn đường <small>4 dải / 2 chiều, xe máy xen làn ô tô</small></summary><div class="setting-body">
       <div class="sim-field"><label for="simCount">Số xe máy tối đa <output id="simCountNum">24</output></label><input id="simCount" type="range" min="0" max="300" value="24" step="1"/></div>
       <div class="sim-field"><label for="simCarCount">Số ô tô 4 bánh tối đa <output id="simCarCountNum">12</output></label><input id="simCarCount" type="range" min="0" max="200" value="12" step="1"/></div>
@@ -732,6 +736,8 @@ function roadSpriteURL(row){
  const path=row.path;
  if(/^Asset\/Sprites\/Roads\/Level_3\/(?:20[6-9]|210)\.png$/i.test(path))return path+'?art=roads-l3-green-bank-v6';
  if(/^Asset\/Sprites\/Roads\/Level_3\/(?:20[0-5]|21[1-3])\.png$/i.test(path))return path+'?art=roads-level3-full-v5';
+ if(/^Asset\/Sprites\/Roads\/Level_1\/00[0-4]\.png$/i.test(path))return path+'?art=l1-dirt-detail-v7';
+ if(/^Asset\/Sprites\/Roads\/Level_1\/(?:005|013)\.png$/i.test(path))return path+'?art=l1-muddy-sidewalk-v8';
  if(/^Asset\/Sprites\/Roads\/(?:Level_1\/0|Level_2\/1)(?:0[0-9]|1[0-3])\.png$/i.test(path))return path+'?art=roads-level12-full-v6';
  return path;
 }
@@ -790,7 +796,8 @@ function drawTerrainTile(tile,x,y){
   drawTile({code:waterCode,rotation:0},x,y);
  }
  const grass=tile.code==='316'?agriculturalGrassFrame(x,y,simMode&&simPaused,simMode?null:requestDraw):null;
- drawTile(tile,x,y,1,grass);
+ const previewHouse=tile.landType===1&&typeof simulationHouseAt==='function'&&simulationHouseAt(key(x,y));
+ drawTile(previewHouse?{...tile,landType:0}:tile,x,y,1,grass);
 }
 function drawTile(tile,x,y,alpha=1,grass=null){
  const start=toScreen(x*TS,y*TS),end=toScreen((x+1)*TS,(y+1)*TS);
@@ -1873,7 +1880,7 @@ function updateSimUI(){
  $('roadCharacterScale').value=simConfig.roadCharacterScale;$('roadCharacterScaleNum').textContent=simConfig.roadCharacterScale+'%';
  $('simShadows').checked=simConfig.shadows;$('simNetwork').checked=simShowNetwork;updateTrafficUI();updateSimStats();
 }
-function toggleSimulation(to){if(window.WM45_VIEW&&!to&&!window.wm46Game?.switching)return;if(to===simMode)return;if(to){rebuildValidation();if(invalidCells.size&&!window.WM54_PLAY_ONLY){const a=[...invalidCells.entries()].slice(0,5).map(([pos,msg])=>pos+': '+msg).join('\n');alert('Bản đồ còn '+invalidCells.size+' ô lỗi (đánh dấu đỏ). Hãy sửa trước khi mô phỏng.\n\n'+a);focusFirstInvalid();return;}savedEditorTool=tool;savedGrid=showGrid;simMode=true;simPaused=false;simLast=0;trafficClock=0;document.body.classList.add('simulation-active');$('simToggle').textContent='■ Thoát mô phỏng';$('simToggle').classList.add('sim-on');$('simPause').textContent='⏸ Tạm dừng';setTool('pan');showGrid=false;populateBikes(true);populatePedestrians(true);updateSimUI();document.querySelector('.inspector').scrollTop=0;notify('Đang mô phỏng xe chạy • kéo map và zoom để quan sát');simFrame=requestAnimationFrame(loopSimulation)}else{if(document.fullscreenElement===viewport&&!window.wm46Game?.switching)document.exitFullscreen().catch(()=>{});simMode=false;cancelAnimationFrame(simFrame);document.body.classList.remove('simulation-active');$('simToggle').textContent='▶ Mô phỏng xe';$('simToggle').classList.remove('sim-on');showGrid=savedGrid;setTool(savedEditorTool);simBikes=[];simPedestrians=[];requestDraw();notify('Đã trở về chế độ chỉnh sửa bản đồ')} }
+function toggleSimulation(to){if(window.WM45_VIEW&&!to&&!window.wm46Game?.switching)return;if(to===simMode)return;if(to){rebuildValidation();if(invalidCells.size&&!window.WM54_PLAY_ONLY){const a=[...invalidCells.entries()].slice(0,5).map(([pos,msg])=>pos+': '+msg).join('\n');alert('Bản đồ còn '+invalidCells.size+' ô lỗi (đánh dấu đỏ). Hãy sửa trước khi mô phỏng.\n\n'+a);focusFirstInvalid();return;}savedEditorTool=tool;savedGrid=showGrid;simMode=true;simPaused=false;simLast=0;trafficClock=0;document.body.classList.add('simulation-active');$('simToggle').textContent='■ Thoát mô phỏng';$('simToggle').classList.add('sim-on');$('simPause').textContent='⏸ Tạm dừng';setTool('pan');showGrid=false;populateBikes(true);populatePedestrians(true);updateSimUI();document.querySelector('.inspector').scrollTop=0;notify('Đang mô phỏng xe chạy • kéo map và zoom để quan sát');simFrame=requestAnimationFrame(loopSimulation)}else{if(document.fullscreenElement===viewport&&!window.wm46Game?.switching)document.exitFullscreen().catch(()=>{});simMode=false;if(typeof clearSimulationHouses==='function')clearSimulationHouses();cancelAnimationFrame(simFrame);document.body.classList.remove('simulation-active');$('simToggle').textContent='▶ Mô phỏng xe';$('simToggle').classList.remove('sim-on');showGrid=savedGrid;setTool(savedEditorTool);simBikes=[];simPedestrians=[];requestDraw();notify('Đã trở về chế độ chỉnh sửa bản đồ')} }
 $('simToggle').onclick=()=>toggleSimulation(!simMode);
 
 function readSimControls(){
@@ -2560,7 +2567,7 @@ $('resetPedestrians').onclick=()=>{readPedestrianControls();populatePedestrians(
 
 installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI();updateShadowUI();syncDayNightUI(true);
 </script>
-<script src="construction_extension.js?ground=2"></script>
+<script src="construction_extension.js?ground=5"></script>
 <script src="deco_editor.js"></script>
 <script src="asset_settings.js"></script>
 <script src="deco_lights.js"></script>
@@ -2744,6 +2751,13 @@ function addGameplayViewControls(){
   button('+','Phóng to',()=>wm46SetZoom(zoom*1.25),'wm54PlayZoomIn'),
   fullscreen
  );
+ const scatter=$('editorScatterHouses'),hide=$('hideSimulationHouses');
+ scatter.onclick=()=>scatterSimulationHouses(message=>{
+  note.textContent=message;
+  note.hidden=false;
+ });
+ hide.onclick=()=>{clearSimulationHouses();note.hidden=true;requestDraw()};
+ buttons.append(scatter,hide);
  panel.append(buttons,note);
  viewport.append(panel);
  wm46SetZoom(zoom);
