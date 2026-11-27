@@ -11108,7 +11108,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-27T12:34:59.697Z",
+  "updatedAt": "2026-11-27T12:56:55.365Z",
   "vehicleVisualHeights": {
     "Vehicles/Cars/1.xe": 61,
     "Vehicles/Cars/3.xe": 69,
@@ -11804,7 +11804,7 @@
       "yellow": 3
     },
     "weather": {
-      "mode": "clear",
+      "mode": "rain",
       "intensity": 60,
       "wind": 0
     },
@@ -11901,7 +11901,7 @@
     },
     "dayNight": {
       "enabled": true,
-      "minute": 908,
+      "minute": 724,
       "speed": 360
     }
   }

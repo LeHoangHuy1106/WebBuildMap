@@ -32,10 +32,19 @@ function supplementalTileArtCode(code, level) {
 const grassTileSize = 120;
 const grassSoilBorder = 4;
 const grassFrameCount = 18;
-const grassMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const terrainMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const grassFrames = [];
 let grassLastStep = 0;
-let grassRedrawTimer = 0;
+let terrainRedrawTimer = 0;
+
+function queueTerrainAnimation(redraw) {
+  if (redraw && !terrainRedrawTimer) {
+    terrainRedrawTimer = setTimeout(() => {
+      terrainRedrawTimer = 0;
+      redraw();
+    }, 65);
+  }
+}
 
 function makeGrassPainter() {
   let seed = 31657;
@@ -124,16 +133,157 @@ function grassFrameAt(step) {
 }
 
 function agriculturalGrassFrame(x, y, paused, redraw) {
-  if (grassMotion.matches) return grassFrameAt(0);
+  if (terrainMotion.matches) return grassFrameAt(0);
   if (!paused) grassLastStep = Math.floor(performance.now() / 70);
-  if (redraw && !grassRedrawTimer) {
-    grassRedrawTimer = setTimeout(() => {
-      grassRedrawTimer = 0;
-      redraw();
-    }, 70);
-  }
+  queueTerrainAnimation(redraw);
   const phase = ((grassLastStep + x * 3 + y * 5) % grassFrameCount + grassFrameCount) % grassFrameCount;
   return grassFrameAt(phase);
+}
+
+const riverCurrentRoutes = {
+  6: [[[60, 120], [0, 60]]],
+  7: [[[60, 0], [60, 120]], [[0, 60], [60, 120]]],
+  8: [[[0, 60], [120, 60]]],
+  9: [[[60, 0], [60, 120]]],
+  10: [[[0, 60], [120, 60]], [[60, 0], [60, 120]]],
+};
+let riverCurrentTime = 0;
+let riverCurrentTick = 0;
+
+function drawRiverCurrent(g, width, height, code, x, y, paused, redraw) {
+  const routes = riverCurrentRoutes[Number(code) % 100];
+  if (!routes || width < 12 || height < 12 || terrainMotion.matches) return;
+  queueTerrainAnimation(redraw);
+  const now = performance.now();
+  if (!paused && riverCurrentTick) riverCurrentTime += Math.min(100, now - riverCurrentTick) / 1000;
+  riverCurrentTick = now;
+  const phase = ((x * 11 + y * 7) % 23 + 23) % 23 / 23;
+  const lines = width < 45 ? 4 : 7;
+  g.save();
+  g.scale(width / 120, height / 120);
+  g.beginPath();
+  g.rect(0, 0, 120, 120);
+  g.clip();
+  g.lineCap = 'round';
+  for (const [[sx, sy], [ex, ey]] of routes) {
+    for (let i = 0; i < lines; i++) {
+      const t = (riverCurrentTime * (.12 + i % 3 * .014) + phase + i / lines) % 1;
+      const u = 1 - t;
+      const dx = u * (60 - sx) + t * (ex - 60), dy = u * (60 - sy) + t * (ey - 60);
+      const length = Math.hypot(dx, dy);
+      const ux = dx / length, uy = dy / length;
+      const offset = (i / (lines - 1) - .5) * 80 + 2.2 * Math.sin(i + t * 6.28);
+      const px = u * u * sx + 120 * u * t + t * t * ex - uy * offset;
+      const py = u * u * sy + 120 * u * t + t * t * ey + ux * offset;
+      const half = 3.6 + (i % 4) * 1.3;
+      const fade = Math.min(1, t * 16, u * 16);
+      g.strokeStyle = 'rgba(202,239,245,' + (.3 * fade) + ')';
+      g.lineWidth = .75 + (i % 3) * .16;
+      g.beginPath();
+      g.moveTo(px - ux * half, py - uy * half);
+      g.quadraticCurveTo(px - uy * 1.8, py + ux * 1.8, px + ux * half, py + uy * half);
+      g.stroke();
+    }
+  }
+  g.restore();
+}
+
+const rainImpacts = [];
+const rainBridgeMasks = new WeakMap();
+
+function rainRiverWaterAt(ports, x, y, size) {
+  const bank = size * .1;
+  return (y >= bank || ports.includes(0)) &&
+    (x <= size - bank || ports.includes(1)) &&
+    (y <= size - bank || ports.includes(2)) &&
+    (x >= bank || ports.includes(3));
+}
+
+function rainBridgeDeckAt(image, x, y, size, rotation) {
+  if (!image?.naturalWidth) return false;
+  let mask = rainBridgeMasks.get(image);
+  if (!mask) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 60;
+    const g = canvas.getContext('2d', {willReadFrequently: true});
+    g.drawImage(image, 0, 0, 60, 60);
+    mask = g.getImageData(0, 0, 60, 60).data;
+    rainBridgeMasks.set(image, mask);
+  }
+  const col = Math.min(59, Math.floor(x / size * 60));
+  const row = Math.min(59, Math.floor(y / size * 60));
+  let sx = col, sy = row;
+  if (rotation === 90) { sx = row; sy = 59 - col; }
+  if (rotation === 180) { sx = 59 - col; sy = 59 - row; }
+  if (rotation === 270) { sx = 59 - row; sy = col; }
+  return mask[(sy * 60 + sx) * 4 + 3] >= 150;
+}
+
+function recordRainImpact(screenX, screenY, bridgeImage, random) {
+  if (terrainMotion.matches || screenX < 0 || screenX > vw || screenY < 0 || screenY > vh) return;
+  const x = cam.x + (screenX - vw / 2) / zoom;
+  const y = cam.y + (screenY - vh / 2) / zoom;
+  const col = Math.floor(x / TS), row = Math.floor(y / TS);
+  const tile = map.get(key(col, row));
+  if (!tile) return;
+  const lx = x - col * TS, ly = y - row * TS;
+  let kind;
+  if (isBridge(tile)) {
+    const image = bridgeImage(tile);
+    if (!image?.naturalWidth) return;
+    if (rainBridgeDeckAt(image, lx, ly, TS, safeRotation(tile.rotation))) kind = 'road';
+    else {
+      const water = baseDirs(tile).includes(0) ? [1, 3] : [0, 2];
+      if (rainRiverWaterAt(water, lx, ly, TS)) kind = 'bridgeWater';
+    }
+  } else if (isRiver(tile)) {
+    if (rainRiverWaterAt(baseDirs(tile), lx, ly, TS)) kind = 'water';
+  } else if (tileGroup(tile) === 'road') kind = 'road';
+  if (!kind) return;
+  if (rainImpacts.length >= 96) rainImpacts.shift();
+  rainImpacts.push({x, y, kind, age: 0, phase: random()});
+}
+
+function advanceRainImpacts(dt) {
+  for (let i = rainImpacts.length - 1; i >= 0; i--) {
+    const impact = rainImpacts[i];
+    impact.age += dt;
+    if (impact.age >= (impact.kind === 'road' ? .23 : .60)) rainImpacts.splice(i, 1);
+  }
+}
+
+function drawRainImpacts(g) {
+  g.save();
+  g.strokeStyle = '#d1edff';
+  g.lineWidth = Math.max(.65, zoom * .26);
+  g.lineCap = 'round';
+  for (const impact of rainImpacts) {
+    const p = toScreen(impact.x, impact.y);
+    if (impact.kind === 'road') {
+      const t = impact.age / .23;
+      g.globalAlpha = .68 * (1 - t);
+      g.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const dir = (i - 1.5 + .32 * impact.phase) * 1.8;
+        const spread = zoom * dir * (.38 + 2.3 * t);
+        const rise = zoom * ((1 - t) * t * 9 + .23);
+        g.moveTo(p.x + spread * .48, p.y - rise * .4);
+        g.lineTo(p.x + spread, p.y - rise);
+      }
+      g.stroke();
+      continue;
+    }
+    const size = (impact.kind === 'bridgeWater' ? .56 : 1) * (.8 + .45 * impact.phase);
+    for (let i = 0; i < 3; i++) {
+      const t = (impact.age - i * .065) / .47;
+      if (t < 0 || t >= 1) continue;
+      g.globalAlpha = .58 * (1 - t) * (1 - i * .2);
+      g.beginPath();
+      g.arc(p.x, p.y, zoom * size * (.5 + t * 5), 0, Math.PI * 2);
+      g.stroke();
+    }
+  }
+  g.restore();
 }
 
 function createSupplementalTileImages() {

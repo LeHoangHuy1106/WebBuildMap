@@ -287,9 +287,9 @@ function wm46LoadCharacter(char){
   g.imgs.idle[dir]=Array.isArray(paths)?paths.map(load):load(paths);
  }
 }
-function wm46ZoomLimit(){return WM46_MAX_ZOOM;}
+function wm46ZoomLimit(){return window.WM54_PLAY_ONLY?4.5:WM46_MAX_ZOOM;}
 function wm46SetZoom(value){
- const minimum=window.WM54_PLAY_ONLY?4.5:.35;
+ const minimum=window.WM54_PLAY_ONLY?3.5:.35;
  zoom=Math.max(minimum,Math.min(wm46ZoomLimit(),value));
  wm46Game.centerCamera();
  const label=Math.round(zoom*100)+'%';

@@ -33,18 +33,20 @@
 .wm54-atmosphere-icon{width:20px;text-align:center}
 .wm54-atmosphere-clock{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}
 .wm54-play-controls{
- position:absolute;z-index:32;bottom:max(14px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));
- display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;
+ position:absolute;z-index:32;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));
+ display:flex;flex-direction:column;align-items:flex-start;gap:4px;
 }
+.wm54-play-toolbar{display:flex;align-items:flex-start;gap:4px}
 .wm54-play-actions{
- display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:5px;border:1px solid #f5e3ae88;
- border-radius:9px;background:#172436e8;color:#fff4d8;box-shadow:0 3px 14px #0006;
+ display:flex;align-items:center;gap:3px;padding:3px;border:1px solid #f5e3ae88;
+ border-radius:7px;background:#172436e8;color:#fff4d8;box-shadow:0 3px 12px #0006;
 }
-.wm54-play-actions button{min-width:34px;min-height:34px;padding:4px 7px;border:0;border-radius:5px;background:#ffffff12;color:inherit}
+.wm54-play-actions button{min-width:27px;min-height:28px;padding:3px 6px;border:0;border-radius:4px;background:#ffffff12;color:inherit;font-size:12px}
 .wm54-play-actions button:hover{background:#ffffff2a}
 #hideSimulationHouses[hidden]{display:none}
-.wm54-play-actions output{min-width:52px;font:600 12px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
-.wm54-play-controls-status{max-width:230px;padding:6px 9px;border-radius:6px;background:#172436;color:#fff4d8;font-size:12px}
+.wm54-play-actions output{min-width:38px;font:600 11px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.wm54-play-controls-status{max-width:190px;padding:4px 7px;border-radius:5px;background:#172436;color:#fff4d8;font-size:11px}
+@media(max-width:530px){.wm54-play-toolbar{flex-direction:column}}
 .wm54-play-message{
  position:absolute;z-index:10;left:50%;top:30%;transform:translateX(-50%);
  width:max-content;max-width:calc(100% - 32px);padding:14px 18px;margin:0;
@@ -723,7 +725,7 @@ body.wm35-server .wm35-manual-folder{display:none}
 </div>
 <div id="wm29FrameEditor" class="wm29-editor-backdrop" hidden><div class="wm29-editor-panel"><h3 id="wm29EditorTitle">Thiết lập Sprite</h3><p id="wm29EditorHint">Sắp xếp hoặc gán frame bằng tay, không cần đổi file PNG.</p><div class="wm29-assets" id="wm29FrameList"></div><button class="btn primary" id="wm29FrameApply">✓ Lưu cấu hình</button><button class="btn" id="wm29FrameClose">Đóng</button></div></div>
 <script src="asset_manifest.js?roads=3"></script>
-<script src="supplemental_tiles.js?ground=5"></script>
+<script src="supplemental_tiles.js?ground=7"></script>
 <script src="map_edit_stroke.js?river=2"></script>
 <script>
 'use strict';
@@ -842,7 +844,7 @@ function viewTileImage(code){
  return window.WM54_PLAY_ONLY?wm54RequestSprite(TILE_SOURCES[code],0):tileImages[code];
 }
 function drawTerrainTile(tile,x,y){
- if(activeMapLevel()<=3&&isBridge(tile)){
+ if(isBridge(tile)){
   const waterCode=baseDirs(tile).includes(0)?'308':'309';
   drawTile({code:waterCode,rotation:0},x,y);
  }
@@ -869,6 +871,9 @@ function drawTile(tile,x,y,alpha=1,grass=null){
   }
   const swap=rotation===90||rotation===270;
   ctx.drawImage(img,0,0,swap?height:width,swap?width:height);
+  if(alpha===1&&isRiver(tile)){
+   drawRiverCurrent(ctx,swap?height:width,swap?width:height,tile.code,x,y,simMode&&simPaused,simMode?null:requestDraw);
+  }
  }else{
   ctx.fillStyle='#b9bcc2';
   ctx.fillRect(0,0,width,height);
@@ -2038,8 +2043,18 @@ updateHeadlightUI();
 const weather={mode:'clear',intensity:60,wind:0};
 const weatherParticles=[];
 const weatherRand=()=>Math.random();
-function resetWeatherParticles(){weatherParticles.length=0;const count=Math.ceil(15+weather.intensity*1.55);
- for(let i=0;i<count;i++)weatherParticles.push({x:weatherRand()*Math.max(1,vw),y:weatherRand()*Math.max(1,vh),speed:.68+weatherRand()*.8,size:.7+weatherRand()*2.2,drift:weatherRand()*Math.PI*2});
+function resetWeatherParticles(){
+ weatherParticles.length=0;rainImpacts.length=0;
+ const count=Math.ceil(15+weather.intensity*1.55),W=Math.max(1,vw),H=Math.max(1,vh);
+ for(let i=0;i<count;i++){
+  const particle={x:weatherRand()*W,y:weatherRand()*H,speed:.68+weatherRand()*.8,size:.7+weatherRand()*2.2,drift:weatherRand()*Math.PI*2};
+  if(weather.mode==='rain')resetRainDrop(particle,W,H,true);
+  weatherParticles.push(particle);
+ }
+}
+function resetRainDrop(p,W,H,initial=false){
+ p.x=weatherRand()*W;p.impactY=weatherRand()*H;
+ p.y=initial?-24+weatherRand()*p.impactY:-24;
 }
 function updateWeatherUI(){const mode=$('weatherMode');if(!mode)return;mode.value=weather.mode;$('weatherIntensity').value=weather.intensity;$('weatherIntensityNum').textContent=weather.intensity+'%';$('weatherWind').value=weather.wind;$('weatherWindNum').textContent=weather.wind>0?'+'+weather.wind:weather.wind;document.querySelectorAll('[data-weather]').forEach(b=>b.classList.toggle('selected',b.dataset.weather===weather.mode))}
 function restoreWeather(saved){if(saved&&typeof saved==='object'){
@@ -2055,8 +2070,16 @@ $('weatherMode').onchange=e=>changeWeather(e.target.value);
 function advanceWeather(dt){if(weather.mode==='clear'||weather.intensity<=0)return;
  const snow=weather.mode==='snow',velocity=snow?42:410,wind=weather.wind*(snow?.60:1.35);
  const W=Math.max(1,vw),H=Math.max(1,vh);
- for(const p of weatherParticles){p.y+=dt*velocity*p.speed;p.x+=dt*(wind+(snow?Math.sin(p.drift+p.y*.016)*9:0));
- if(p.y>H+18){p.y=-20;p.x=weatherRand()*W}if(p.x>W+35)p.x=-25;else if(p.x< -35)p.x=W+25;
+ if(!snow)advanceRainImpacts(dt);
+ for(const p of weatherParticles){
+  const oldX=p.x,oldY=p.y,dropLength=8+p.speed*10;
+  p.y+=dt*velocity*p.speed;p.x+=dt*(wind+(snow?Math.sin(p.drift+p.y*.016)*9:0));
+  if(!snow&&p.y+dropLength>=p.impactY){
+   const hit=Math.max(0,Math.min(1,(p.impactY-dropLength-oldY)/Math.max(.001,p.y-oldY)));
+   recordRainImpact(oldX+(p.x-oldX)*hit+weather.wind*.11+p.speed*3,p.impactY,tile=>viewTileImage(mapTileArtCode(tile)),weatherRand);
+   resetRainDrop(p,W,H);
+  }else if(p.y>H+18){p.y=-20;p.x=weatherRand()*W}
+  if(p.x>W+35)p.x=-25;else if(p.x< -35)p.x=W+25;
  }
 }
 function drawWeather(){if(weather.mode==='clear'||weather.intensity<=0)return;
@@ -2067,7 +2090,7 @@ function drawWeather(){if(weather.mode==='clear'||weather.intensity<=0)return;
  ctx.fillRect(0,0,vw,vh);
  if(snow){ctx.fillStyle=`rgba(255,255,255,${(.49+.23*f).toFixed(3)})`;ctx.beginPath();
   for(const p of weatherParticles){const r=p.size*(.65+.45*f);ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,Math.PI*2)}ctx.fill();
- }else{const dx=weather.wind*.11;ctx.lineWidth=Math.max(.7,1.1*f);ctx.strokeStyle=`rgba(216,238,255,${(.17+.22*f).toFixed(3)})`;ctx.beginPath();
+ }else{drawRainImpacts(ctx);const dx=weather.wind*.11;ctx.lineWidth=Math.max(.7,1.1*f);ctx.strokeStyle=`rgba(216,238,255,${(.17+.22*f).toFixed(3)})`;ctx.beginPath();
   for(const p of weatherParticles){ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+dx+(p.speed*3),p.y+8+p.speed*10)}ctx.stroke();
  }
  ctx.restore();
@@ -2646,7 +2669,7 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="wm30_menu.js"></script>
 <script src="wm45_library.js?v=50"></script>
 <script src="main_character_settings.js?v=61"></script>
-<script src="game_sim.js?v=62"></script>
+<script src="game_sim.js?v=63"></script>
 <script src="contact_zones.js?v=56"></script>
 <script>
 let gameplayAtmosphere=null;
@@ -2826,8 +2849,21 @@ function addGameplayViewControls(){
   note.hidden=false;
  });
  hide.onclick=()=>{clearSimulationHouses();note.hidden=true;requestDraw()};
- buttons.append(scatter,hide);
- panel.append(buttons,note);
+ scatter.textContent='Rải nhà';
+ scatter.title='Rải nhà mô phỏng';
+ scatter.setAttribute('aria-label',scatter.title);
+ hide.textContent='Ẩn nhà';
+ hide.title='Ẩn nhà thử';
+ hide.setAttribute('aria-label',hide.title);
+ const houseButtons=document.createElement('div');
+ houseButtons.className='wm54-play-actions';
+ houseButtons.setAttribute('role','group');
+ houseButtons.setAttribute('aria-label','Nhà mô phỏng');
+ houseButtons.append(scatter,hide);
+ const toolbar=document.createElement('div');
+ toolbar.className='wm54-play-toolbar';
+ toolbar.append(buttons,houseButtons);
+ panel.append(toolbar,note);
  viewport.append(panel);
  wm46SetZoom(zoom);
 }
