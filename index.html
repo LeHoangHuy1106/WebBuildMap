@@ -1257,20 +1257,39 @@ function spawnBikeSafely(pool,kind='bike'){
  }
  return null;
 }
+function vehicleIsNearPlayerCamera(vehicle){
+ if(!window.wm46Game?.active)return false;
+ const pos=bikeWorld(vehicle),screen=toScreen(pos.x,pos.y);
+ const height=vehicle.kind==='car'?wm35CarHeight(vehicle):92*simConfig.vehicleScale/100;
+ // Allow the sprite, shadow and a small buffer to clear the viewport before retiring.
+ const buffer=Math.max(50,(height*1.4+18)*zoom);
+ return screen.x>=-buffer&&screen.x<=vw+buffer&&screen.y>=-buffer&&screen.y<=vh+buffer;
+}
 function balanceOneVehicleKind(kind){
  const items=simBikes.filter(b=>b.kind===kind),target=desiredCountFor(kind);
- if(items.length>target){const candidates=items.filter(b=>!b.waitSignal&&!b.holdSpot&&!trafficApproach(b));
-  if(candidates.length)simBikes.splice(simBikes.indexOf(candidates[Math.floor(Math.random()*candidates.length)]),1);
- }else if(items.length<target){const vehicle=spawnBikeSafely(validSegments(),kind);if(vehicle)simBikes.push(vehicle);}
+ if(items.length>target){
+  const candidates=items.filter(b=>!b.waitSignal&&!b.holdSpot&&!trafficApproach(b)&&!vehicleIsNearPlayerCamera(b));
+  if(!candidates.length)return false;
+  const vehicle=candidates[Math.floor(Math.random()*candidates.length)];
+  simBikes.splice(simBikes.indexOf(vehicle),1);
+  return true;
+ }
+ if(items.length<target){
+  const vehicle=spawnBikeSafely(validSegments(),kind);
+  if(vehicle){simBikes.push(vehicle);return true}
+ }
+ return false;
 }
 function adjustTrafficDensity(dt){
  trafficDensityAccumulator+=dt;if(trafficDensityAccumulator<.28)return;
  trafficDensityAccumulator=0;
  const bikes=simBikes.filter(b=>b.kind==='bike').length,cars=simBikes.length-bikes;
  const bikeDelta=desiredBikeCount()-bikes,carDelta=desiredCarCount()-cars;
- if(Math.abs(carDelta)>Math.abs(bikeDelta))balanceOneVehicleKind('car');
- else if(bikeDelta)balanceOneVehicleKind('bike');
- else if(carDelta)balanceOneVehicleKind('car');
+ if(Math.abs(carDelta)>Math.abs(bikeDelta)){
+  if(!balanceOneVehicleKind('car')&&bikeDelta)balanceOneVehicleKind('bike');
+ }else if(bikeDelta){
+  if(!balanceOneVehicleKind('bike')&&carDelta)balanceOneVehicleKind('car');
+ }else if(carDelta)balanceOneVehicleKind('car');
  adjustPedestrianDensity();updateSimStats();updateTrafficDensityUI();
 }
 
@@ -1704,19 +1723,33 @@ function wm35SpriteUnitScale(b){
  if(!base)return null;
  return (b.kind==='car'?wm35CarHeight(b):92*(simConfig.vehicleScale/100))/base;
 }
+function vehicleFacingName(direction){return direction===0?'up':direction===2?'down':'right';}
 function bikeDrawInfo(b,w){
- const s=toScreen(w.x,w.y),faceDir=visualBikeDirection(b);
- const facing=faceDir===0?'up':faceDir===2?'down':'right';
- const img=bikeImages[vehicleImageKey(b)]?.[facing];
- const isCar=b.kind==='car';if(!isCar&&(!img?.complete||!img.naturalWidth))return null;
- const side=faceDir%2===1,ready=!!(img?.complete&&img?.naturalWidth);
- const sharedScale=wm35SpriteUnitScale(b);
- // v35: same pixels-to-world ratio for ALL directions of the same vehicle.
- // This preserves the author's intended natural down/right/top proportions.
+ const s=toScreen(w.x,w.y),direction=visualBikeDirection(b),isCar=b.kind==='car';
+ const paths=isCar?CAR_SOURCES[b.type]:BIKE_SOURCES[b.type];
+ const imageFor=dir=>bikeImages[vehicleImageKey(b)]?.[dir];
+ let faceDir=direction,img=imageFor(vehicleFacingName(faceDir));
+ const ready=image=>image?.complete&&image.naturalWidth;
+ if(!ready(img)){
+  // Keep the same vehicle on screen while its requested direction loads.
+  for(const previous of [b.lastSpriteDirection,2,1,0]){
+   if(previous==null)continue;
+   const alternative=imageFor(vehicleFacingName(previous));
+   if(!ready(alternative))continue;
+   img=alternative;
+   faceDir=previous;
+   break;
+  }
+ }
+ const loaded=ready(img);
+ if(!loaded&&(!isCar||Object.values(paths||{}).some(Boolean)))return null;
+ if(loaded)b.lastSpriteDirection=faceDir;
+ const facing=vehicleFacingName(faceDir),side=faceDir%2===1;
+ const sharedScale=wm35SpriteUnitScale(b,img);
  const fallbackH=isCar?wm35CarHeight(b):92*simConfig.vehicleScale/100;
- const dw=ready&&sharedScale?img.naturalWidth*sharedScale*zoom:(isCar?(side?fallbackH*1.55:fallbackH*.68):fallbackH*.62)*zoom;
- const dh=ready&&sharedScale?img.naturalHeight*sharedScale*zoom:fallbackH*zoom;
- return{s,facing,img:ready?img:null,isCar,dw,dh,x:s.x-dw/2,y:s.y-dh*.76};
+ const dw=loaded&&sharedScale?img.naturalWidth*sharedScale*zoom:(isCar?(side?fallbackH*1.55:fallbackH*.68):fallbackH*.62)*zoom;
+ const dh=loaded&&sharedScale?img.naturalHeight*sharedScale*zoom:fallbackH*zoom;
+ return{s,facing,faceDir,img:loaded?img:null,isCar,dw,dh,x:s.x-dw/2,y:s.y-dh*.76};
 }
 function drawProceduralCar(o,b){
  // Visible simulation fallback ONLY; not a replacement asset registered to Asset_setup.
@@ -1755,7 +1788,7 @@ function drawOneBike(item,w){
  const b=item?.bike||item,o=item?.info||bikeDrawInfo(b,w);if(!o)return;
  const {img,dw,dh,x,y}=o;
  if(!img){if(o.isCar)drawProceduralCar(o,b);return;}
- const face=visualBikeDirection(b);
+ const face=o.faceDir;
  ctx.save();
  if(face===3){
   ctx.translate(x+dw,y);ctx.scale(-1,1);ctx.drawImage(img,0,0,dw,dh);
@@ -1779,7 +1812,7 @@ function shadowDirectionAt(o){
 function drawBikeShadow(item,w){
  const b=item?.bike||item;
  const o=item?.info||bikeDrawInfo(b,w);if(!o||o.s.x<-300||o.s.x>vw+300||o.s.y<-300||o.s.y>vh+300)return;
- const source=bikeShadows[vehicleImageKey(b)]?.[visualBikeDirection(b)===3?'left':o.facing];
+ const source=bikeShadows[vehicleImageKey(b)]?.[o.faceDir===3?'left':o.facing];
  if(!source||!source.width){if(o.isCar){ctx.save();ctx.globalAlpha=shadowSettings.alpha*shadowNightFactor();ctx.fillStyle='#172435';ctx.filter=`blur(${Math.max(1,shadowSettings.blur*zoom)}px)`;ctx.beginPath();ctx.ellipse(o.s.x,o.s.y,o.dw*.52,o.dh*.2,0,0,Math.PI*2);ctx.fill();ctx.restore()}return;}
  const width=source.width,height=source.height,dir=shadowDirectionAt(o);
  const pivotY=height*(1-shadowSettings.pivot);
@@ -2019,10 +2052,10 @@ function drawDayNightLight(){const light=daylightFactor(),dark=1-light;if(dark<.
  if(warmth>.0001){ctx.fillStyle=`rgba(255,145,64,${warmth.toFixed(4)})`;ctx.fillRect(0,0,vw,vh)}
  // Headlight beams: wide isosceles wedge, apex is 8px inside the vehicle nose.
  if(dark>.30){ctx.save();ctx.globalCompositeOperation='screen';const beamList=visibleBikeCache.length?visibleBikeCache:simBikes.map(b=>({bike:b,pos:bikeWorld(b)}));const perfLoad=simBikes.length>=170;for(const item of beamList){const b=item.bike||item,w=item.pos||bikeWorld(b),o=item.info||bikeDrawInfo(b,w);if(!o||o.s.x<-170||o.s.x>vw+170||o.s.y<-170||o.s.y>vh+170)continue;
-   const faceDir=visualBikeDirection(b),d=DIRS[faceDir],inset=8*zoom,beam=headlights.length*zoom*(perfLoad?0.86:1),width=headlights.width*zoom*(perfLoad?0.82:1),brightness=headlights.power*(perfLoad?0.88:1);
+   const faceDir=o.faceDir,d=DIRS[faceDir],inset=8*zoom,beam=headlights.length*zoom*(perfLoad?0.86:1),width=headlights.width*zoom*(perfLoad?0.82:1),brightness=headlights.power*(perfLoad?0.88:1);
    let fx=o.s.x,fy=o.y+o.dh*.55;
-   if(b.dir===1)fx=o.s.x+o.dw*.5-inset;
-   if(b.dir===3)fx=o.s.x-o.dw*.5+inset;
+   if(faceDir===1)fx=o.s.x+o.dw*.5-inset;
+   if(faceDir===3)fx=o.s.x-o.dw*.5+inset;
    if(faceDir===0){fx=o.s.x;fy=o.y+inset}
    if(faceDir===2){fx=o.s.x;fy=o.y+o.dh-inset}
    const endX=fx+d.dx*beam,endY=fy+d.dy*beam;
