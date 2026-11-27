@@ -1,5 +1,12 @@
 'use strict';
 const WM46_MAX_ZOOM=5;
+const WM46_WALK_OCTANTS=['right','down_right','down','down_left','left','up_left','up','up_right'];
+function wm46WalkDirection(dx,dy,tracks){
+ const sector=Math.round(Math.atan2(dy,dx)/(Math.PI/4));
+ const facing=WM46_WALK_OCTANTS[(sector+8)%8];
+ if(!facing.includes('_')||tracks[wm48WalkFacing(facing)]?.length)return facing;
+ return Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+}
 // v46 Game Simulation. Separate from traffic simulation and all map editing.
 // Game positions are in WORLD pixels (TS=120); character images are plain PNGs.
 const wm46Game = {
@@ -12,10 +19,11 @@ const wm46Game = {
  frame(){
   if(!this.character)return null;
   const id=this.facing;
-  const track=this.moving?(this.imgs[id==='left'?'right':id]||this.imgs.down):
+  const direction=wm48WalkFacing(id),diagonal=direction.includes('_');
+  const track=this.moving||diagonal?(this.imgs[direction]||this.imgs.down):
    (this.imgs.idle[id]||this.imgs.idle.down);
   const step=this.moving?this.animTime*this.walkFps:this.elapsed*this.idleFps;
-  const source=Array.isArray(track)?track[Math.floor(step)%Math.max(1,track.length)]:track;
+  const source=Array.isArray(track)?track[diagonal&&!this.moving?1:wm48WalkIndex(step,track.length,diagonal)]:track;
   if(window.WM54_PLAY_ONLY){
    const image=wm54RequestSprite(source,-2);
    if(Array.isArray(track))for(const path of track)wm54RequestSprite(path,-1);
@@ -29,7 +37,7 @@ const wm46Game = {
   const h=this.visualHeight()*zoom, w=h*(img.naturalWidth/img.naturalHeight);
   const s=toScreen(this.x,this.y);
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  if(this.moving&&this.facing==='left'){
+  if(wm48MirroredFacing(this.facing)&&(this.moving||this.facing.includes('_'))){
    ctx.translate(s.x,s.y);ctx.scale(-1,1);ctx.drawImage(img,-w*.5,-h,w,h);
   }else ctx.drawImage(img,s.x-w*.5,s.y-h,w,h);
   ctx.restore();
@@ -43,7 +51,8 @@ const wm46Game = {
   if(this.shadow?.enabled===false||!simConfig.shadows)return;
   const img=this.frame();if(!img?.complete||!img.naturalWidth)return;
   const h=this.visualHeight()*zoom,w=h*(img.naturalWidth/img.naturalHeight);
-  castFullSpriteShadow(img,this.x,this.y,w,h,.5,1,this.moving&&this.facing==='left',.85*(this.shadow?.opacity??.74)/.74);
+  const flip=wm48MirroredFacing(this.facing)&&(this.moving||this.facing.includes('_'));
+  castFullSpriteShadow(img,this.x,this.y,w,h,.5,1,flip,.85*(this.shadow?.opacity??.74)/.74);
  },
  update(ts){
   if(!this.active)return;
@@ -61,8 +70,7 @@ const wm46Game = {
       if(contacts&&!wm51CanStand(p.x,p.y,6,contacts)){touchingObstacle=true;break;}
       this.x=p.x;this.y=p.y;this.waypoints.shift();continue;
      }
-     if(Math.abs(dx)>=Math.abs(dy))this.facing=dx>0?'right':'left';
-     else this.facing=dy>0?'down':'up';
+     this.facing=wm46WalkDirection(dx,dy,this.imgs);
      const travel=Math.min(available,d),nx=this.x+dx*travel/d,ny=this.y+dy*travel/d;
      if(contacts&&!wm51LineFree({x:this.x,y:this.y},{x:nx,y:ny},contacts,6,6)){
       touchingObstacle=true;available=0;break;
@@ -186,7 +194,9 @@ function wm46SetDestination(px,py){
   g.marker={...pos,valid:false,arrivedAt:g.elapsed+.85};
   notify('Chưa tìm được lối đi đến điểm đã chọn.');requestDraw();return;
  }
- g.waypoints=route;g.moving=true;g.animTime=0;g.blockedTime=0;
+ // Retargeting replaces the route without restarting the current stride.
+ if(!g.moving)g.animTime=0;
+ g.waypoints=route;g.moving=true;g.blockedTime=0;
  g.marker={...pos,valid:true,arrivedAt:null};
  requestDraw();
 }
@@ -272,6 +282,7 @@ function wm46LoadCharacter(char){
  for(const [dir,paths] of Object.entries(settings.frames||{})){
   g.imgs[dir]=wm48WalkFrames(char,dir,paths||[],settings.idle?.right).map(load);
  }
+ for(const [dir,paths] of Object.entries(wm48DiagonalTracks(char)))g.imgs[dir]=paths.map(load);
  for(const [dir,paths] of Object.entries(settings.idle||{})){
   g.imgs.idle[dir]=Array.isArray(paths)?paths.map(load):load(paths);
  }

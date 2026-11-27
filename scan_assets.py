@@ -138,10 +138,15 @@ def scan() -> dict:
             if len(visible)!=20:
                 manifest['invalidMainCharacters'].append({'id':folder.name,'found':len(visible),'reason':'Cần đúng 20 frame có ảnh hợp lệ: 5 up, 5 down, 5 right, 5 idle'})
                 continue
-            manifest['mainCharacters'].append({'id':folder.name,'assetId':stable_id('main',rel(folder)),'name':folder.name,
+            character={'id':folder.name,'assetId':stable_id('main',rel(folder)),'name':folder.name,
                 'frames':{'up':visible[:5],'down':visible[5:10],'right':visible[10:15]},
                 'idle':{'down':visible[15:17],'up':visible[17],'right':visible[18],'left':visible[19]},
-                'files':visible})
+                'files':visible}
+            for direction in ('up_right','down_right'):
+                poses=sorted((folder/'diagonal').glob(direction+'_*.png'),key=lambda p:natural_key(p.name))
+                if len(poses)>=4:
+                    character.setdefault('diagonal',{})[direction]=[rel(p) for p in poses]
+            manifest['mainCharacters'].append(character)
 
     # Road codes follow xab (x=level-1); images are named 000.png .. 412.png.
     for group, target in [('Roads', 'roads'), ('Constructions', 'constructions')]:

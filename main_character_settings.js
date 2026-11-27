@@ -29,6 +29,26 @@ function wm48WalkFrames(char,direction,walk,sideIdle){
     !original||!walk.every(frame=>original.includes(frame))||walk.includes(passing))return walk;
  return [walk[0],walk[1],passing,walk[2],walk[3],walk[4],passing];
 }
+function wm48MirroredFacing(facing){return facing==='left'||facing.endsWith('_left');}
+function wm48WalkFacing(facing){return wm48MirroredFacing(facing)?facing.replace(/left$/,'right'):facing;}
+// A running local server may still have the older scanner loaded in memory.
+const wm48MainDiagonalFiles=Object.fromEntries(['up_right','down_right'].map(direction=>[
+ direction,[1,2,3,4].map(i=>'Asset/Sprites/MainCharacters/main/diagonal/'+direction+'_'+i+'.png')
+]));
+const wm48MainDiagonalCache=new WeakMap();
+function wm48DiagonalTracks(char){
+ if(char.id!=='main')return char.diagonal||{};
+ if(!wm48MainDiagonalCache.has(char)){
+  const tracks=char.diagonal||wm48MainDiagonalFiles;
+  wm48MainDiagonalCache.set(char,Object.fromEntries(Object.entries(tracks).map(([direction,paths])=>[
+   direction,paths.map(path=>path.startsWith('Asset/Sprites/MainCharacters/main/diagonal/')?path+'?scale=2':path)
+  ])));
+ }
+ return wm48MainDiagonalCache.get(char);
+}
+function wm48WalkIndex(step,trackLength,diagonal){
+ return Math.floor(step*(diagonal?trackLength/6:1))%Math.max(1,trackLength);
+}
 function wm48SavedToLive(char,path){
  const fileList=char.files||[],orig=char.sourceFiles||fileList;
  let index=orig.indexOf(path);if(index<0)index=fileList.indexOf(path);
@@ -97,7 +117,7 @@ function wm48BuildMainModal(){
  <div class="wm48-main-content"><div class="wm48-main-preview"><canvas width="340" height="330" id="wm48MainCanvas" aria-label="Xem animation, kéo đường Sort Y"></canvas>
  <p class="wm48-main-hint">Kéo chấm vàng trên preview để chỉnh <b>Sort Y</b>. Preview chạy animation thực tế. Đi trái tự lật các frame Right.</p>
  <div class="wm48-main-form">
- <label>Animation preview<select id="wm48MainPreview"><option value="walk_up">Đi lên</option><option value="walk_down">Đi xuống</option><option value="walk_right">Đi phải</option><option value="walk_left">Đi trái</option><option value="idle_down">Idle trước</option><option value="idle_up">Idle sau</option><option value="idle_right">Idle phải</option><option value="idle_left">Idle trái</option></select></label>
+ <label>Animation preview<select id="wm48MainPreview"><option value="walk_up">Đi lên</option><option value="walk_down">Đi xuống</option><option value="walk_right">Đi phải</option><option value="walk_left">Đi trái</option><option value="walk_up_right">Chéo lên phải</option><option value="walk_up_left">Chéo lên trái</option><option value="walk_down_right">Chéo xuống phải</option><option value="walk_down_left">Chéo xuống trái</option><option value="idle_down">Idle trước</option><option value="idle_up">Idle sau</option><option value="idle_right">Idle phải</option><option value="idle_left">Idle trái</option></select></label>
  <label>Chiều cao Main (px)<input type="number" id="wm48MainHeight" min="18" max="90" step="1"/></label>
  <label>FPS đi bộ<input type="number" id="wm48MainWalkFps" min="1" max="24" step="0.5"/></label>
  <label>FPS đứng yên<input type="number" id="wm48MainIdleFps" min="0.2" max="8" step="0.2"/></label>
@@ -190,7 +210,13 @@ function wm48RenderMainSettings(char,settings){
    card.append(img,cap);list.append(card);
   }
  }
- $('wm48MainPreview').value='walk_down';wm48DrawMainPreview();
+ const preview=$('wm48MainPreview');
+ for(const option of preview.options){
+  if(/^walk_(up|down)_(left|right)$/.test(option.value)){
+   option.disabled=!wm48DiagonalTracks(char)[wm48WalkFacing(option.value.slice(5))]?.length;
+  }
+ }
+ preview.value='walk_down';wm48DrawMainPreview();
 }
 function wm48GroupsFromDOM(){
  const m={};for(const el of $('wm48MainBins').querySelectorAll('.wm48-main-bin'))m[el.dataset.group]=[...el.querySelectorAll('.wm48-main-card')].map(card=>card.dataset.path);
@@ -213,12 +239,15 @@ function wm48DrawMainPreview(){
  const canvas=$('wm48MainCanvas'),g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  g.clearRect(0,0,w,h);g.fillStyle='#1a2e45';g.fillRect(0,0,w,h);
  for(let y=0;y<h;y+=20)for(let x=0;x<w;x+=20)if((Math.floor(y/20)+Math.floor(x/20))%2===0){g.fillStyle='#25415b';g.fillRect(x,y,20,20)}
- const mode=$('wm48MainPreview').value||'walk_down',mapped=mode==='walk_left'?'walk_right':mode;
+ const mode=$('wm48MainPreview').value||'walk_down',walking=mode.startsWith('walk_');
+ const facing=mode.slice(5),mirrored=walking&&wm48MirroredFacing(facing);
+ const direction=walking?wm48WalkFacing(facing):facing,mapped=walking?'walk_'+direction:mode;
  const groups=wm48GroupsFromDOM();
  const listed=groups[mapped]||[];
- const paths=mapped==='walk_right'?wm48WalkFrames(char,'right',listed,groups.idle_right):listed;
+ const diagonal=walking?wm48DiagonalTracks(char)[direction]:null;
+ const paths=diagonal||(mapped==='walk_right'?wm48WalkFrames(char,'right',listed,groups.idle_right):listed);
  const fps=wm48Clamp($('wm48Main'+(mode.startsWith('walk_')?'WalkFps':'IdleFps')).value,.2,24,8.5);
- const path=paths[Math.floor(state.elapsed*fps)%Math.max(1,paths.length)];
+ const path=paths[wm48WalkIndex(state.elapsed*fps,paths.length,!!diagonal)];
  const H=wm48Clamp($('wm48MainHeight').value,18,90,38)*2.3;
  const rect={x:w/2-75,y:h/2-H/2,w:150,h:H};state.rect=rect;
  if(path){let img=state.images.get(path);
@@ -227,7 +256,7 @@ function wm48DrawMainPreview(){
    rect.x=dx;rect.y=dy;rect.w=dw;rect.h=H;
    if($('wm49MainShadowEnabled').checked)wm49PaintMainContactShadow(g,w/2,dy+H,H,
       Number($('wm49MainShadowOpacity').value)/100,Number($('wm49MainShadowWidth').value)/100);
-   g.save();if(mode==='walk_left'){g.translate(w/2,0);g.scale(-1,1);g.translate(-w/2,0)}g.imageSmoothingEnabled=true;g.drawImage(img,dx,dy,dw,H);g.restore();
+   g.save();if(mirrored){g.translate(w/2,0);g.scale(-1,1);g.translate(-w/2,0)}g.imageSmoothingEnabled=true;g.drawImage(img,dx,dy,dw,H);g.restore();
   }
  }
  const sort=wm48Clamp($('wm48MainSort').value/100,0,1,.97),yy=rect.y+rect.h*sort;

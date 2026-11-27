@@ -13,7 +13,7 @@
       "schemaVersion": 5,
       "tileSize": 120,
       "createdAt": "2026-11-27T00:00:00+07:00",
-      "updatedAt": "2026-11-27T12:25:47.477Z",
+      "updatedAt": "2026-11-27T12:34:59.676Z",
       "generatedBounds": {
         "x": 0,
         "y": 0,
@@ -31475,9 +31475,9 @@
               "y": 54.1,
               "width": 32.8,
               "height": 34.4,
-              "rotation": 0,
               "group": "_flat",
               "assetId": "78.decor",
+              "rotation": 0,
               "variantPath": "Asset/Sprites/Deco/78.decor/Vietnamese cozy street decor sprite atlas-1_r02_c05.png"
             },
             {
@@ -31488,9 +31488,9 @@
               "y": 18.6,
               "width": 84,
               "height": 105,
-              "rotation": 0,
               "group": "_flat",
               "assetId": "79.decor",
+              "rotation": 0,
               "variantPath": "Asset/Sprites/Deco/79.decor/Vietnamese farmer statues and rock gardens-1_r01_c02.png"
             }
           ]

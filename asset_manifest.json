@@ -966,7 +966,21 @@
         "Asset/Sprites/MainCharacters/main/main_019.png",
         "Asset/Sprites/MainCharacters/main/main_020.png",
         "Asset/Sprites/MainCharacters/main/main_021.png"
-      ]
+      ],
+      "diagonal": {
+        "up_right": [
+          "Asset/Sprites/MainCharacters/main/diagonal/up_right_1.png",
+          "Asset/Sprites/MainCharacters/main/diagonal/up_right_2.png",
+          "Asset/Sprites/MainCharacters/main/diagonal/up_right_3.png",
+          "Asset/Sprites/MainCharacters/main/diagonal/up_right_4.png"
+        ],
+        "down_right": [
+          "Asset/Sprites/MainCharacters/main/diagonal/down_right_1.png",
+          "Asset/Sprites/MainCharacters/main/diagonal/down_right_2.png",
+          "Asset/Sprites/MainCharacters/main/diagonal/down_right_3.png",
+          "Asset/Sprites/MainCharacters/main/diagonal/down_right_4.png"
+        ]
+      }
     }
   ],
   "invalidMainCharacters": [],

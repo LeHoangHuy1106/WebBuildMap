@@ -48,6 +48,8 @@ def build() -> None:
         character['sourceFiles']=list(character.get('files',[]))
         character['files']=[inline(path) for path in character.get('files',[])]
         character['frames']={direction:[inline(path) for path in paths] for direction,paths in character.get('frames',{}).items()}
+        if 'diagonal' in character:
+            character['diagonal']={direction:[inline(path) for path in paths] for direction,paths in character['diagonal'].items()}
         character['idle']={direction:([inline(path) for path in value] if isinstance(value,list) else inline(value)) for direction,value in character.get('idle',{}).items()}
     for group in ('roads','deco','constructions'):
         for entries in manifest[group].values():
@@ -70,7 +72,7 @@ def build() -> None:
         manifest['trafficLights'][color]=inline(asset)
 
     source=INDEX.read_text(encoding='utf-8')
-    marker='<script src="asset_manifest.js?roads=2"></script>'
+    marker='<script src="asset_manifest.js?roads=3"></script>'
     assert marker in source, 'Missing manifest script tag'
     source=source.replace(marker, '<script>window.__ASSET_MANIFEST__='+json.dumps(manifest,ensure_ascii=False,separators=(',',':'))+';</script>',1)
     construction=(ROOT/'construction_extension.js').read_text(encoding='utf-8')
@@ -83,8 +85,8 @@ def build() -> None:
     source=source.replace('<script src="wm38_ground.js"></script>', '<script>'+(ROOT/'wm38_ground.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm30_menu.js"></script>','<script>'+(ROOT/'wm30_menu.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm45_library.js"></script>','<script>'+(ROOT/'wm45_library.js').read_text(encoding='utf-8')+'</script>',1)
-    source=source.replace('<script src="main_character_settings.js?v=57"></script>','<script>'+(ROOT/'main_character_settings.js').read_text(encoding='utf-8')+'</script>',1)
-    source=source.replace('<script src="game_sim.js?v=58"></script>','<script>'+(ROOT/'game_sim.js').read_text(encoding='utf-8')+'</script>',1)
+    source=source.replace('<script src="main_character_settings.js?v=61"></script>','<script>'+(ROOT/'main_character_settings.js').read_text(encoding='utf-8')+'</script>',1)
+    source=source.replace('<script src="game_sim.js?v=62"></script>','<script>'+(ROOT/'game_sim.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="supplemental_tiles.js?ground=5"></script>', '<script>'+(ROOT/'supplemental_tiles.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="map_edit_stroke.js?river=2"></script>', '<script>'+(ROOT/'map_edit_stroke.js').read_text(encoding='utf-8')+'</script>',1)
     OUT.write_text(source,encoding='utf-8')
