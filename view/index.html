@@ -2668,8 +2668,8 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="wm38_ground.js"></script>
 <script src="wm30_menu.js"></script>
 <script src="wm45_library.js?v=50"></script>
-<script src="main_character_settings.js?v=61"></script>
-<script src="game_sim.js?v=63"></script>
+<script src="main_character_settings.js?v=64"></script>
+<script src="game_sim.js?v=65"></script>
 <script src="contact_zones.js?v=56"></script>
 <script>
 let gameplayAtmosphere=null;
@@ -2838,9 +2838,9 @@ function addGameplayViewControls(){
  document.addEventListener('webkitfullscreenchange',refreshFullscreen);
  refreshFullscreen();
  buttons.append(
-  button('−','Thu nhỏ',()=>wm46SetZoom(zoom-.25),'wm54PlayZoomOut'),
+  button('−','Thu nhỏ',()=>wm46SetZoom(zoom-.25<WM54_DETAIL_ZOOM_MIN?0:zoom-.25),'wm54PlayZoomOut'),
   zoomValue,
-  button('+','Phóng to',()=>wm46SetZoom(zoom+.25),'wm54PlayZoomIn'),
+  button('+','Phóng to',()=>wm46SetZoom(wm54Overview?WM54_DETAIL_ZOOM_MIN:zoom+.25),'wm54PlayZoomIn'),
   fullscreen
  );
  const scatter=$('editorScatterHouses'),hide=$('hideSimulationHouses');
@@ -2865,7 +2865,7 @@ function addGameplayViewControls(){
  toolbar.append(buttons,houseButtons);
  panel.append(toolbar,note);
  viewport.append(panel);
- wm46SetZoom(zoom);
+ wm46SetZoom(wm54Overview?0:zoom);
 }
 
 async function openPlayableMap(){

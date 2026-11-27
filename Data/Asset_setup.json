@@ -11108,7 +11108,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-27T12:56:55.365Z",
+  "updatedAt": "2026-11-27T13:15:23.367Z",
   "vehicleVisualHeights": {
     "Vehicles/Cars/1.xe": 61,
     "Vehicles/Cars/3.xe": 69,
@@ -11793,8 +11793,8 @@
   },
   "simulation": {
     "headlights": {
-      "power": 0.24,
-      "length": 62,
+      "power": 0.58,
+      "length": 80,
       "width": 20,
       "glow": 12
     },
@@ -11891,8 +11891,8 @@
       "sunX": 0.2,
       "sunY": 0.18,
       "alpha": 0.75,
-      "blur": 0,
-      "length": 0.7,
+      "blur": 1,
+      "length": 0.75,
       "pivot": 0.33,
       "inset": 0.13,
       "debug": false,
@@ -11901,7 +11901,7 @@
     },
     "dayNight": {
       "enabled": true,
-      "minute": 724,
+      "minute": 181,
       "speed": 360
     }
   }

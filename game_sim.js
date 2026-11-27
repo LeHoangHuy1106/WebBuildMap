@@ -1,5 +1,7 @@
 'use strict';
 const WM46_MAX_ZOOM=5;
+const WM54_DETAIL_ZOOM_MIN=.25;
+let wm54Overview=null;
 const WM46_WALK_OCTANTS=['right','down_right','down','down_left','left','up_left','up','up_right'];
 function wm46WalkDirection(dx,dy,tracks){
  const sector=Math.round(Math.atan2(dy,dx)/(Math.PI/4));
@@ -15,7 +17,15 @@ const wm46Game = {
  speed:82,height:38,groundScale:1,walkFps:8.5,idleFps:.8,sortY:.97,shadow:{enabled:true,opacity:.74,width:.84},marker:null,resumeTraffic:false,previousSimPaused:false,selected:null,lastEditorGrid:true,lastEditorTool:'paint',lastZoom:1,lastCamera:{x:0,y:0},
  visualHeight(){const target=wm52RoadSurfaceScaleAt(this.x,this.y);return this.height*(target>=1?1:(Number.isFinite(this.groundScale)?this.groundScale:target));},
  sceneItem(){return {worldY:this.y+(this.sortY-1)*this.visualHeight(),draw:()=>this.drawCharacter(),drawGroundShadow:(c)=>this.drawFeet(c),drawShadow:()=>this.drawCastShadow()};},
- centerCamera(){cam.x=this.x;cam.y=this.y-this.visualHeight()*.5;},
+ centerCamera(){
+  if(wm54Overview){
+   const {minX,maxX,minY,maxY}=wm54Overview;
+   cam.x=(minX+maxX+1)*TS/2;cam.y=(minY+maxY+1)*TS/2;
+   zoom=Math.min(wm46ZoomLimit(),vw/((maxX-minX+3)*TS),vh/((maxY-minY+3)*TS));
+   return;
+  }
+  cam.x=this.x;cam.y=this.y-this.visualHeight()*.5;
+ },
  frame(){
   if(!this.character)return null;
   const id=this.facing;
@@ -38,8 +48,8 @@ const wm46Game = {
   const s=toScreen(this.x,this.y);
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   if(wm48MirroredFacing(this.facing)&&(this.moving||this.facing.includes('_'))){
-   ctx.translate(s.x,s.y);ctx.scale(-1,1);ctx.drawImage(img,-w*.5,-h,w,h);
-  }else ctx.drawImage(img,s.x-w*.5,s.y-h,w,h);
+   ctx.translate(s.x,s.y);ctx.scale(-1,1);wm48DrawMainArt(ctx,img,-w*.5,-h,w,h);
+  }else wm48DrawMainArt(ctx,img,s.x-w*.5,s.y-h,w,h);
   ctx.restore();
  },
  drawFeet(g){
@@ -289,17 +299,21 @@ function wm46LoadCharacter(char){
 }
 function wm46ZoomLimit(){return window.WM54_PLAY_ONLY?4.5:WM46_MAX_ZOOM;}
 function wm46SetZoom(value){
- const minimum=window.WM54_PLAY_ONLY?3.5:.35;
+ const minimum=window.WM54_PLAY_ONLY?WM54_DETAIL_ZOOM_MIN:.35;
+ wm54Overview=window.WM54_PLAY_ONLY&&value<=0&&map.size?(wm54Overview||extent()):null;
  zoom=Math.max(minimum,Math.min(wm46ZoomLimit(),value));
  wm46Game.centerCamera();
- const label=Math.round(zoom*100)+'%';
+ const label=wm54Overview?'0%':Math.round(zoom*100)+'%';
  $('zoomLabel').textContent=label;
  $('gameZoom').value=Math.round(zoom*100);
  $('gameZoomLabel').textContent=label;
  if(window.WM54_PLAY_ONLY&&$('wm54PlayZoom')){
-  $('wm54PlayZoom').textContent=label;
-  $('wm54PlayZoomIn').disabled=zoom>=wm46ZoomLimit();
-  $('wm54PlayZoomOut').disabled=zoom<=minimum;
+  const display=$('wm54PlayZoom');
+  display.textContent=label;
+  display.title=wm54Overview?'Toàn bản đồ':'Mức zoom';
+  display.setAttribute('aria-label',display.title);
+  $('wm54PlayZoomIn').disabled=!wm54Overview&&zoom>=wm46ZoomLimit();
+  $('wm54PlayZoomOut').disabled=!!wm54Overview;
  }
  requestDraw();
 }
@@ -389,7 +403,8 @@ canvas.addEventListener('pointermove',e=>{
 canvas.addEventListener('wheel',e=>{
  if(!wm46Game.active)return;
  e.preventDefault();e.stopImmediatePropagation();
- wm46SetZoom(zoom*Math.exp(-e.deltaY*.0012));
+ const nextZoom=zoom*Math.exp(-e.deltaY*.0012);
+ wm46SetZoom(window.WM54_PLAY_ONLY&&e.deltaY>0&&nextZoom<WM54_DETAIL_ZOOM_MIN?0:nextZoom);
  wm46SavePreview({zoom});
 },{capture:true,passive:false});
 // Stop editor drag/drop from accidentally placing tiles in game mode.

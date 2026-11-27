@@ -49,6 +49,34 @@ function wm48DiagonalTracks(char){
 function wm48WalkIndex(step,trackLength,diagonal){
  return Math.floor(step*(diagonal?trackLength/6:1))%Math.max(1,trackLength);
 }
+const wm48StyledMainFrames=new WeakMap();
+function wm48DrawMainArt(g,img,x,y,width,height){
+ let styled=wm48StyledMainFrames.get(img);
+ if(!styled){
+  const w=img.naturalWidth,h=img.naturalHeight;
+  const radius=Math.max(1,h*.007);
+  const padding=Math.ceil(radius+1);
+  const canvas=document.createElement('canvas');
+  canvas.width=w+2*padding;
+  canvas.height=h+2*padding;
+  const brush=canvas.getContext('2d');
+  for(let side=0;side<8;side++){
+   const angle=side*Math.PI/4;
+   brush.drawImage(img,padding+Math.cos(angle)*radius,padding+Math.sin(angle)*radius);
+  }
+  brush.globalCompositeOperation='source-in';
+  brush.fillStyle='rgba(56,36,26,.72)';
+  brush.fillRect(0,0,canvas.width,canvas.height);
+  brush.globalCompositeOperation='source-over';
+  brush.filter='contrast(1.10) saturate(1.04)';
+  brush.drawImage(img,padding,padding);
+  styled={canvas,padding};
+  wm48StyledMainFrames.set(img,styled);
+ }
+ const offsetX=styled.padding*width/img.naturalWidth;
+ const offsetY=styled.padding*height/img.naturalHeight;
+ g.drawImage(styled.canvas,x-offsetX,y-offsetY,width+2*offsetX,height+2*offsetY);
+}
 function wm48SavedToLive(char,path){
  const fileList=char.files||[],orig=char.sourceFiles||fileList;
  let index=orig.indexOf(path);if(index<0)index=fileList.indexOf(path);
@@ -256,7 +284,7 @@ function wm48DrawMainPreview(){
    rect.x=dx;rect.y=dy;rect.w=dw;rect.h=H;
    if($('wm49MainShadowEnabled').checked)wm49PaintMainContactShadow(g,w/2,dy+H,H,
       Number($('wm49MainShadowOpacity').value)/100,Number($('wm49MainShadowWidth').value)/100);
-   g.save();if(mirrored){g.translate(w/2,0);g.scale(-1,1);g.translate(-w/2,0)}g.imageSmoothingEnabled=true;g.drawImage(img,dx,dy,dw,H);g.restore();
+   g.save();if(mirrored){g.translate(w/2,0);g.scale(-1,1);g.translate(-w/2,0)}g.imageSmoothingEnabled=true;wm48DrawMainArt(g,img,dx,dy,dw,H);g.restore();
   }
  }
  const sort=wm48Clamp($('wm48MainSort').value/100,0,1,.97),yy=rect.y+rect.h*sort;
