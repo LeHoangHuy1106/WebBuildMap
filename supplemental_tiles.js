@@ -238,7 +238,11 @@ function recordRainImpact(screenX, screenY, bridgeImage, random) {
     }
   } else if (isRiver(tile)) {
     if (rainRiverWaterAt(baseDirs(tile), lx, ly, TS)) kind = 'water';
-  } else if (tileGroup(tile) === 'road') kind = 'road';
+  } else {
+    const group = tileGroup(tile);
+    if (group === 'road' ||
+        (group === 'sidewalk' && !tile.landType && !tile.builtLot)) kind = 'road';
+  }
   if (!kind) return;
   if (rainImpacts.length >= 96) rainImpacts.shift();
   rainImpacts.push({x, y, kind, age: 0, phase: random()});

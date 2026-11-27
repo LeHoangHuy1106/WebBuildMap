@@ -4,7 +4,7 @@
   "tileSize": 120,
   "description": "Maps by ID, with shared topology and five visual levels. Global simulation is in Asset_setup.json.",
   "activeMapId": "khoi-nghiep-40x40",
-  "activeLevel": 1,
+  "activeLevel": 5,
   "maps": {
     "khoi-nghiep-40x40": {
       "id": "khoi-nghiep-40x40",
@@ -13,7 +13,7 @@
       "schemaVersion": 5,
       "tileSize": 120,
       "createdAt": "2026-11-27T00:00:00+07:00",
-      "updatedAt": "2026-11-27T13:15:23.351Z",
+      "updatedAt": "2026-11-27T13:33:56.708Z",
       "generatedBounds": {
         "x": 0,
         "y": 0,

@@ -10597,8 +10597,8 @@
     }
   },
   "constructionSettings": {
-    "widthPercent": 116,
-    "offsetY": 20,
+    "widthPercent": 114,
+    "offsetY": 25,
     "randomHouseOnBuild": true
   },
   "decoFrames": {
@@ -11108,7 +11108,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-27T13:15:23.367Z",
+  "updatedAt": "2026-11-27T13:33:56.726Z",
   "vehicleVisualHeights": {
     "Vehicles/Cars/1.xe": 61,
     "Vehicles/Cars/3.xe": 69,
@@ -11901,7 +11901,7 @@
     },
     "dayNight": {
       "enabled": true,
-      "minute": 181,
+      "minute": 852,
       "speed": 360
     }
   }
