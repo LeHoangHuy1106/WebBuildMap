@@ -11580,7 +11580,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-28T01:54:26.633Z",
+  "updatedAt": "2026-11-28T02:13:55.566Z",
   "vehicleVisualHeights": {
     "Vehicles/Cars/1.xe": 61,
     "Vehicles/Cars/3.xe": 69,
@@ -12689,10 +12689,10 @@
   },
   "simulation": {
     "headlights": {
-      "power": 0.58,
+      "power": 0.84,
       "length": 80,
-      "width": 20,
-      "glow": 12
+      "width": 28,
+      "glow": 0
     },
     "trafficLights": {
       "enabled": true,
@@ -12700,7 +12700,7 @@
       "yellow": 3
     },
     "weather": {
-      "mode": "rain",
+      "mode": "clear",
       "intensity": 60,
       "wind": 0
     },
@@ -12736,7 +12736,7 @@
       "enabled": true,
       "count": 300,
       "speed": 14,
-      "height": 33,
+      "height": 30,
       "enabledIds": [
         "1.nguoi",
         "2.nguoi",
@@ -12786,18 +12786,18 @@
     "shadowSettings": {
       "sunX": 0.2,
       "sunY": 0.18,
-      "alpha": 0.75,
-      "blur": 1,
-      "length": 0.75,
-      "pivot": 0.33,
-      "inset": 0.45,
-      "debug": false,
-      "sunWorldX": 562.5736451134379,
-      "sunWorldY": -1568.983573307969
+      "alpha": 0.43,
+      "blur": 0,
+      "length": 1.05,
+      "pivot": 0.24,
+      "inset": 0.2,
+      "debug": true,
+      "sunWorldX": -95.82926467863342,
+      "sunWorldY": 109.16878085028904
     },
     "dayNight": {
       "enabled": true,
-      "minute": 1169,
+      "minute": 317,
       "speed": 360
     }
   }

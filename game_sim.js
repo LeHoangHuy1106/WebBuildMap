@@ -30,10 +30,11 @@ const wm46Game = {
   if(!this.character)return null;
   const id=this.facing;
   const direction=wm48WalkFacing(id),diagonal=direction.includes('_');
-  const track=this.moving||diagonal?(this.imgs[direction]||this.imgs.down):
-   (this.imgs.idle[id]||this.imgs.idle.down);
+  const diagonalIdle=diagonal&&!this.moving?this.imgs.idle[direction]:null;
+  const track=diagonalIdle||(this.moving||diagonal?(this.imgs[direction]||this.imgs.down):
+   (this.imgs.idle[id]||this.imgs.idle.down));
   const step=this.moving?this.animTime*this.walkFps:this.elapsed*this.idleFps;
-  const source=Array.isArray(track)?track[diagonal&&!this.moving?1:wm48WalkIndex(step,track.length,diagonal)]:track;
+  const source=Array.isArray(track)?track[diagonal&&!this.moving&&!diagonalIdle?1:wm48WalkIndex(step,track.length,diagonal)]:track;
   if(window.WM54_PLAY_ONLY){
    const image=wm54RequestSprite(source,-2);
    if(Array.isArray(track))for(const path of track)wm54RequestSprite(path,-1);
@@ -47,11 +48,12 @@ const wm46Game = {
   const h=this.visualHeight()*zoom, w=h*(img.naturalWidth/img.naturalHeight);
   const s=toScreen(this.x,this.y);
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  if(wm48MirroredFacing(this.facing)&&(this.moving||this.facing.includes('_'))){
-   ctx.translate(s.x,s.y);ctx.scale(-1,1);wm48DrawMainArt(ctx,img,-w*.5,-h,w,h);
-  }else wm48DrawMainArt(ctx,img,s.x-w*.5,s.y-h,w,h);
+  if(this.flipSprite()){
+   ctx.translate(s.x,s.y);ctx.scale(-1,1);wm48DrawMainArt(ctx,img,-w*.5,-h,w,h,this.appearance);
+  }else wm48DrawMainArt(ctx,img,s.x-w*.5,s.y-h,w,h,this.appearance);
   ctx.restore();
  },
+ flipSprite(){return wm48MirroredFacing(this.facing)&&(this.moving||this.facing.includes('_')||!!this.character?.mirrorIdleLeft);},
  drawFeet(g){
   if(this.shadow?.enabled===false)return;
   const s=toScreen(this.x,this.y);
@@ -61,7 +63,7 @@ const wm46Game = {
   if(this.shadow?.enabled===false||!simConfig.shadows)return;
   const img=this.frame();if(!img?.complete||!img.naturalWidth)return;
   const h=this.visualHeight()*zoom,w=h*(img.naturalWidth/img.naturalHeight);
-  const flip=wm48MirroredFacing(this.facing)&&(this.moving||this.facing.includes('_'));
+  const flip=this.flipSprite();
   castFullSpriteShadow(img,this.x,this.y,w,h,.5,1,flip,.85*(this.shadow?.opacity??.74)/.74);
  },
  update(ts){
@@ -296,6 +298,7 @@ function wm46LoadCharacter(char){
  for(const [dir,paths] of Object.entries(settings.idle||{})){
   g.imgs.idle[dir]=Array.isArray(paths)?paths.map(load):load(paths);
  }
+ for(const dir of ['down_right','up_right'])if(char.idle?.[dir]?.length)g.imgs.idle[dir]=char.idle[dir].map(load);
 }
 function wm46ZoomLimit(){return window.WM54_PLAY_ONLY?4.5:WM46_MAX_ZOOM;}
 function wm46SetZoom(value){
@@ -329,7 +332,7 @@ function wm46Start(){
  // A live game starts the shared world clock; restore the old paused state on exit.
  simPaused=false;simLast=0;
  g.x=origin.x;g.y=origin.y;g.groundScale=wm52RoadSurfaceScaleAt(g.x,g.y);g.waypoints=[];g.blockedTime=0;g.marker=null;g.facing='down';g.moving=false;g.paused=false;g.elapsed=0;g.animTime=0;g.lastFrame=0;
- const charSettings=wm48SettingsFor(selected);
+ const charSettings=wm48SettingsFor(g.appearanceMotionSource||selected);
  g.height=Math.max(18,Math.min(90,Number($('gameCharHeight').value)||charSettings.height));
  g.speed=Math.max(35,Math.min(160,Number($('gameCharSpeed').value)||charSettings.speed));
  g.walkFps=charSettings.walkFps;g.idleFps=charSettings.idleFps;g.sortY=charSettings.sortY;g.shadow={...charSettings.shadow};

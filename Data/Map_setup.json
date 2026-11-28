@@ -13,7 +13,7 @@
       "schemaVersion": 5,
       "tileSize": 120,
       "createdAt": "2026-11-27T00:00:00+07:00",
-      "updatedAt": "2026-11-28T01:54:26.616Z",
+      "updatedAt": "2026-11-28T02:13:55.549Z",
       "generatedBounds": {
         "x": 0,
         "y": 0,
@@ -31637,32 +31637,6 @@
               "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png"
             },
             {
-              "id": "deco_mwzr8zsn_ksm3nx",
-              "tileX": 1,
-              "tileY": 4,
-              "x": 0,
-              "y": 11.4,
-              "width": 104.6,
-              "height": 81,
-              "rotation": 0,
-              "group": "Level_1",
-              "assetId": "asset_level_1_2_046",
-              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_046.png"
-            },
-            {
-              "id": "deco_mwzr9jhk_tpcxv4",
-              "tileX": 1,
-              "tileY": 4,
-              "x": -23.6,
-              "y": 53.6,
-              "width": 49,
-              "height": 29.2,
-              "rotation": 0,
-              "group": "Level_1",
-              "assetId": "asset_level_1_4_001",
-              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png"
-            },
-            {
               "id": "deco_mwzpkm6e_t9mx8y",
               "tileX": 2,
               "tileY": 4,
@@ -31687,45 +31661,6 @@
               "assetId": "asset_level_1_1_001",
               "rotation": 0,
               "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png"
-            },
-            {
-              "id": "deco_mwzr98a7_s7rmtc",
-              "tileX": 2,
-              "tileY": 4,
-              "x": 35.3,
-              "y": -23.2,
-              "width": 38.6,
-              "height": 24.4,
-              "rotation": 0,
-              "group": "Level_1",
-              "assetId": "asset_level_1_4_072",
-              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png"
-            },
-            {
-              "id": "deco_mwzr9e9r_ew9buy",
-              "tileX": 2,
-              "tileY": 4,
-              "x": 0,
-              "y": 19.1,
-              "width": 49.2,
-              "height": 19.9,
-              "rotation": 0,
-              "group": "Level_1",
-              "assetId": "asset_level_1_4_038",
-              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_038.png"
-            },
-            {
-              "id": "deco_mwzr9z7z_dfilfm",
-              "tileX": 2,
-              "tileY": 4,
-              "x": 37.9,
-              "y": -54.1,
-              "width": 44.2,
-              "height": 61.6,
-              "rotation": 0,
-              "group": "Level_1",
-              "assetId": "asset_level_1_2_026",
-              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_026.png"
             },
             {
               "id": "deco_mwzpksla_cyobmx",

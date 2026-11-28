@@ -47,6 +47,15 @@
 .wm54-play-actions output{min-width:38px;font:600 11px/1.2 system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
 .wm54-play-controls-status{max-width:190px;padding:4px 7px;border-radius:5px;background:#172436;color:#fff4d8;font-size:11px}
 @media(max-width:530px){.wm54-play-toolbar{flex-direction:column}}
+.main-look{width:min(660px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:1px solid #6e5c49;border-radius:18px;background:#18263a;color:#f7ebd9;box-shadow:0 22px 76px #050c18b8;overflow:auto}
+.main-look::backdrop{background:#111a27cf}
+.main-look form{padding:clamp(16px,4vw,30px)}.main-look h1{margin:0 0 18px;font-size:clamp(22px,5vw,30px);letter-spacing:-.03em}
+.main-look-layout{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(154px,1fr);gap:clamp(12px,4vw,26px);align-items:center}
+.main-look canvas{display:block;width:100%;max-height:40dvh;object-fit:contain;border:1px solid #957651;border-radius:13px;background:radial-gradient(ellipse at 50% 66%,#e2c99f 2%,#b58e63 92%)}
+.main-look-fields{display:grid;gap:10px}.main-look-fields label{display:grid;gap:4px;font-size:12px;font-weight:750;color:#ead8bf}
+.main-look select{width:100%;min-height:38px;padding:6px 9px;background:#243751;color:#fff3de;border:1px solid #60748b;border-radius:7px;font-size:14px}
+.main-look footer{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:20px}.main-look footer button{margin-left:auto;border:1px solid #e7b981;border-radius:8px;background:#e7b981;color:#221c17;padding:10px 19px;min-height:42px;font-weight:800}.main-look footer button:disabled{opacity:.55}
+.main-look [role="status"]{font-size:12px;color:#e9c6a1}
 .wm54-play-message{
  position:absolute;z-index:10;left:50%;top:30%;transform:translateX(-50%);
  width:max-content;max-width:calc(100% - 32px);padding:14px 18px;margin:0;
@@ -606,6 +615,7 @@ body.wm35-server .wm35-manual-folder{display:none}
 </div>
 </aside>
 </main></div>
+<dialog id="mainLookDialog" class="main-look" aria-labelledby="mainLookTitle"><form id="mainLookForm"><h1 id="mainLookTitle">Chọn nhân vật</h1><div class="main-look-layout"><canvas id="mainLookPreview" width="230" height="280" aria-label="Ảnh xem trước nhân vật"></canvas><div id="mainLookFields" class="main-look-fields"></div></div><footer><span id="mainLookStatus" role="status"></span><button id="mainLookStart" type="submit" disabled>Vào game</button></footer></form></dialog>
 <div id="gameCharacterModal" class="game-char-overlay" hidden role="dialog" aria-modal="true" aria-label="Chọn nhân vật chính">
  <div class="game-char-dialog"><div class="game-char-header"><div><b>🎮 Game Simulation</b><p>Chọn Main Character trước khi bắt đầu</p></div><button id="gameCharClose" type="button" class="btn">✕</button></div>
  <div id="gameCharList" class="game-char-list"></div>
@@ -2711,8 +2721,9 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="wm38_ground.js"></script>
 <script src="wm30_menu.js"></script>
 <script src="wm45_library.js?v=60"></script>
-<script src="main_character_settings.js?v=64"></script>
-<script src="game_sim.js?v=65"></script>
+<script src="main_character_settings.js?v=66"></script>
+<script src="game_sim.js?v=66"></script>
+<script src="main_appearance.js?v=1"></script>
 <script src="contact_zones.js?v=63"></script>
 <script>
 let gameplayAtmosphere=null;
@@ -2923,27 +2934,17 @@ async function openPlayableMap(){
    message.textContent='Chưa có bản đồ đã lưu. Hãy lưu bản đồ trong Builder.';
    return;
   }
-  const characters=wm46Chars();
-  const selectedId=WM29.asset.gamePreview?.selectedCharacterId;
-  const character=characters.find(item=>item.id===selectedId)||characters[0];
-  if(!character){
-   message.textContent='Chưa có nhân vật chính trong thư viện.';
-   return;
-  }
-  setTool('pan');
-  showGrid=false;
-  resize();
-  fitMap();
-  wm46Game.selected=character;
-  wm48UseCharacterDefaults(character);
-  wm46Start();
-  if(wm46Game.active){
-   message.remove();
-   buildGameplayMinimap();
-   addGameplayAtmosphere();
-   addGameplayViewControls();
-  }
-  else message.textContent='Map cần có một vị trí mà nhân vật có thể đứng.';
+  const characters=wm46Chars(),baseMain=characters.find(char=>char.id==='main')||characters[0];
+  if(!baseMain){message.textContent='Chưa có nhân vật chính trong thư viện.';return;}
+  setTool('pan');showGrid=false;resize();fitMap();
+  message.textContent='';
+  chooseMainAppearance(baseMain,(character,appearance)=>{
+   wm46Game.selected=character;wm46Game.appearance=appearance;wm46Game.appearanceMotionSource=baseMain;
+   wm48UseCharacterDefaults(baseMain);
+   wm46Start();
+   if(!wm46Game.active){message.textContent='Map cần có một vị trí mà nhân vật có thể đứng.';return;}
+   message.remove();buildGameplayMinimap();addGameplayAtmosphere();addGameplayViewControls();
+  });
  }catch(error){
   console.error(error);
   message.textContent='Không tải được bản đồ đã lưu.';

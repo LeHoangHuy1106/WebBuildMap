@@ -50,7 +50,7 @@ class Handler(SimpleHTTPRequestHandler):
         if PUBLIC:
             if endpoint=='/':
                 self.send_response(302);self.send_header('Location','/view/');self.end_headers();return
-            allowed_scripts={'/map_edit_stroke.js','/supplemental_tiles.js','/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/contact_zones.js','/view/index.html','/api/state'}
+            allowed_scripts={'/map_edit_stroke.js','/supplemental_tiles.js','/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/main_appearance.js','/contact_zones.js','/view/index.html','/api/state'}
             decoded=unquote(endpoint)
             allowed_data=decoded in {'/Data/'+f for f in ALLOWED}
             allowed_image=decoded.startswith('/Asset/Sprites/') and '..' not in decoded.split('/') and Path(decoded).suffix.lower() in {'.png','.jpg','.jpeg','.webp'}

@@ -50,8 +50,9 @@ function wm48WalkIndex(step,trackLength,diagonal){
  return Math.floor(step*(diagonal?trackLength/6:1))%Math.max(1,trackLength);
 }
 const wm48StyledMainFrames=new WeakMap();
-function wm48DrawMainArt(g,img,x,y,width,height){
- let styled=wm48StyledMainFrames.get(img);
+function wm48DrawMainArt(g,img,x,y,width,height,appearance=null){
+ const art=appearance&&typeof mainLookBitmap==='function'?mainLookBitmap(img,appearance):img;
+ let styled=wm48StyledMainFrames.get(art);
  if(!styled){
   const w=img.naturalWidth,h=img.naturalHeight;
   const radius=Math.max(1,h*.007);
@@ -62,16 +63,16 @@ function wm48DrawMainArt(g,img,x,y,width,height){
   const brush=canvas.getContext('2d');
   for(let side=0;side<8;side++){
    const angle=side*Math.PI/4;
-   brush.drawImage(img,padding+Math.cos(angle)*radius,padding+Math.sin(angle)*radius);
+   brush.drawImage(art,padding+Math.cos(angle)*radius,padding+Math.sin(angle)*radius);
   }
   brush.globalCompositeOperation='source-in';
   brush.fillStyle='rgba(56,36,26,.72)';
   brush.fillRect(0,0,canvas.width,canvas.height);
   brush.globalCompositeOperation='source-over';
   brush.filter='contrast(1.10) saturate(1.04)';
-  brush.drawImage(img,padding,padding);
+  brush.drawImage(art,padding,padding);
   styled={canvas,padding};
-  wm48StyledMainFrames.set(img,styled);
+  wm48StyledMainFrames.set(art,styled);
  }
  const offsetX=styled.padding*width/img.naturalWidth;
  const offsetY=styled.padding*height/img.naturalHeight;
