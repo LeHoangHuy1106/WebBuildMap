@@ -11,6 +11,24 @@ function assetSortIdentity(category,record){
  if(category.startsWith('Constructions/'))return category+'/'+record.id;
  return category+'/'+record.id;
 }
+function assetCasts2DShadow(key){
+ return typeof WM29==='undefined'||WM29.asset?.assetShadows?.[key]!==false;
+}
+function setAsset2DShadow(key,enabled){
+ if(enabled){if(WM29.asset.assetShadows)delete WM29.asset.assetShadows[key];}
+ else (WM29.asset.assetShadows??={})[key]=false;
+}
+function assetSettingsShadowKey(category,record){
+ if(category==='Traffic'&&/^traffic_light_(red|yellow|green)$/i.test(record.id))return 'Traffic/Level_'+record.level+'/traffic_light';
+ if(category==='Roads'&&[11,12].includes(Number(record.code||record.id)%100))return assetSortIdentity(category,record);
+ if(['Deco','Vehicles/Cars','Vehicles/Bikes','Pedestrians'].includes(category))return assetSortIdentity(category,record);
+ return null;
+}
+function trafficSignalCasts2DShadow(state){
+ const level=activeMapLevel(),selected=ASSET_MANIFEST.trafficLevels?.[level]||[];
+ const sourceLevel=selected.some(row=>row.path===LIGHT_SOURCES[state]&&row.id.toLowerCase()==='traffic_light_'+state)?level:4;
+ return assetCasts2DShadow('Traffic/Level_'+sourceLevel+'/traffic_light');
+}
 function assetSortPreviewPath(category,record){
  if(category==='Vehicles/Bikes')return record.right||record.path||'';
  if(category==='Pedestrians')return record.frames?.down?.[0]||record.path||'';
@@ -117,6 +135,9 @@ function openAssetSettings(category,record,preferredLevel=null){
  const st=assetSettingState;
  st.sourceRecord=assetSettingsCanonicalRecord(category,record);
  st.category=category;st.baseKey=assetSortIdentity(category,st.sourceRecord);
+ st.shadowKey=assetSettingsShadowKey(category,st.sourceRecord);
+ $('assetShadow2DWrap').hidden=!st.shadowKey;
+ $('assetShadow2D').checked=assetCasts2DShadow(st.shadowKey);
  st.defaultY=assetDefaultSortY(category);st.sortEnabled=assetSupportsYSort(category);
  st.dragging=false;st.image=null;st.rect=null;st.key='';st.pendingY={};
  const isCar=category==='Vehicles/Cars';
@@ -136,7 +157,7 @@ function openAssetSettings(category,record,preferredLevel=null){
  $('assetSettingsTitle').textContent=category+' / '+st.sourceRecord.id;
  $('assetSortYInput').disabled=!st.sortEnabled;
  $('assetSortReset').disabled=!st.sortEnabled;
- $('assetSortApply').disabled=!st.sortEnabled;
+ $('assetSortApply').disabled=!st.sortEnabled&&!st.shadowKey;
  const t=assetSettingsFrameType(category);
  const editableFrames=t&&!(t==='deco'&&st.sourceRecord.frames?.some(f=>f.folderLevel));
  $('assetSettingsFrames').hidden=!editableFrames;
@@ -167,7 +188,7 @@ function drawAssetSettingsPreview(){
  const scale=nw&&nh?Math.min(maxW/nw,maxH/nh):1;
  const dw=nw*scale,dh=nh*scale,x=(W-dw)/2,y=(H-dh)/2+10;
  if(nw&&nh){
-  if(assetSettingState.category==='Deco'&&typeof wm38PaintGround==='function')wm38PaintGround(g,x+dw/2,y+dh,dw,dh,wm38DecoDraft);
+  if(assetSettingState.category==='Deco'&&$('assetShadow2D').checked&&typeof wm38PaintGround==='function')wm38PaintGround(g,x+dw/2,y+dh,dw,dh,wm38DecoDraft);
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(img,x,y,dw,dh);
   if(assetSettingState.category==='Deco'&&window.wm42DecoGroundDragActive&&wm38DecoDraft?.enabled)wm42GroundGuide(g,wm42GroundBox(x,y,dw,dh,wm38DecoDraft));
   assetSettingState.rect={x,y,width:dw,height:dh};
@@ -232,6 +253,7 @@ function applyAssetSortSettings(){
   }
   try{localStorage.setItem(ASSET_SORT_STORAGE,JSON.stringify({version:2,points:ASSET_MANIFEST.assetSortY}))}catch(e){console.warn('Cannot persist Asset Settings',e)}
  }
+ if(st.shadowKey)setAsset2DShadow(st.shadowKey,$('assetShadow2D').checked);
  if(typeof drawDecoPreview==='function'&&$('decoModal')&&!$('decoModal').hidden)drawDecoPreview();
  if(typeof drawBuildingPreview==='function'&&$('buildingModal')&&!$('buildingModal').hidden)drawBuildingPreview();
  const frameType=assetSettingsFrameType(st.category);
@@ -247,6 +269,7 @@ $('assetSortReset').onclick=()=>{assetSettingState.value=assetSettingState.categ
 $('assetSortExport').onclick=exportAssetSortSettings;
 $('assetSettingsExportFooter').onclick=exportAssetSortSettings;
 $('assetSortApply').onclick=applyAssetSortSettings;
+$('assetShadow2D').onchange=()=>drawAssetSettingsPreview();
 $('assetSortYInput').oninput=e=>{
  if(!assetSettingState.sortEnabled)return;const value=Number(e.target.value);
  if(e.target.value.trim()!==''&&Number.isFinite(value)&&value>=0&&value<=100){assetSettingState.value=value/100;assetSettingState.pendingY[assetSettingState.key]=assetSettingState.value;assetSettingsRenderLevelPills();drawAssetSettingsPreview()}

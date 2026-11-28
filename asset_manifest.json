@@ -1420,13 +1420,642 @@
     ]
   },
   "deco": {
-    "1": [],
+    "1": [
+      {
+        "id": "deco_Level_1/asset_level_1_1_001",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png?art=18ec17214e0b9574-12871",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_1_002",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_002.png?art=18ec172156f0c538-1d594",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_002.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_1_003",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png?art=18ec172167f8b494-261d1",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_1_004",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_004.png?art=18ec17217f813474-27d48",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_004.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_1_005",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_005.png?art=18ec17218bc2b53c-2e85f",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_005.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_1_006",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png?art=18ec17219dea989c-4e06c",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_001",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_001.png?art=18ec1721b1f27954-34eba",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_001.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_013",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_013.png?art=18ec1721bf2206bc-28d06",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_013.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_026",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_026.png?art=18ec1721c80b7efc-12466",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_026.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_035",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png?art=18ec1721d3c330dc-1baee",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_040",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_040.png?art=18ec1721dc733bf0-25f36",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_040.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_043",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_043.png?art=18ec1721f225bf04-186dd",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_043.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_046",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_046.png?art=18ec1721fb9b1070-29162",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_046.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_055",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_055.png?art=18ec17220c4c1cd4-29d57",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_055.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_2_066",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_066.png?art=18ec172217df03f4-26736",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_066.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_001",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png?art=18ec172223adac58-251ae",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_013",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_013.png?art=18ec172239e7db10-20fb9",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_013.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_016",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_016.png?art=18ec172244456bf4-21166",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_016.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_025",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_025.png?art=18ec17224c417adc-10c58",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_025.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_038",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_038.png?art=18ec172259b426b0-188f0",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_038.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_039",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_039.png?art=18ec172264b4e4a0-18b09",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_039.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_040",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_040.png?art=18ec1722713d601c-24390",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_040.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_062",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_062.png?art=18ec17227c53e700-1986e",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_062.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_064",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_064.png?art=18ec1722877ae458-1d1e8",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_064.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/asset_level_1_4_072",
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png?art=18ec1722973389b8-1b93a",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      }
+    ],
     "2": [],
     "3": [],
     "4": [],
     "5": []
   },
-  "decoGroups": {},
+  "decoGroups": {
+    "Level_1": [
+      {
+        "id": "asset_level_1_1_001",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_1_001",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_1_001",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png?art=18ec17214e0b9574-12871",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png?art=18ec17214e0b9574-12871",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png"
+      },
+      {
+        "id": "asset_level_1_1_002",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_1_002",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_1_002",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_002.png?art=18ec172156f0c538-1d594",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_002.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_002.png?art=18ec172156f0c538-1d594",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_002.png"
+      },
+      {
+        "id": "asset_level_1_1_003",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_1_003",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_1_003",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png?art=18ec172167f8b494-261d1",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png?art=18ec172167f8b494-261d1",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png"
+      },
+      {
+        "id": "asset_level_1_1_004",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_1_004",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_1_004",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_004.png?art=18ec17217f813474-27d48",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_004.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_004.png?art=18ec17217f813474-27d48",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_004.png"
+      },
+      {
+        "id": "asset_level_1_1_005",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_1_005",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_1_005",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_005.png?art=18ec17218bc2b53c-2e85f",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_005.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_005.png?art=18ec17218bc2b53c-2e85f",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_005.png"
+      },
+      {
+        "id": "asset_level_1_1_006",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_1_006",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_1_006",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png?art=18ec17219dea989c-4e06c",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png?art=18ec17219dea989c-4e06c",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png"
+      },
+      {
+        "id": "asset_level_1_2_001",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_001",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_001",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_001.png?art=18ec1721b1f27954-34eba",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_001.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_001.png?art=18ec1721b1f27954-34eba",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_001.png"
+      },
+      {
+        "id": "asset_level_1_2_013",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_013",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_013",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_013.png?art=18ec1721bf2206bc-28d06",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_013.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_013.png?art=18ec1721bf2206bc-28d06",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_013.png"
+      },
+      {
+        "id": "asset_level_1_2_026",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_026",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_026",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_026.png?art=18ec1721c80b7efc-12466",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_026.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_026.png?art=18ec1721c80b7efc-12466",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_026.png"
+      },
+      {
+        "id": "asset_level_1_2_035",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_035",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_035",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png?art=18ec1721d3c330dc-1baee",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png?art=18ec1721d3c330dc-1baee",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png"
+      },
+      {
+        "id": "asset_level_1_2_040",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_040",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_040",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_040.png?art=18ec1721dc733bf0-25f36",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_040.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_040.png?art=18ec1721dc733bf0-25f36",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_040.png"
+      },
+      {
+        "id": "asset_level_1_2_043",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_043",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_043",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_043.png?art=18ec1721f225bf04-186dd",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_043.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_043.png?art=18ec1721f225bf04-186dd",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_043.png"
+      },
+      {
+        "id": "asset_level_1_2_046",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_046",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_046",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_046.png?art=18ec1721fb9b1070-29162",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_046.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_046.png?art=18ec1721fb9b1070-29162",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_046.png"
+      },
+      {
+        "id": "asset_level_1_2_055",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_055",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_055",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_055.png?art=18ec17220c4c1cd4-29d57",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_055.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_055.png?art=18ec17220c4c1cd4-29d57",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_055.png"
+      },
+      {
+        "id": "asset_level_1_2_066",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_2_066",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_2_066",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_066.png?art=18ec172217df03f4-26736",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_066.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_2_066.png?art=18ec172217df03f4-26736",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_066.png"
+      },
+      {
+        "id": "asset_level_1_4_001",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_001",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_001",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png?art=18ec172223adac58-251ae",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png?art=18ec172223adac58-251ae",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png"
+      },
+      {
+        "id": "asset_level_1_4_013",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_013",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_013",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_013.png?art=18ec172239e7db10-20fb9",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_013.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_013.png?art=18ec172239e7db10-20fb9",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_013.png"
+      },
+      {
+        "id": "asset_level_1_4_016",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_016",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_016",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_016.png?art=18ec172244456bf4-21166",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_016.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_016.png?art=18ec172244456bf4-21166",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_016.png"
+      },
+      {
+        "id": "asset_level_1_4_025",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_025",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_025",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_025.png?art=18ec17224c417adc-10c58",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_025.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_025.png?art=18ec17224c417adc-10c58",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_025.png"
+      },
+      {
+        "id": "asset_level_1_4_038",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_038",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_038",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_038.png?art=18ec172259b426b0-188f0",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_038.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_038.png?art=18ec172259b426b0-188f0",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_038.png"
+      },
+      {
+        "id": "asset_level_1_4_039",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_039",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_039",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_039.png?art=18ec172264b4e4a0-18b09",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_039.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_039.png?art=18ec172264b4e4a0-18b09",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_039.png"
+      },
+      {
+        "id": "asset_level_1_4_040",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_040",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_040",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_040.png?art=18ec1722713d601c-24390",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_040.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_040.png?art=18ec1722713d601c-24390",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_040.png"
+      },
+      {
+        "id": "asset_level_1_4_062",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_062",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_062",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_062.png?art=18ec17227c53e700-1986e",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_062.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_062.png?art=18ec17227c53e700-1986e",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_062.png"
+      },
+      {
+        "id": "asset_level_1_4_064",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_064",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_064",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_064.png?art=18ec1722877ae458-1d1e8",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_064.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_064.png?art=18ec1722877ae458-1d1e8",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_064.png"
+      },
+      {
+        "id": "asset_level_1_4_072",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/asset_level_1_4_072",
+        "frames": [
+          {
+            "id": "deco_Level_1/asset_level_1_4_072",
+            "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png?art=18ec1722973389b8-1b93a",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png?art=18ec1722973389b8-1b93a",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png"
+      }
+    ]
+  },
   "decoSortPoints": {},
   "decoLights": {
     "Deco/_flat/108.decor": [
@@ -2471,546 +3100,624 @@
         "assetId": "houses_673f13e91e78",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_001.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec1695d1ee0d04-412fd"
       },
       {
         "id": "image 89_002",
         "assetId": "houses_b0b7bcb62192",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_002.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec1695fa6f04e0-3a146"
       },
       {
         "id": "image 89_003",
         "assetId": "houses_5a92f16a547f",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_003.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec1696167005b8-54fea"
       },
       {
         "id": "image 89_011",
         "assetId": "houses_e4e13b5703e7",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_011.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec1696389f36cc-43989"
       },
       {
         "id": "image 89_012",
         "assetId": "houses_5e61659e0d7b",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_012.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16965e4d0368-46395"
       },
       {
         "id": "image 89_013",
         "assetId": "houses_231953727c06",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 89_013.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec169688b4da54-3f997"
       },
       {
         "id": "image 91_001",
         "assetId": "houses_100bb0f09766",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_001.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec1696aeedaebc-44578"
       },
       {
         "id": "image 91_003",
         "assetId": "houses_d01ed6b48869",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_003.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec1696dd8d5d80-43237"
       },
       {
         "id": "image 91_004",
         "assetId": "houses_a14b99238c56",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_004.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16970a836064-4875c"
       },
       {
         "id": "image 91_005",
         "assetId": "houses_fb828ded7fd5",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_005.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec169731a44500-44b92"
       },
       {
         "id": "image 91_006",
         "assetId": "houses_4c95d15a404d",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_006.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec169759255330-4cc49"
       },
       {
         "id": "image 91_007",
         "assetId": "houses_3630cf238419",
         "path": "Asset/Sprites/Constructions/Level_1/Houses/image 91_007.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16978ddf59b8-47cc9"
       },
       {
         "id": "house_01",
         "assetId": "houses_0acca15807bc",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_01.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-4750b"
       },
       {
         "id": "house_02",
         "assetId": "houses_7d195fa316ac",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_02.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-43ae1"
       },
       {
         "id": "house_03",
         "assetId": "houses_4551bd99d0c7",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_03.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-3fdf6"
       },
       {
         "id": "house_04",
         "assetId": "houses_eee208325558",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_04.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-4c58f"
       },
       {
         "id": "house_05",
         "assetId": "houses_5d3a2cf5a271",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_05.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-4552a"
       },
       {
         "id": "house_06",
         "assetId": "houses_57c5c41e4914",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_06.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-422bd"
       },
       {
         "id": "house_07",
         "assetId": "houses_fd6d37ace345",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_07.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-467ab"
       },
       {
         "id": "house_08",
         "assetId": "houses_84de1fb44bee",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_08.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-465d4"
       },
       {
         "id": "house_09",
         "assetId": "houses_4f6106964c58",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_09.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-49082"
       },
       {
         "id": "house_10",
         "assetId": "houses_6c40e4fbdd84",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_10.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-44609"
       },
       {
         "id": "house_11",
         "assetId": "houses_b7f6d4c86380",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_11.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-42ec3"
       },
       {
         "id": "house_12",
         "assetId": "houses_fe6f684b1964",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_12.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-41609"
       },
       {
         "id": "house_13",
         "assetId": "houses_74863135202e",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_13.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-43b62"
       },
       {
         "id": "house_14",
         "assetId": "houses_971479b0f342",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_14.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-403a7"
       },
       {
         "id": "house_15",
         "assetId": "houses_b7339474f266",
         "path": "Asset/Sprites/Constructions/Level_2/Houses/house_15.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-441d5"
       },
       {
         "id": "house_01",
         "assetId": "houses_30cdb8c7a423",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_01.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-31b3c"
       },
       {
         "id": "house_02",
         "assetId": "houses_c2633c2e169b",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_02.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-355aa"
       },
       {
         "id": "house_03",
         "assetId": "houses_fed1339ad6a9",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_03.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-39f23"
       },
       {
         "id": "house_04",
         "assetId": "houses_e3296076b05c",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_04.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-352f7"
       },
       {
         "id": "house_05",
         "assetId": "houses_f336697f260c",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_05.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-3cfe0"
       },
       {
         "id": "house_06",
         "assetId": "houses_da8a0e8388fb",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_06.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-42b27"
       },
       {
         "id": "house_07",
         "assetId": "houses_48ce25efbc95",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_07.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-3699a"
       },
       {
         "id": "house_08",
         "assetId": "houses_58d58480a579",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_08.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-3bc6c"
       },
       {
         "id": "house_09",
         "assetId": "houses_cc7b67496822",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_09.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-41772"
       },
       {
         "id": "house_10",
         "assetId": "houses_2aa1acec97f7",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_10.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-40143"
       },
       {
         "id": "house_11",
         "assetId": "houses_86b83b67c433",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_11.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-40bdd"
       },
       {
         "id": "house_12",
         "assetId": "houses_d8bce1691c2e",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_12.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-3aaf6"
       },
       {
         "id": "house_13",
         "assetId": "houses_de12ddde7972",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_13.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-3e999"
       },
       {
         "id": "house_14",
         "assetId": "houses_b48b16bb7f6c",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_14.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-3e584"
       },
       {
         "id": "house_15",
         "assetId": "houses_27e37fe7293d",
         "path": "Asset/Sprites/Constructions/Level_3/Houses/house_15.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-3e640"
       },
       {
         "id": "house_01",
         "assetId": "houses_69ca7a2ee797",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_01.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-3abcf"
       },
       {
         "id": "house_02",
         "assetId": "houses_bedee9a73093",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_02.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-45a85"
       },
       {
         "id": "house_03",
         "assetId": "houses_a774c8e82163",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_03.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-3a6a3"
       },
       {
         "id": "house_04",
         "assetId": "houses_338f1182b7d9",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-40ebc"
       },
       {
         "id": "house_04_01",
         "assetId": "houses_ff32a3331267",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_01.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-5293e"
       },
       {
         "id": "house_04_02",
         "assetId": "houses_c901cc7a9ea9",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_02.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-7b39b"
       },
       {
         "id": "house_04_03",
         "assetId": "houses_7b78e0c60d1c",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_03.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-7cc11"
       },
       {
         "id": "house_04_04",
         "assetId": "houses_4806713ccbad",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_04.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-85a15"
       },
       {
         "id": "house_04_05",
         "assetId": "houses_76e743f26cf1",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_05.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-821ed"
       },
       {
         "id": "house_04_06",
         "assetId": "houses_c59ab5c32caa",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_04_06.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-80969"
       },
       {
         "id": "house_05",
         "assetId": "houses_25745166b7fe",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_05.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-52002"
       },
       {
         "id": "house_06",
         "assetId": "houses_d5ba30f0394d",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_06.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-4a9ba"
       },
       {
         "id": "house_07",
         "assetId": "houses_3e2e56b32539",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_07.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-53010"
       },
       {
         "id": "house_08",
         "assetId": "houses_28a13439a79a",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_08.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-536ba"
       },
       {
         "id": "house_09",
         "assetId": "houses_dea6b727491c",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_09.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-58d6e"
       },
       {
         "id": "house_10",
         "assetId": "houses_2d5004556739",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_10.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-4339c"
       },
       {
         "id": "house_11",
         "assetId": "houses_43b362057726",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_11.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-47498"
       },
       {
         "id": "house_12",
         "assetId": "houses_129b8215d67a",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_12.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-3e316"
       },
       {
         "id": "house_13",
         "assetId": "houses_893e8d07a230",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_13.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-55356"
       },
       {
         "id": "house_14",
         "assetId": "houses_ff8904597513",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_14.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-52a76"
       },
       {
         "id": "house_15",
         "assetId": "houses_fa361e2089a4",
         "path": "Asset/Sprites/Constructions/Level_4/Houses/house_15.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-57068"
       },
       {
         "id": "house_01",
         "assetId": "houses_58172fbd5f73",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_01.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-2a0e8"
       },
       {
         "id": "house_02",
         "assetId": "houses_e368e7a4a4db",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_02.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-37bda"
       },
       {
         "id": "house_03",
         "assetId": "houses_89314a8ac5d0",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_03.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-3b977"
       },
       {
         "id": "house_04",
         "assetId": "houses_934a376c8cf6",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_04.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-3ebcf"
       },
       {
         "id": "house_05",
         "assetId": "houses_1998a27be34e",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_05.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-42122"
       },
       {
         "id": "house_06",
         "assetId": "houses_09dc0337965e",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_06.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-40c16"
       },
       {
         "id": "house_07",
         "assetId": "houses_355c8e6422b7",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_07.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-2d244"
       },
       {
         "id": "house_08",
         "assetId": "houses_db225eef26bf",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_08.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-385a0"
       },
       {
         "id": "house_09",
         "assetId": "houses_c9c382be2722",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_09.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-49391"
       },
       {
         "id": "house_10",
         "assetId": "houses_e0b64af57d80",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_10.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-44db4"
       },
       {
         "id": "house_11",
         "assetId": "houses_619aa0d3196c",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_11.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-41cdc"
       },
       {
         "id": "house_12",
         "assetId": "houses_5a5bf37282bc",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_12.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-30f4c"
       },
       {
         "id": "house_13",
         "assetId": "houses_0bab42ddea2a",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_13.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-49dcb"
       },
       {
         "id": "house_14",
         "assetId": "houses_618077ea60d8",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_14.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-43bb2"
       },
       {
         "id": "house_15",
         "assetId": "houses_0dbb4f86e588",
         "path": "Asset/Sprites/Constructions/Level_5/Houses/house_15.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-4f394"
       }
     ],
     "interiors": [
@@ -3020,6 +3727,7 @@
         "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_01.png",
         "level": 1,
         "sourceLevel": 1,
+        "revision": "18ea3e9699634400-74490",
         "industry": 1
       },
       {
@@ -3028,6 +3736,7 @@
         "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_02.png",
         "level": 1,
         "sourceLevel": 1,
+        "revision": "18ea3e9699634400-757ef",
         "industry": 2
       },
       {
@@ -3036,6 +3745,7 @@
         "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_03.png",
         "level": 1,
         "sourceLevel": 1,
+        "revision": "18ea3e9699634400-7a2ab",
         "industry": 3
       },
       {
@@ -3044,6 +3754,7 @@
         "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_04.png",
         "level": 1,
         "sourceLevel": 1,
+        "revision": "18ea3e9699634400-7689c",
         "industry": 4
       },
       {
@@ -3052,6 +3763,7 @@
         "path": "Asset/Sprites/Constructions/Level_1/Interiors/01_05.png",
         "level": 1,
         "sourceLevel": 1,
+        "revision": "18ea3e9699634400-740fb",
         "industry": 5
       },
       {
@@ -3060,6 +3772,7 @@
         "path": "Asset/Sprites/Constructions/Level_2/Interiors/02_01.png",
         "level": 2,
         "sourceLevel": 2,
+        "revision": "18ea3e9699634400-7385a",
         "industry": 1
       },
       {
@@ -3068,6 +3781,7 @@
         "path": "Asset/Sprites/Constructions/Level_2/Interiors/02_02.png",
         "level": 2,
         "sourceLevel": 2,
+        "revision": "18ea3e9699634400-7367e",
         "industry": 2
       },
       {
@@ -3076,6 +3790,7 @@
         "path": "Asset/Sprites/Constructions/Level_2/Interiors/02_03.png",
         "level": 2,
         "sourceLevel": 2,
+        "revision": "18ea3e9699634400-7a8bd",
         "industry": 3
       },
       {
@@ -3084,6 +3799,7 @@
         "path": "Asset/Sprites/Constructions/Level_2/Interiors/02_04.png",
         "level": 2,
         "sourceLevel": 2,
+        "revision": "18ea3e9699634400-79090",
         "industry": 4
       },
       {
@@ -3092,6 +3808,7 @@
         "path": "Asset/Sprites/Constructions/Level_2/Interiors/02_05.png",
         "level": 2,
         "sourceLevel": 2,
+        "revision": "18ea3e9699634400-71f0b",
         "industry": 5
       },
       {
@@ -3100,6 +3817,7 @@
         "path": "Asset/Sprites/Constructions/Level_2/Interiors/02_06.png",
         "level": 2,
         "sourceLevel": 2,
+        "revision": "18ea3e9699634400-696ee",
         "industry": 6
       },
       {
@@ -3108,6 +3826,7 @@
         "path": "Asset/Sprites/Constructions/Level_3/Interiors/03_01.png",
         "level": 3,
         "sourceLevel": 3,
+        "revision": "18ea3e9699634400-725b8",
         "industry": 1
       },
       {
@@ -3116,6 +3835,7 @@
         "path": "Asset/Sprites/Constructions/Level_3/Interiors/03_02.png",
         "level": 3,
         "sourceLevel": 3,
+        "revision": "18ea3e9699634400-6f276",
         "industry": 2
       },
       {
@@ -3124,6 +3844,7 @@
         "path": "Asset/Sprites/Constructions/Level_3/Interiors/03_03.png",
         "level": 3,
         "sourceLevel": 3,
+        "revision": "18ea3e9699634400-705c5",
         "industry": 3
       },
       {
@@ -3132,6 +3853,7 @@
         "path": "Asset/Sprites/Constructions/Level_3/Interiors/03_04.png",
         "level": 3,
         "sourceLevel": 3,
+        "revision": "18ea3e9699634400-74aec",
         "industry": 4
       },
       {
@@ -3140,6 +3862,7 @@
         "path": "Asset/Sprites/Constructions/Level_3/Interiors/03_05.png",
         "level": 3,
         "sourceLevel": 3,
+        "revision": "18ea3e9699634400-6cadd",
         "industry": 5
       },
       {
@@ -3148,6 +3871,7 @@
         "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_01.png",
         "level": 4,
         "sourceLevel": 4,
+        "revision": "18ea3e9699634400-79ca4",
         "industry": 1
       },
       {
@@ -3156,6 +3880,7 @@
         "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_02.png",
         "level": 4,
         "sourceLevel": 4,
+        "revision": "18ea3e9699634400-7c7e8",
         "industry": 2
       },
       {
@@ -3164,6 +3889,7 @@
         "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_03.png",
         "level": 4,
         "sourceLevel": 4,
+        "revision": "18ea3e9699634400-7595d",
         "industry": 3
       },
       {
@@ -3172,6 +3898,7 @@
         "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_04.png",
         "level": 4,
         "sourceLevel": 4,
+        "revision": "18ea3e9699634400-789bf",
         "industry": 4
       },
       {
@@ -3180,6 +3907,7 @@
         "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_05.png",
         "level": 4,
         "sourceLevel": 4,
+        "revision": "18ea3e9699634400-70ff9",
         "industry": 5
       },
       {
@@ -3188,6 +3916,7 @@
         "path": "Asset/Sprites/Constructions/Level_4/Interiors/04_06.png",
         "level": 4,
         "sourceLevel": 4,
+        "revision": "18ea3e9699634400-6ae28",
         "industry": 6
       },
       {
@@ -3196,6 +3925,7 @@
         "path": "Asset/Sprites/Constructions/Level_5/Interiors/05_01.png",
         "level": 5,
         "sourceLevel": 5,
+        "revision": "18ea3e9699634400-7cca0",
         "industry": 1
       },
       {
@@ -3204,6 +3934,7 @@
         "path": "Asset/Sprites/Constructions/Level_5/Interiors/05_02.png",
         "level": 5,
         "sourceLevel": 5,
+        "revision": "18ea3e9699634400-7bbfc",
         "industry": 2
       },
       {
@@ -3212,6 +3943,7 @@
         "path": "Asset/Sprites/Constructions/Level_5/Interiors/05_03.png",
         "level": 5,
         "sourceLevel": 5,
+        "revision": "18ea3e9699634400-7a1bd",
         "industry": 3
       },
       {
@@ -3220,6 +3952,7 @@
         "path": "Asset/Sprites/Constructions/Level_5/Interiors/05_04.png",
         "level": 5,
         "sourceLevel": 5,
+        "revision": "18ea3e9699634400-7b2ac",
         "industry": 4
       },
       {
@@ -3228,6 +3961,7 @@
         "path": "Asset/Sprites/Constructions/Level_5/Interiors/05_05.png",
         "level": 5,
         "sourceLevel": 5,
+        "revision": "18ea3e9699634400-6f1ff",
         "industry": 5
       },
       {
@@ -3236,6 +3970,7 @@
         "path": "Asset/Sprites/Constructions/Level_5/Interiors/05_06.png",
         "level": 5,
         "sourceLevel": 5,
+        "revision": "18ea3e9699634400-66859",
         "industry": 6
       }
     ],
@@ -3245,385 +3980,440 @@
         "assetId": "doors_57b6f12867a6",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_01.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16767836c964-36a68"
       },
       {
         "id": "door_02",
         "assetId": "doors_bc99c017ef62",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_02.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec167679126de8-3887f"
       },
       {
         "id": "door_03",
         "assetId": "doors_b5cb3e3e62bd",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_03.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16767a0a1afc-3b776"
       },
       {
         "id": "door_04",
         "assetId": "doors_abb0d43c1cd5",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_04.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16767afe3600-3d94f"
       },
       {
         "id": "door_05",
         "assetId": "doors_701d96191771",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_05.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16767bf9f800-41366"
       },
       {
         "id": "door_06",
         "assetId": "doors_3a852e6ea6a6",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_06.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16767ced8600-3b754"
       },
       {
         "id": "door_07",
         "assetId": "doors_dcb39d69d032",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_07.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16767dbc0e44-3af46"
       },
       {
         "id": "door_08",
         "assetId": "doors_1f064260bec0",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_08.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16767ea275dc-41ba3"
       },
       {
         "id": "door_09",
         "assetId": "doors_ecace4a11836",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_09.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec16767f95fd38-3f410"
       },
       {
         "id": "door_10",
         "assetId": "doors_1cdbfc0ff210",
         "path": "Asset/Sprites/Constructions/Level_1/ClosedDoors/door_10.png",
         "level": 1,
-        "sourceLevel": 1
+        "sourceLevel": 1,
+        "revision": "18ec167680912d84-3f6e3"
       },
       {
         "id": "door_01",
         "assetId": "doors_1452768eb2f5",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_01.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-275cb"
       },
       {
         "id": "door_02",
         "assetId": "doors_afa6a89e9352",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_02.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-23709"
       },
       {
         "id": "door_03",
         "assetId": "doors_9bdd5c4e012e",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_03.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-28131"
       },
       {
         "id": "door_04",
         "assetId": "doors_179d74d9c874",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_04.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-306b3"
       },
       {
         "id": "door_05",
         "assetId": "doors_865830661f06",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_05.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-31507"
       },
       {
         "id": "door_06",
         "assetId": "doors_8c1f1b51d88f",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_06.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-2dffd"
       },
       {
         "id": "door_07",
         "assetId": "doors_d27c523fb518",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_07.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-2dfc2"
       },
       {
         "id": "door_08",
         "assetId": "doors_359253886c76",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_08.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-310e3"
       },
       {
         "id": "door_09",
         "assetId": "doors_4da74ceb0c3f",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_09.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-30d1d"
       },
       {
         "id": "door_10",
         "assetId": "doors_9402f33ac8f2",
         "path": "Asset/Sprites/Constructions/Level_2/ClosedDoors/door_10.png",
         "level": 2,
-        "sourceLevel": 2
+        "sourceLevel": 2,
+        "revision": "18ea3e9699634400-30fc9"
       },
       {
         "id": "door_01",
         "assetId": "doors_532b9370f316",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_01.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-197a6"
       },
       {
         "id": "door_02",
         "assetId": "doors_728b38d674f1",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_02.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-1aea3"
       },
       {
         "id": "door_03",
         "assetId": "doors_8ae1f1a15cc7",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_03.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-1b1a6"
       },
       {
         "id": "door_04",
         "assetId": "doors_82604152aee5",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_04.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-255a7"
       },
       {
         "id": "door_05",
         "assetId": "doors_260b4dd06c40",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_05.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-25721"
       },
       {
         "id": "door_06",
         "assetId": "doors_782149acfa2b",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_06.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-22ca2"
       },
       {
         "id": "door_07",
         "assetId": "doors_baf611778022",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_07.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-25964"
       },
       {
         "id": "door_08",
         "assetId": "doors_eeeb76e28a78",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_08.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-29254"
       },
       {
         "id": "door_09",
         "assetId": "doors_71f4afed6992",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_09.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-1d5a8"
       },
       {
         "id": "door_10",
         "assetId": "doors_02f9af22ae43",
         "path": "Asset/Sprites/Constructions/Level_3/ClosedDoors/door_10.png",
         "level": 3,
-        "sourceLevel": 3
+        "sourceLevel": 3,
+        "revision": "18ea3e9699634400-2164f"
       },
       {
         "id": "door_01",
         "assetId": "doors_a4cd9b4e1a22",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_01.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-1f1c6"
       },
       {
         "id": "door_02",
         "assetId": "doors_3ff5b1450942",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_02.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-1a575"
       },
       {
         "id": "door_03",
         "assetId": "doors_3df632638693",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_03.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-1cfad"
       },
       {
         "id": "door_04",
         "assetId": "doors_be010848ceff",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-27b92"
       },
       {
         "id": "door_04_01",
         "assetId": "doors_bd4ec9800542",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_01.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-e83d"
       },
       {
         "id": "door_04_02",
         "assetId": "doors_898443cecdee",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_02.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-c9c9"
       },
       {
         "id": "door_04_03",
         "assetId": "doors_86f35253b03d",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_03.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-d9d5"
       },
       {
         "id": "door_04_04",
         "assetId": "doors_09fb9108e305",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_04.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-11b62"
       },
       {
         "id": "door_04_05",
         "assetId": "doors_63aa6b41539e",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_04_05.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-12b93"
       },
       {
         "id": "door_05",
         "assetId": "doors_89082e1aab73",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_05.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-2b089"
       },
       {
         "id": "door_06",
         "assetId": "doors_7d207d61538e",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_06.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-24079"
       },
       {
         "id": "door_07",
         "assetId": "doors_462408fad492",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_07.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-273d4"
       },
       {
         "id": "door_08",
         "assetId": "doors_9b7d4a52af92",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_08.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-2bb9c"
       },
       {
         "id": "door_09",
         "assetId": "doors_cf58bff87a17",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_09.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-1efce"
       },
       {
         "id": "door_10",
         "assetId": "doors_9cedbd37e126",
         "path": "Asset/Sprites/Constructions/Level_4/ClosedDoors/door_10.png",
         "level": 4,
-        "sourceLevel": 4
+        "sourceLevel": 4,
+        "revision": "18ea3e9699634400-22e6b"
       },
       {
         "id": "door_01",
         "assetId": "doors_e006ab862095",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_01.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-1eac0"
       },
       {
         "id": "door_02",
         "assetId": "doors_6e793bab4203",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_02.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-1f83c"
       },
       {
         "id": "door_03",
         "assetId": "doors_9b6bbe72b87e",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_03.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-1eebe"
       },
       {
         "id": "door_04",
         "assetId": "doors_23304a41de44",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_04.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-2afb7"
       },
       {
         "id": "door_05",
         "assetId": "doors_a49ebd7cfc92",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_05.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-27bc3"
       },
       {
         "id": "door_06",
         "assetId": "doors_0d075a2ed9f4",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_06.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-23c0b"
       },
       {
         "id": "door_07",
         "assetId": "doors_5890ddc9c2b9",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_07.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-26b5b"
       },
       {
         "id": "door_08",
         "assetId": "doors_8a26e506c1dc",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_08.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-2b1b0"
       },
       {
         "id": "door_09",
         "assetId": "doors_84c32e770012",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_09.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-234e2"
       },
       {
         "id": "door_10",
         "assetId": "doors_f24509d04328",
         "path": "Asset/Sprites/Constructions/Level_5/ClosedDoors/door_10.png",
         "level": 5,
-        "sourceLevel": 5
+        "sourceLevel": 5,
+        "revision": "18ea3e9699634400-220e3"
       }
     ]
   },

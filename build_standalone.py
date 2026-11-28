@@ -7,7 +7,7 @@ import base64
 import json
 import re
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ROOT=Path(__file__).resolve().parent
 MANIFEST=ROOT/'asset_manifest.json'
@@ -18,7 +18,7 @@ OUT=ROOT/'standalone.html'
 def inline(path: str) -> str:
     if not isinstance(path,str) or not path.startswith('Asset/Sprites/'):
         return path
-    local=ROOT/unquote(path)
+    local=ROOT/unquote(urlsplit(path).path)
     if not local.is_file():
         raise FileNotFoundError(f'Asset manifest points to missing file: {path}')
     suffix=local.suffix.lower()
@@ -58,7 +58,7 @@ def build() -> None:
                 asset.setdefault('sourcePath',asset['path']);asset['path']=inline(asset['path'])
     for group in manifest.get('decoGroups',{}).values():
         for asset in group:
-            asset['sourcePath']=asset['path']
+            asset.setdefault('sourcePath',asset['path'])
             asset['path']=inline(asset['path'])
             for frame in asset.get('frames',[]):
                 frame.setdefault('sourcePath',frame['path'])
@@ -77,7 +77,7 @@ def build() -> None:
     assert marker in source, 'Missing manifest script tag'
     source=source.replace(marker, '<script>window.__ASSET_MANIFEST__='+json.dumps(manifest,ensure_ascii=False,separators=(',',':'))+';</script>',1)
     construction=(ROOT/'construction_extension.js').read_text(encoding='utf-8')
-    source=source.replace('<script src="construction_extension.js?ground=8"></script>', '<script>'+construction+'</script>',1)
+    source=source.replace('<script src="construction_extension.js?ground=10"></script>', '<script>'+construction+'</script>',1)
     for script in ('deco_editor.js','asset_settings.js','v29_data.js','wm45_library.js','deco_lights.js','contact_zones.js','deco_scatter.js'):
         contents=(ROOT/script).read_text(encoding='utf-8')
         source=re.sub(r'<script src="'+re.escape(script)+r'(?:\?[^\"]*)?"></script>',lambda _: '<script>'+contents+'</script>',source,count=1)

@@ -7463,6 +7463,81 @@
       "name": "traffic_light_yellow",
       "path": "Asset/Sprites/Traffic/level1/traffic_light_yellow.png",
       "level": 1
+    },
+    "deco_Level_1/asset_level_1_1_002": {
+      "id": "deco_Level_1/asset_level_1_1_002",
+      "kind": "Deco",
+      "name": "asset_level_1_1_002",
+      "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_002.png",
+      "group": "Level_1",
+      "frames": [
+        {
+          "id": "deco_Level_1/asset_level_1_1_002",
+          "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_002.png",
+          "level": 1,
+          "order": 0
+        }
+      ]
+    },
+    "deco_Level_1/asset_level_1_1_003": {
+      "id": "deco_Level_1/asset_level_1_1_003",
+      "kind": "Deco",
+      "name": "asset_level_1_1_003",
+      "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png",
+      "group": "Level_1",
+      "frames": [
+        {
+          "id": "deco_Level_1/asset_level_1_1_003",
+          "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png",
+          "level": 1,
+          "order": 0
+        }
+      ]
+    },
+    "deco_Level_1/asset_level_1_1_004": {
+      "id": "deco_Level_1/asset_level_1_1_004",
+      "kind": "Deco",
+      "name": "asset_level_1_1_004",
+      "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_004.png",
+      "group": "Level_1",
+      "frames": [
+        {
+          "id": "deco_Level_1/asset_level_1_1_004",
+          "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_004.png",
+          "level": 1,
+          "order": 0
+        }
+      ]
+    },
+    "deco_Level_1/asset_level_1_1_005": {
+      "id": "deco_Level_1/asset_level_1_1_005",
+      "kind": "Deco",
+      "name": "asset_level_1_1_005",
+      "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_005.png",
+      "group": "Level_1",
+      "frames": [
+        {
+          "id": "deco_Level_1/asset_level_1_1_005",
+          "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_005.png",
+          "level": 1,
+          "order": 0
+        }
+      ]
+    },
+    "deco_Level_1/asset_level_1_1_006": {
+      "id": "deco_Level_1/asset_level_1_1_006",
+      "kind": "Deco",
+      "name": "asset_level_1_1_006",
+      "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png",
+      "group": "Level_1",
+      "frames": [
+        {
+          "id": "deco_Level_1/asset_level_1_1_006",
+          "path": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png",
+          "level": 1,
+          "order": 0
+        }
+      ]
     }
   },
   "assetSortY": {
@@ -11580,7 +11655,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-28T02:13:55.566Z",
+  "updatedAt": "2026-11-28T03:46:45.697Z",
   "vehicleVisualHeights": {
     "Vehicles/Cars/1.xe": 61,
     "Vehicles/Cars/3.xe": 69,
@@ -12685,7 +12760,7 @@
       }
     },
     "selectedCharacterId": "main",
-    "zoom": 5
+    "zoom": 3.231913205383805
   },
   "simulation": {
     "headlights": {
@@ -12797,8 +12872,12 @@
     },
     "dayNight": {
       "enabled": true,
-      "minute": 317,
+      "minute": 877,
       "speed": 360
     }
+  },
+  "assetShadows": {
+    "Deco/Level_1/asset_level_1_4_038": false,
+    "Deco/Level_1/asset_level_1_4_039": false
   }
 }

@@ -67,6 +67,26 @@ function wm29Reconcile(entry){
   layer.decorations=(layer.decorations||[]).filter(o=>valid.has(key(o.tileX,o.tileY)));
  }
 }
+function wm29ReadTileDecoLevel(x,y,level){
+ const id=key(x,y);
+ if(level===WM29.activeLevel)return decorationsAt(id);
+ const rows=WM29.maps[WM29.activeId]?.levels?.[level]?.decorations||[];
+ return decoClone(rows.filter(item=>key(item.tileX,item.tileY)===id));
+}
+function wm29ApplyTileDecoLevels(change,reverse){
+ const {x,y,levels}=change,id=key(x,y);
+ if(!map.has(id))return;
+ const entry=WM29.maps[WM29.activeId];
+ for(const {level,before,after} of levels){
+  const items=reverse?before:after;
+  if(level===WM29.activeLevel){restoreDecorationsAt(id,items);continue;}
+  const layer=entry.levels[level]||(entry.levels[level]=wm29EmptyLayer());
+  layer.decorations=layer.decorations.filter(item=>key(item.tileX,item.tileY)!==id);
+  layer.decorations.push(...decoClone(items));
+ }
+ clearDecoScatterPreview();
+ if(typeof wm51ResetCache==='function')wm51ResetCache();
+}
 function wm29ShowLevel(lev,skipSnap=false){
  if(!WM29_LEVELS.includes(lev)||!WM29.activeId)return;
  if(!skipSnap)wm29Snap();WM29.busy=true;
@@ -247,6 +267,7 @@ function wm29FlushDraft(){
 async function wm29SaveWorld(silent=false){
  if(!WM29.ready||WM29.busy||window.WM45_VIEW)return;
  clearTimeout(wm29InstallSaveHooks.timer);
+ wm29InstallSaveHooks.timer=null;
  const local=wm29FlushDraft();
  if(!WM29.server){
   wm29CacheAsset();
@@ -417,14 +438,18 @@ async function wm29LoadData(){
  wm29RefreshMapList();
 }
 function wm29InstallSaveHooks(){
+ wm29InstallSaveHooks.timer=null;
  saveSoon=function(){
   if(!WM29.ready||WM29.busy||window.WM45_VIEW)return;
   clearTimeout(wm29InstallSaveHooks.timer);
-  wm29InstallSaveHooks.timer=setTimeout(()=>wm29SaveWorld(true),450);
+  wm29InstallSaveHooks.timer=setTimeout(()=>{
+   wm29InstallSaveHooks.timer=null;
+   wm29SaveWorld(true);
+  },450);
  };
  const saveDraftBeforeClosing=()=>{
   if(!WM29.ready||WM29.busy||window.WM45_VIEW)return;
-  wm29FlushDraft();
+  if(wm29InstallSaveHooks.timer!==null)wm29FlushDraft();
   if(JSON.stringify(WM29.asset.simulation)!==JSON.stringify(serializeSimulationSettings()))wm29CacheAsset();
  };
  window.addEventListener('pagehide',saveDraftBeforeClosing);

@@ -2,6 +2,7 @@
 // UI folders are labels only; moving a card never changes its physical path or identity.
 let wm45DecoFolder=null,wm45BuildKind='houses',wm45BuildLevel=null,wm45Drag=null,wm45Page=0;
 let wm45DecoLevel='all';
+let wm45DecoDragImage=null;
 const wm45PageSize=24;
 function wm45Groups(){WM29.asset.decoLibrary??={folders:{},membership:{}};return WM29.asset.decoLibrary;}
 function wm45Decos(){return Object.values(ASSET_MANIFEST.decoGroups||{}).flat();}
@@ -11,7 +12,30 @@ function wm45Folders(){const d=wm45Groups();const folders={...Object.fromEntries
 function wm45Btn(name,fn){const b=document.createElement('button');b.type='button';b.className='wm45-btn';b.textContent=name;b.onclick=fn;return b;}
 function wm45Bar(...children){const d=document.createElement('div');d.className='wm45-bar';d.append(...children);return d;}
 function wm45Commit(){wm29AssetLocalPersist();renderAssetBrowser();if(!$('decoModal').hidden){updateDecoGroupOptions();renderDecoAssets();}requestDraw();}
-function wm45DragCard(card,data){card.draggable=true;card.ondragstart=e=>{wm45Drag=data;e.dataTransfer.setData('text/plain',JSON.stringify(data));e.dataTransfer.effectAllowed='move';};card.ondragend=()=>{wm45Drag=null;};}
+function wm45DragCard(card,data){
+ card.draggable=true;
+ card.ondragstart=e=>{
+  wm45Drag=data;
+  e.dataTransfer.setData('text/plain',JSON.stringify({kind:data.kind,id:data.id}));
+  e.dataTransfer.effectAllowed='move';
+  if(data.kind==='deco'&&data.path){
+   e.dataTransfer.setData(DECO_MAP_DRAG_TYPE,data.id);
+   e.dataTransfer.effectAllowed='copyMove';
+   if(tool==='decorate'){
+    // The map already renders the sprite at the drop point. Suppress the browser's card preview.
+    if(!wm45DecoDragImage){
+     wm45DecoDragImage=document.createElement('canvas');
+     wm45DecoDragImage.width=wm45DecoDragImage.height=1;
+     wm45DecoDragImage.style.cssText='position:fixed;top:0;left:0;pointer-events:none';
+     wm45DecoDragImage.setAttribute('aria-hidden','true');
+     document.body.append(wm45DecoDragImage);
+    }
+    e.dataTransfer.setDragImage(wm45DecoDragImage,0,0);
+   }
+  }
+ };
+ card.ondragend=()=>{wm45Drag=null;};
+}
 function wm45Drop(node,kind,fn){node.ondragover=e=>{if(wm45Drag?.kind===kind){e.preventDefault();node.classList.add('wm45-drag-over');e.dataTransfer.dropEffect='move';}};node.ondragleave=()=>node.classList.remove('wm45-drag-over');node.ondrop=e=>{e.preventDefault();node.classList.remove('wm45-drag-over');const d=wm45Drag;wm45Drag=null;if(d?.kind===kind)fn(d.id);};}
 function wm45Select(options,current,fn){const s=document.createElement('select');for(const [v,t] of options)s.add(new Option(t,v));s.value=String(current);s.onchange=()=>fn(s.value);return s;}
 function wm45Paged(target,items,build){const max=Math.max(0,Math.ceil(items.length/wm45PageSize)-1);wm45Page=Math.min(wm45Page,max);for(const row of items.slice(wm45Page*wm45PageSize,(wm45Page+1)*wm45PageSize))target.append(build(row));if(max){const label=document.createElement('span');label.textContent=`Trang ${wm45Page+1}/${max+1}`;const prev=wm45Btn('‹',()=>{wm45Page--;renderAssetBrowser()});const next=wm45Btn('›',()=>{wm45Page++;renderAssetBrowser()});prev.disabled=wm45Page===0;next.disabled=wm45Page===max;target.append(wm45Bar(prev,label,next));}}
@@ -35,7 +59,10 @@ renderDecoAssetBrowser=function(target){
   const frame=frames[0],card=spriteCard({...row,path:frame?.path||row.path,level:frame?.level},'Deco');
   card.querySelector('.asset-badge').textContent=frames.length===1&&frame.level?'Level '+frame.level:frames.length+' PNG';
   if(frames.length>1){const strip=document.createElement('div');strip.className='wm45-frame-strip';for(const f of frames){const im=document.createElement('img');im.src=f.path;im.loading='lazy';im.title='Level '+(f.level||'?');strip.append(im);}card.append(strip);}
-  const s=wm45Select(Object.entries(folders),wm45DecoFolderOf(row),v=>wm45MoveDeco(row.assetId,v));s.title='Chuyển nhóm Deco';s.onclick=e=>e.stopPropagation();card.append(s);wm45DragCard(card,{kind:'deco',id:row.assetId});return card;
+  const s=wm45Select(Object.entries(folders),wm45DecoFolderOf(row),v=>wm45MoveDeco(row.assetId,v));s.title='Chuyển nhóm Deco';s.onclick=e=>e.stopPropagation();card.append(s);
+  for(const image of card.querySelectorAll('img'))image.draggable=false;
+  card.title='Trong chế độ Trang trí, kéo Deco lên ô trên bản đồ để đặt.';
+  wm45DragCard(card,{kind:'deco',id:row.assetId,group:row.group,assetId:row.id,path:frame?.path||row.path});return card;
  });
 };
 function wm45MoveConstruction(id,lev){const row=['houses','doors'].flatMap(k=>ASSET_MANIFEST.constructionAssets[k]||[]).find(a=>a.assetId===id);if(!row)return;WM29.asset.constructionLevels??={};WM29.asset.constructionLevels[id]=Number(lev);row.level=Number(lev);loadConstructionRegistry(ASSET_MANIFEST);wm45Commit();}

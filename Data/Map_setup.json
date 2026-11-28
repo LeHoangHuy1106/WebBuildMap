@@ -13,7 +13,7 @@
       "schemaVersion": 5,
       "tileSize": 120,
       "createdAt": "2026-11-27T00:00:00+07:00",
-      "updatedAt": "2026-11-28T02:13:55.549Z",
+      "updatedAt": "2026-11-28T03:46:45.678Z",
       "generatedBounds": {
         "x": 0,
         "y": 0,
@@ -31507,6 +31507,19 @@
               "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png"
             },
             {
+              "id": "deco_mwzvbwub_z37k7t",
+              "tileX": 2,
+              "tileY": 2,
+              "x": -0.8,
+              "y": 11.3,
+              "width": 107.5,
+              "height": 99.83,
+              "group": "Level_1",
+              "assetId": "asset_level_1_1_006",
+              "rotation": 0,
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_006.png"
+            },
+            {
               "id": "deco_mwyt22je_ob4r49",
               "tileX": 4,
               "tileY": 11,
@@ -31635,6 +31648,32 @@
               "assetId": "asset_level_1_1_001",
               "rotation": 0,
               "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_001.png"
+            },
+            {
+              "id": "deco_mwzv3e7g_qjjqay",
+              "tileX": 1,
+              "tileY": 4,
+              "x": 21.4,
+              "y": -33,
+              "width": 48.3,
+              "height": 27,
+              "group": "Level_1",
+              "assetId": "asset_level_1_2_035",
+              "rotation": 0,
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png"
+            },
+            {
+              "id": "deco_mwzv3fcz_p74jw9",
+              "tileX": 1,
+              "tileY": 4,
+              "x": -30.5,
+              "y": -36.2,
+              "width": 42.6,
+              "height": 23.8,
+              "group": "Level_1",
+              "assetId": "asset_level_1_2_035",
+              "rotation": 0,
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png"
             },
             {
               "id": "deco_mwzpkm6e_t9mx8y",
@@ -32025,6 +32064,45 @@
               "assetId": "asset_level_1_1_008",
               "rotation": 0,
               "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_008.png"
+            },
+            {
+              "id": "deco_mwzva4q4_ygqre0",
+              "tileX": 4,
+              "tileY": 2,
+              "x": -41.7,
+              "y": 57.2,
+              "width": 31.36,
+              "height": 47.78,
+              "group": "Level_1",
+              "assetId": "asset_level_1_1_003",
+              "rotation": 0,
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png"
+            },
+            {
+              "id": "deco_mwzvaqx7_nbc86s",
+              "tileX": 4,
+              "tileY": 2,
+              "x": -0.2,
+              "y": 57.5,
+              "width": 34.5,
+              "height": 52.57,
+              "group": "Level_1",
+              "assetId": "asset_level_1_1_003",
+              "rotation": 0,
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png"
+            },
+            {
+              "id": "deco_mwzvb3gb_a59vq7",
+              "tileX": 4,
+              "tileY": 2,
+              "x": 10.3,
+              "y": 58.6,
+              "width": 28.01,
+              "height": 20.34,
+              "group": "Level_1",
+              "assetId": "asset_level_1_2_001",
+              "rotation": 0,
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_001.png"
             }
           ]
         },

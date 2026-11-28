@@ -66,11 +66,22 @@ function rectDefaults(item){const im=constructionImages.get(item.path);const w=i
 function copyRect(r){return{x:Number(r.x)||0,y:Number(r.y)||0,width:Number(r.width)||0,height:Number(r.height)||0}}
 function rectify(r,w,h){const x=Math.min(Math.max(0,r.x),w-2),y=Math.min(Math.max(0,r.y),h-2);return{x,y,width:Math.min(Math.max(2,r.width),w-x),height:Math.min(Math.max(2,r.height),h-y)}}
 function rectForHouse(item){if(!item)return null;const im=constructionImage(item.path);const record=houseRects.get(item.id)||rectDefaults(item);if(!im?.naturalWidth)return record.rect;return rectify(copyRect(record.rect),im.naturalWidth,im.naturalHeight)}
+function versionConstructionSprite(row){
+ if(!row.revision||!row.path?.startsWith('Asset/Sprites/'))return row;
+ const separator=row.path.includes('?')?'&':'?';
+ return {...row,sourcePath:row.sourcePath||row.path,path:row.path+separator+'art='+encodeURIComponent(row.revision)};
+}
 function loadConstructionRegistry(manifest){
  constructionShadowCache.clear();
  if(typeof wm51ResetCache==='function')wm51ResetCache();
  const incoming=manifest?.constructionAssets||{};
- constructionRegistry={houses:(incoming.houses||[]).map(h=>({...h,level:Number(h.level),sourceId:h.sourceId||h.id,id:wm44HouseIdentity(h)})),interiors:[...(incoming.interiors||[])],doors:(incoming.doors||[]).map(d=>({...d,sourceId:d.sourceId||d.id,id:d.assetId||d.id}))};
+ constructionRegistry={
+  houses:(incoming.houses||[]).map(h=>({...versionConstructionSprite(h),level:Number(h.level),sourceId:h.sourceId||h.id,id:wm44HouseIdentity(h)})),
+  interiors:(incoming.interiors||[]).map(versionConstructionSprite),
+  doors:(incoming.doors||[]).map(d=>({...versionConstructionSprite(d),sourceId:d.sourceId||d.id,id:d.assetId||d.id}))
+ };
+ const currentPaths=new Set(Object.values(constructionRegistry).flat().map(row=>row.path));
+ for(const path of constructionImages.keys())if(!currentPaths.has(path))constructionImages.delete(path);
  const fromSource=manifest?.houseConfigs||{};
  for(const row of constructionRegistry.houses){if(!houseRects.has(row.id)){
   const saved=fromSource[row.id]||houseRects.get(row.sourceId)||fromSource[row.sourceId];houseRects.set(row.id,saved?.rect?JSON.parse(JSON.stringify(saved)):rectDefaults(row));
@@ -347,7 +358,8 @@ function constructionSceneItems(includePreview=true){
   const pos=constructionVisualPlacement(building);if(!pos)continue;
   const s=toScreen(pos.left,pos.top),dw=pos.width*zoom,dh=pos.height*zoom;
   if(s.x>vw+100||s.x+dw<-100||s.y>vh+100||s.y+dh<-100)continue;
-  list.push({worldY:pos.worldY+(assetSortY(wm45HouseSortKey(building.houseId,building.level),1)-1)*pos.height,building,
+  const houseKey=wm45HouseSortKey(building.houseId,building.level);
+  list.push({worldY:pos.worldY+(assetSortY(houseKey,1)-1)*pos.height,building,castsShadow:assetCasts2DShadow(houseKey),
    bounds(){return{x:s.x,y:s.y,w:dw,h:dh}},
    draw(c){drawConstructionComposite(c,building,s.x,s.y,dw,dh,!shopIsOpen())},
    drawGroundShadow(c){if(typeof wm38PaintGround==='function'){const config=houseRects.get(building.houseId)?.groundShadow;wm38PaintGround(c,s.x+dw/2,s.y+dh,dw,dh,config)}},
@@ -369,7 +381,7 @@ function drawBuildingPreview(){
  $('saveBuilding').disabled=!valid;
  if(!img?.naturalWidth)return;
  const dw=Math.min(ww-36,(hh-32)*img.naturalWidth/img.naturalHeight),dh=dw*img.naturalHeight/img.naturalWidth;
- if(typeof wm38PaintGround==='function')wm38PaintGround(c,ww/2,(hh-dh)/2+dh,dw,dh,houseRects.get(house.id)?.groundShadow);
+ if(assetCasts2DShadow(wm45HouseSortKey(house.id,b.level))&&typeof wm38PaintGround==='function')wm38PaintGround(c,ww/2,(hh-dh)/2+dh,dw,dh,houseRects.get(house.id)?.groundShadow);
  drawConstructionComposite(c,b,(ww-dw)/2,(hh-dh)/2,dw,dh,$('doorPreviewClosed').checked);
 }
 function saveBuildingFromForm(){
@@ -397,6 +409,8 @@ function updateMaskHouseSelect(value){
  const item=getHouse(maskHouseId),record=houseRects.get(maskHouseId)||(item?rectDefaults(item):null);
  $('maskHouseCount').textContent=item?`${availableHousesForLevel(maskHouseLevel).length} mẫu · Level ${maskHouseLevel}`:`Chưa có PNG tại Constructions/Level_${maskHouseLevel}/Houses/`;
  $('maskHouse').disabled=!item;
+ $('houseShadow2D').disabled=!item;
+ $('houseShadow2D').checked=!item||assetCasts2DShadow(wm45HouseSortKey(item.id,item.level));
  for(const id of ['saveMask','resetMask','saveHouseLights','addCircleLight','addRectLight'])$(id).disabled=!item;
  maskPointer=null;lightPointer=null;if(typeof wm42HouseGroundEnd==='function')wm42HouseGroundEnd();
  maskEditRect=record?copyRect(record.rect):null;maskEditLights=structuredClone(Array.isArray(record?.lights)?record.lights:[]);maskEditGround=typeof wm38NormalizeGround==='function'?wm38NormalizeGround(record?.groundShadow):null;selectedHouseLightId=maskEditLights[0]?.id??null;
@@ -453,6 +467,7 @@ function maskGestureMove(e){if(lightEditorMode==='light')return lightGestureMove
 function maskGestureEnd(){maskPointer=null;lightPointer=null;if(typeof wm42HouseGroundEnd==='function')wm42HouseGroundEnd()}
 function saveMaskFromForm(){if(!maskHouseId||!maskEditRect)return;
  const img=constructionImage(getHouse(maskHouseId).path);if(!img?.naturalWidth)return;
+ setAsset2DShadow(wm45HouseSortKey(maskHouseId,maskHouseLevel),$('houseShadow2D').checked);
  const rec={...houseRects.get(maskHouseId),rect:rectify(maskEditRect,img.naturalWidth,img.naturalHeight),imageWidth:img.naturalWidth,imageHeight:img.naturalHeight,calibrated:true,lights:normalizeHouseLights(maskEditLights,img.naturalWidth,img.naturalHeight),groundShadow:typeof wm38NormalizeGround==='function'?wm38NormalizeGround(maskEditGround):maskEditGround};
  houseRects.set(maskHouseId,rec);constructionShadowCache.clear();maskEditRect=copyRect(rec.rect);
  saveConstructionLocal();if(typeof wm29AssetLocalPersist==='function')wm29AssetLocalPersist();refreshMaskFields();refreshLightFields();renderMaskCanvas();if(!$('buildingModal').hidden)drawBuildingPreview();requestDraw();notify('Đã lưu Interior Rect & '+rec.lights.length+' nguồn sáng cho '+maskHouseId);

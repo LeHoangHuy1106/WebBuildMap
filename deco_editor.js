@@ -1,13 +1,18 @@
 'use strict';
-// v23: tile-owned Deco. One map, no Level-specific Deco sets.
+// Deco belongs to a tile on one map level.
 // Placement uses local tile coordinates with (0,0) at the tile CENTER.
 const decoObjects=new Map(); // tile key => array of {id,tileX,tileY,x,y,width,height,assetId,group,rotation}
 const decoImageCache=new Map();
 let decoScatterPreview=null;
 let decoEditingCell=null,decoDraft=[],decoSelectedId=null,decoClipboard=[],decoDragging=null,decoSnap=[],decoActionCell=null;
+let decoEditingLevel=null,decoEditingMapId=null;
+const decoLevelDrafts=new Map();
 const DECO_STORAGE='tnvq_map_decorations_v23';
+const DECO_MAP_DRAG_TYPE='application/x-tnvq-deco';
 const DECO_CANVAS_SIZE=560,DECO_PREVIEW={x:160,y:185,size:240};
 let decoView={zoom:1,x:0,y:0};
+let decoMapSelection=null,decoMapEdit=null,decoMapUI=null;
+const DECO_MAP_GRID_DIVISIONS=4;
 function decoPreviewBounds(){
  const size=DECO_PREVIEW.size*decoView.zoom;
  const offset=(DECO_PREVIEW.size-size)/2;
@@ -103,7 +108,11 @@ function decoSortWorldPosition(item){
  return{y:wy+Math.cos(angle)*dy};
 }
 function* visibleDecoGroups(){
- for(const [k,list] of decoObjects)if(map.has(k))yield list;
+ for(const [k,list] of decoObjects)if(map.has(k)){
+  if(decoMapEdit?.before===list&&decoMapCurrentSelection()===decoMapEdit.selection){
+   yield list.map(item=>item.id===decoMapEdit.item.id?decoMapEdit.item:item);
+  }else yield list;
+ }
  for(const [k,list] of decoScatterPreview?.layout||[])if(map.has(k)&&!decoObjects.has(k))yield list;
 }
 function decoSceneItems(){
@@ -113,7 +122,7 @@ function decoSceneItems(){
    const sizeW=item.width*zoom,sizeH=item.height*zoom,s=toScreen(wx,wy);
    if(s.x+sizeW<-100||s.x-sizeW>vw+100||s.y+sizeH<0||s.y-sizeH>vh+100)continue;
    const sortPos=decoSortWorldPosition(item);
-   out.push({worldY:sortPos.y,worldX:wx,worldYAnchor:sortPos.y,image:im,castsShadow:true,
+   out.push({worldY:sortPos.y,worldX:wx,worldYAnchor:sortPos.y,image:im,castsShadow:assetCasts2DShadow('Deco/'+item.group+'/'+item.assetId),
     draw(){ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.translate(s.x,s.y);ctx.rotate((item.rotation||0)*Math.PI/180);if(typeof meshDrawDeco==='function')meshDrawDeco(ctx,im,item,sizeW,sizeH);else ctx.drawImage(im,-sizeW/2,-sizeH,sizeW,sizeH);ctx.restore()},
     drawGroundShadow(c){if(typeof wm38PaintGround==='function')wm38PaintGround(c,s.x,s.y,sizeW,sizeH,wm38DecoGround(item))},
     drawShadow(){castFullSpriteShadow(im,wx,wy,sizeW,sizeH,.5,1,false,.66)}
@@ -127,7 +136,7 @@ function drawStaticWorldObjects(){
  objects.push(...decoSceneItems());
  if(window.wm46Game?.active){const player=window.wm46Game.sceneItem();if(player)objects.push(player);}
  objects.sort((a,b)=>a.worldY-b.worldY);
- for(const item of objects)if(typeof item.drawGroundShadow==='function')item.drawGroundShadow(ctx);
+ for(const item of objects)if(item.castsShadow!==false&&typeof item.drawGroundShadow==='function')item.drawGroundShadow(ctx);
  for(const item of objects)item.draw(ctx);
 }
 function renderDecoAssetBrowser(target){
@@ -145,11 +154,31 @@ function showTileActions(cell){
 }
 function openDecoEditorForTile(cell){
  if(!map.has(key(cell.x,cell.y))){notify('Cần đặt tile trước khi trang trí');return true}
- decoEditingCell={...cell};decoDraft=decorationsAt(key(cell.x,cell.y));decoSelectedId=decoDraft[decoDraft.length-1]?.id||null;
+ decoEditingCell={...cell};decoEditingMapId=WM29.activeId;decoEditingLevel=null;decoLevelDrafts.clear();
  decoView={zoom:1,x:0,y:0};updateDecoZoom();
- $('decoLocation').textContent=`Ô (${cell.x}, ${cell.y}) · ${map.get(key(cell.x,cell.y))?.code} · ${decoDraft.length} object`;
  $('decoModal').hidden=false;
- updateDecoGroupOptions();renderDecoAssets();refreshDecoObjectList();drawDecoPreview();return true;
+ updateDecoGroupOptions();selectDecoEditingLevel(activeMapLevel());return true;
+}
+function keepDecoLevelDraft(){
+ if(decoEditingLevel===null)return;
+ const state=decoLevelDrafts.get(decoEditingLevel);
+ state.items=decoDraft;state.selected=decoSelectedId;state.filter=$('wm29DecoFilter').value;
+}
+function selectDecoEditingLevel(level){
+ if(!decoEditingCell||decoEditingLevel===level||decoDragging)return;
+ keepDecoLevelDraft();
+ decoEditingLevel=level;
+ const {x,y}=decoEditingCell;
+ if(!decoLevelDrafts.has(level)){
+  const before=wm29ReadTileDecoLevel(x,y,level);
+  decoLevelDrafts.set(level,{before,items:decoClone(before),selected:before.at(-1)?.id||null,filter:String(level)});
+ }
+ const state=decoLevelDrafts.get(level);
+ decoDraft=state.items;decoSelectedId=state.selected;decoSnap=[];
+ $('wm29DecoFilter').value=state.filter;
+ for(const button of $('decoLevels').querySelectorAll('button'))button.setAttribute('aria-pressed',String(Number(button.dataset.level)===level));
+ $('decoLocation').textContent=`Ô (${x}, ${y}) · Level ${level}`;
+ renderDecoAssets();refreshDecoObjectList();drawDecoPreview();
 }
 function decoCurrent(){return decoDraft.find(o=>o.id===decoSelectedId)}
 function updateDecoGroupOptions(){
@@ -171,12 +200,201 @@ function renderDecoAssets(){
   const img=document.createElement('img');img.src=a.path;const label=document.createElement('small');label.textContent=a.id+' · '+(frame.level?'L'+frame.level:'Chưa gán');button.append(img,label);button.onclick=()=>addDecoFromAsset(a);parent.append(button);
  }
 }
-function addDecoFromAsset(a){
- if(!decoEditingCell)return;const im=decoImageCache.get(a.path),iw=im?.naturalWidth||64,ih=im?.naturalHeight||64;
+function decoPlacementSize(path){
+ const im=decoImageCache.get(path),iw=im?.naturalWidth||64,ih=im?.naturalHeight||64;
  const w=Math.round(Math.min(84,iw)),h=Math.max(2,Math.round(w*ih/iw));
- const frame=a.frames?.find(f=>f.path===a.path);
- const item={id:decoNewId(),tileX:decoEditingCell.x,tileY:decoEditingCell.y,x:0,y:0,width:w,height:h,rotation:0,group:a.group,assetId:a.id,variantPath:frame?.sourcePath||a.path};
+ return {width:Math.max(2,w),height:h};
+}
+function createDecoPlacement(asset,frame,cell,x=0,y=0){
+ return {id:decoNewId(),tileX:cell.x,tileY:cell.y,x,y,...decoPlacementSize(frame.path),rotation:0,group:asset.group,assetId:asset.id,variantPath:frame.sourcePath||frame.path};
+}
+function addDecoFromAsset(a){
+ if(!decoEditingCell)return;
+ const frame=a.frames?.find(f=>f.path===a.path)||a;
+ const item=createDecoPlacement(a,frame,decoEditingCell);
  decoDraft.push(item);decoSelectedId=item.id;refreshDecoObjectList();drawDecoPreview();
+}
+function applyDecoPlacementChange(change){
+ wm29ApplyTileDecoLevels(change,false);
+ history.push(change);if(history.length>80)history.shift();future=[];
+ $('undoBtn').disabled=false;$('redoBtn').disabled=true;
+ saveSoon();
+}
+function canEditDecoMap(){
+ return !window.WM45_VIEW&&tool==='decorate'&&!simMode&&!window.wm46Game?.active&&WM29.ready&&WM29.activeId;
+}
+function decoMapCurrentSelection(){
+ const s=decoMapSelection;
+ return s&&canEditDecoMap()&&s.mapId===WM29.activeId&&s.level===activeMapLevel()&&map.has(s.key)?s:null;
+}
+function selectDecoMapCell(cell,id=null){
+ const tileKey=key(cell.x,cell.y);
+ decoMapSelection=map.has(tileKey)?{...cell,key:tileKey,id,mapId:WM29.activeId,level:activeMapLevel()}:null;
+ requestDraw();
+}
+function decoMapAnchor(item){
+ return toScreen((item.tileX+.5)*TS+item.x,(item.tileY+.5)*TS+item.y);
+}
+function decoMapLocalVector(dx,dy,rotation){
+ const angle=rotation*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);
+ return {x:cos*dx+sin*dy,y:-sin*dx+cos*dy};
+}
+function pickDecoOnMap(event){
+ if(event.button!==0||pressedSpace||pointerState||!canEditDecoMap())return;
+ event.stopImmediatePropagation();event.preventDefault();
+ const point=position(event),cell=cellAt(point);
+ const items=decoItems(key(cell.x,cell.y));
+ const picked=[...items].sort((a,b)=>decoSortWorldPosition(b).y-decoSortWorldPosition(a).y).find(item=>{
+  if(!decoImage(item)?.naturalWidth)return false;
+  const anchor=decoMapAnchor(item);
+  const local=decoMapLocalVector((point.x-anchor.x)/zoom,(point.y-anchor.y)/zoom,item.rotation||0);
+  return Math.abs(local.x)<=item.width/2&&local.y>=-item.height&&local.y<=0;
+ });
+ selectDecoMapCell(cell,picked?.id||items.at(-1)?.id||null);
+}
+function drawDecoMapEditor(){
+ const ui=decoMapUI;if(!ui)return;
+ const selection=decoMapCurrentSelection();
+ ui.panel.hidden=!selection;ui.grid.hidden=!selection||!ui.showGrid.checked;
+ if(!selection){ui.box.hidden=true;decoMapSelection=null;decoMapEdit=null;return;}
+ const items=decoItems(selection.key);
+ const selected=items.find(item=>item.id===selection.id)||items.at(-1);
+ selection.id=selected?.id||null;
+ if(ui.items!==items){
+  ui.items=items;
+  ui.list.replaceChildren(...items.map((item,i)=>new Option(`${i+1}. ${item.assetId}`,item.id)));
+ }
+ ui.location.textContent=`Ô (${selection.x}, ${selection.y}) · L${selection.level}`;
+ ui.list.disabled=ui.width.disabled=!selected;
+ ui.list.value=selection.id||'';
+ const cell=toScreen(selection.x*TS,selection.y*TS),size=TS*zoom;
+ Object.assign(ui.grid.style,{left:`${cell.x}px`,top:`${cell.y}px`,width:`${size}px`,height:`${size}px`});
+ ui.box.hidden=!selected;
+ if(!selected){ui.width.value='';return;}
+ const item=decoMapEdit?.before===items&&decoMapEdit.selection===selection?decoMapEdit.item:selected;
+ if(document.activeElement!==ui.width)ui.width.value=String(Math.round(item.width*10)/10);
+ const anchor=decoMapAnchor(item);
+ Object.assign(ui.box.style,{left:`${anchor.x}px`,top:`${anchor.y}px`,width:`${item.width*zoom}px`,height:`${item.height*zoom}px`,transform:`translate(-50%,-100%) rotate(${item.rotation||0}deg)`});
+}
+function resizeMapDeco(item,width){
+ const aspect=item.height/item.width;
+ const max=Math.min(2500,2500/aspect),min=Math.max(2,2/aspect);
+ const w=Math.max(min,Math.min(max,width));
+ return {...item,width:Math.round(w*100)/100,height:Math.round(w*aspect*100)/100};
+}
+function commitMapDecoAdjustment(selection,before,item){
+ if(selection!==decoMapCurrentSelection()||before!==decoObjects.get(selection.key))return;
+ const old=before.find(row=>row.id===item.id);
+ if(!old||['x','y','width','height'].every(field=>item[field]===old[field]))return;
+ const {x,y,level}=selection;
+ const after=before.map(row=>row.id===item.id?item:row);
+ applyDecoPlacementChange({type:'tileDecoLevels',x,y,levels:[{level,before,after}]});
+}
+function bindDecoMapHandle(handle,mode){
+ handle.addEventListener('pointerdown',event=>{
+  if(event.button!==0||pressedSpace||decoMapEdit)return;
+  const selection=decoMapCurrentSelection();if(!selection)return;
+  const before=decoItems(selection.key),original=before.find(row=>row.id===selection.id);if(!original)return;
+  event.preventDefault();
+  handle.setPointerCapture(event.pointerId);
+  decoMapEdit={selection,before,original,item:original,start:position(event),pointerId:event.pointerId};
+ });
+ const update=event=>{
+  const edit=decoMapEdit;if(edit?.pointerId!==event.pointerId)return;
+  const p=position(event),{start,original}=edit,dx=(p.x-start.x)/zoom,dy=(p.y-start.y)/zoom;
+  if(mode==='resize'){
+   const local=decoMapLocalVector(dx,dy,original.rotation||0);
+   const aspect=original.height/original.width;
+   const delta=(local.x*.5-local.y*aspect)/(.25+aspect*aspect);
+   edit.item=resizeMapDeco(original,original.width+delta);
+  }else{
+   const step=TS/DECO_MAP_GRID_DIVISIONS;
+   const fit=value=>Math.max(-TS/2,Math.min(TS/2-.1,event.shiftKey?Math.round(value/step)*step:Math.round(value*10)/10));
+   edit.item={...original,x:fit(original.x+dx),y:fit(original.y+dy)};
+  }
+  requestDraw();
+ };
+ handle.addEventListener('pointermove',update);
+ handle.addEventListener('pointerup',event=>{
+  if(decoMapEdit?.pointerId!==event.pointerId)return;
+  if(decoMapEdit.item!==decoMapEdit.original)update(event);
+  const {selection,before,item}=decoMapEdit;
+  decoMapEdit=null;
+  commitMapDecoAdjustment(selection,before,item);
+  requestDraw();
+ });
+ const cancel=event=>{if(decoMapEdit?.pointerId===event.pointerId){decoMapEdit=null;requestDraw();}};
+ handle.addEventListener('pointercancel',cancel);
+ handle.addEventListener('lostpointercapture',cancel);
+}
+function installDecoMapEditor(){
+ if(window.WM45_VIEW)return;
+ const panel=document.createElement('div'),grid=document.createElement('div'),box=document.createElement('div');
+ panel.hidden=grid.hidden=box.hidden=true;
+ panel.className='deco-map-controls';grid.className='deco-map-grid';box.className='deco-map-box';
+ grid.setAttribute('aria-hidden','true');
+ panel.innerHTML='<strong></strong><select aria-label="Deco trong ô"></select><label>Rộng (px) <input type="number" min="2" max="2500" step="0.1"></label><label><input type="checkbox" checked> Lưới ô</label><button type="button" class="toolbtn">Chi tiết ô</button>';
+ box.innerHTML='<span class="deco-map-outline"></span><span class="deco-map-handle move" title="Kéo để di chuyển trong ô. Giữ Shift để bám lưới."></span><span class="deco-map-handle resize" title="Kéo để chỉnh kích thước"></span>';
+ const [location,list,widthLabel,gridLabel,detail]=panel.children;
+ const width=widthLabel.querySelector('input'),showGrid=gridLabel.querySelector('input');
+ decoMapUI={panel,grid,box,location,list,width,showGrid,items:null};
+ viewport.append(grid,box,panel);
+ canvas.addEventListener('pointerdown',pickDecoOnMap,true);
+ list.onchange=()=>{const selection=decoMapCurrentSelection();if(selection){selection.id=list.value;requestDraw();}};
+ showGrid.onchange=requestDraw;
+ detail.onclick=()=>{const selection=decoMapCurrentSelection();if(selection)openDecoEditorForTile({x:selection.x,y:selection.y});};
+ width.onchange=()=>{
+  const selection=decoMapCurrentSelection();if(!selection)return;
+  const before=decoItems(selection.key),item=before.find(row=>row.id===selection.id);
+  if(item&&Number.isFinite(width.valueAsNumber))commitMapDecoAdjustment(selection,before,resizeMapDeco(item,width.valueAsNumber));
+  width.blur();requestDraw();
+ };
+ bindDecoMapHandle(box.querySelector('.move'),'move');
+ bindDecoMapHandle(box.querySelector('.resize'),'resize');
+ document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||!$('decoModal').hidden)return;
+  if(decoMapEdit)decoMapEdit=null;else if(decoMapSelection)decoMapSelection=null;else return;
+  requestDraw();
+ });
+}
+function installDecoMapDrop(){
+ if(window.WM45_VIEW)return;
+ const preview=document.createElement('img');
+ preview.className='deco-map-drop-preview';preview.alt='';preview.hidden=true;
+ viewport.append(preview);
+ const clearPreview=()=>{preview.hidden=true};
+ const canDrop=event=>canEditDecoMap()&&event.dataTransfer.types.includes(DECO_MAP_DRAG_TYPE);
+ canvas.addEventListener('dragover',event=>{
+  if(!canDrop(event)){clearPreview();return;}
+  const point=position(event),cell=cellAt(point);
+  if(!map.has(key(cell.x,cell.y))){clearPreview();return;}
+  const path=wm45Drag?.path;
+  if(!path){clearPreview();return;}
+  event.preventDefault();event.dataTransfer.dropEffect='copy';
+  const {width,height}=decoPlacementSize(path);
+  if(preview.getAttribute('src')!==path)preview.src=path;
+  Object.assign(preview.style,{left:point.x+'px',top:point.y+'px',width:width*zoom+'px',height:height*zoom+'px'});
+  preview.hidden=false;
+ });
+ canvas.addEventListener('dragleave',clearPreview);
+ document.addEventListener('dragend',clearPreview);
+ canvas.addEventListener('drop',event=>{
+  clearPreview();
+  if(!canDrop(event))return;
+  event.preventDefault();
+  const drag=wm45Drag;
+  if(drag?.kind!=='deco'||event.dataTransfer.getData(DECO_MAP_DRAG_TYPE)!==drag.id)return;
+  const point=position(event),cell=cellAt(point);
+  if(!map.has(key(cell.x,cell.y)))return;
+  const asset=decoAsset(drag.group,drag.assetId);
+  const frame=(asset?.frames?.length?asset.frames:[asset]).find(row=>row?.path===drag.path);
+  if(!frame)return;
+  const center=toScreen((cell.x+.5)*TS,(cell.y+.5)*TS);
+  const item=createDecoPlacement(asset,frame,cell,(point.x-center.x)/zoom,(point.y-center.y)/zoom);
+  const level=activeMapLevel(),before=wm29ReadTileDecoLevel(cell.x,cell.y,level);
+  applyDecoPlacementChange({type:'tileDecoLevels',x:cell.x,y:cell.y,levels:[{level,before,after:[...before,item]}]});
+  selectDecoMapCell(cell,item.id);
+ });
 }
 function refreshDecoObjectList(){
  const list=$('decoObjectList');list.replaceChildren();for(const obj of decoDraft){list.add(new Option(obj.group+' / '+obj.assetId,obj.id))}
@@ -191,14 +409,23 @@ function refreshDecoObjectList(){
 }
 function commitDecoEditor(){
  if(!decoEditingCell)return;
- const tileKey=key(decoEditingCell.x,decoEditingCell.y),before=decorationsAt(tileKey),after=decoClone(decoDraft);
- if(JSON.stringify(before)!==JSON.stringify(after)){
-  history.push({type:'deco',key:tileKey,before,after});if(history.length>80)history.shift();future=[];
+ const {x,y}=decoEditingCell;
+ if(WM29.activeId!==decoEditingMapId||!map.has(key(x,y))){
+  closeDecoEditor();notify('Ô đất không còn trên bản đồ đang mở.');return;
  }
- restoreDecorationsAt(tileKey,after);updateStats();
- saveSoon();notify(`Đã lưu ${decoDraft.length} Deco trong ô (${decoEditingCell.x}, ${decoEditingCell.y})`);closeDecoEditor();
+ keepDecoLevelDraft();
+ const levels=[];
+ for(const [level,{before,items}] of decoLevelDrafts){
+  if(JSON.stringify(before)===JSON.stringify(items))continue;
+  levels.push({level,before:wm29ReadTileDecoLevel(x,y,level),after:decoClone(items)});
+ }
+ const change={type:'tileDecoLevels',x,y,levels};
+ closeDecoEditor();
+ if(!levels.length)return;
+ applyDecoPlacementChange(change);
+ notify(`Đã lưu Deco ô (${x}, ${y}) · ${levels.map(entry=>'L'+entry.level).join(', ')}`);
 }
-function closeDecoEditor(){decoEditingCell=null;decoDraft=[];decoSelectedId=null;decoPointerUp();$('decoModal').hidden=true;requestDraw()}
+function closeDecoEditor(){decoEditingCell=null;decoEditingLevel=null;decoEditingMapId=null;decoLevelDrafts.clear();decoDraft=[];decoSelectedId=null;decoPointerUp();$('decoModal').hidden=true;requestDraw()}
 function decoGeometry(item){const {x,y,size}=decoPreviewBounds(),scale=size/TS;
  const wx=x+(TS/2+item.x)*scale,wy=y+(TS/2+item.y)*scale,w=item.width*scale,h=item.height*scale;
  return {x:wx-w/2,y:wy-h,w,h,ax:wx,ay:wy};
@@ -210,19 +437,20 @@ function drawDecoPreview(){
  c.imageSmoothingQuality='high';
  const cell=decoEditingCell;if(!cell)return;const tile=map.get(key(cell.x,cell.y));
  if(tile)drawTerrainTile(tile,cell.x,cell.y,{
-  context:c,toScreen:(wx,wy)=>({x:x+(wx-cell.x*TS)*scale,y:y+(wy-cell.y*TS)*scale})
+  context:c,level:decoEditingLevel,toScreen:(wx,wy)=>({x:x+(wx-cell.x*TS)*scale,y:y+(wy-cell.y*TS)*scale})
  });
  // The editor uses the same Y-sort as the world: buildings and Deco are interleaved.
  const layers=[];
- const cellKey=key(cell.x,cell.y),building=constructionObjects.get(cellKey)||simulationHouseAt(cellKey);
+ const cellKey=key(cell.x,cell.y),building=constructionObjects.get(cellKey)||(decoEditingLevel===activeMapLevel()?simulationHouseAt(cellKey):null);
  if(building){const pos=constructionVisualPlacement(building);if(pos){
   const lx=x+(pos.left-cell.x*TS)*scale,ty=y+(pos.top-cell.y*TS)*scale;
-  layers.push({sortY:pos.worldY+(assetSortY(wm45HouseSortKey(building.houseId,building.level),1)-1)*pos.height,draw:()=>{const bw=pos.width*scale,bh=pos.height*scale;if(typeof wm38PaintGround==='function')wm38PaintGround(c,lx+bw/2,ty+bh,bw,bh,houseRects.get(building.houseId)?.groundShadow);drawConstructionComposite(c,building,lx,ty,bw,bh,!shopIsOpen())}});
+  const houseKey=wm45HouseSortKey(building.houseId,building.level);
+  layers.push({sortY:pos.worldY+(assetSortY(houseKey,1)-1)*pos.height,draw:()=>{const bw=pos.width*scale,bh=pos.height*scale;if(assetCasts2DShadow(houseKey)&&typeof wm38PaintGround==='function')wm38PaintGround(c,lx+bw/2,ty+bh,bw,bh,houseRects.get(building.houseId)?.groundShadow);drawConstructionComposite(c,building,lx,ty,bw,bh,!shopIsOpen())}});
  }}
  for(const item of decoDraft){const im=decoImage(item);if(!im?.naturalWidth)continue;
   const geom=decoGeometry(item);
   layers.push({sortY:decoSortWorldPosition(item).y,draw:()=>{
-   if(typeof wm38PaintGround==='function')wm38PaintGround(c,geom.ax,geom.ay,geom.w,geom.h,wm38DecoGround(item));
+   if(assetCasts2DShadow('Deco/'+item.group+'/'+item.assetId)&&typeof wm38PaintGround==='function')wm38PaintGround(c,geom.ax,geom.ay,geom.w,geom.h,wm38DecoGround(item));
    c.save();c.imageSmoothingEnabled=true;c.translate(geom.ax,geom.ay);c.rotate((item.rotation||0)*Math.PI/180);
    c.drawImage(im,-geom.w/2,-geom.h,geom.w,geom.h);c.restore();
   }});
@@ -302,16 +530,19 @@ function exportDecoFile(){download('decorations.json',JSON.stringify(decoDataFil
 async function importDecoFile(e){const f=e.target.files?.[0];if(!f)return;try{
  const data=JSON.parse(await f.text());if(data.tileSize!==120||!Array.isArray(data.decorations))throw new Error('File không phải decorations.json chuẩn 120px');
  if(!confirm(`Nhập ${data.decorations.length} Deco và thay thế toàn bộ trang trí hiện tại?`))return;
- restoreAllDecorations(data.decorations);saveSoon();if(decoEditingCell){decoDraft=decorationsAt(key(decoEditingCell.x,decoEditingCell.y));decoSelectedId=decoDraft[0]?.id||null;refreshDecoObjectList();drawDecoPreview()}
+ restoreAllDecorations(data.decorations);saveSoon();if(decoEditingCell)openDecoEditorForTile(decoEditingCell);
  notify('Đã nhập '+allDecorations().length+' Deco hợp lệ, ô không tồn tại được bỏ qua');
  }catch(err){alert('Lỗi nhập decorations.json: '+err.message)}finally{e.target.value=''}}
 function initDecoEditor(){
+ installDecoMapEditor();
+ installDecoMapDrop();
  refreshDecoManifest();
  try{const saved=JSON.parse(localStorage.getItem(DECO_STORAGE)||'null');if(saved?.decorations)restoreAllDecorations(saved.decorations)}catch(err){console.warn('Decorations storage invalid',err)}
  $('tileActionDeco').onclick=()=>{const cell=decoActionCell;$('tileActionModal').hidden=true;if(cell)openDecoEditorForTile(cell)};
  $('tileActionBuilding').onclick=()=>{const cell=decoActionCell;$('tileActionModal').hidden=true;if(cell)openBuildingEditor(cell)};
  $('closeTileActions').onclick=()=>{$('tileActionModal').hidden=true};
  $('decoClose').onclick=$('decoCancel').onclick=closeDecoEditor;$('decoSave').onclick=commitDecoEditor;
+ for(const button of $('decoLevels').querySelectorAll('button'))button.onclick=()=>selectDecoEditingLevel(Number(button.dataset.level));
  $('decoGroup').onchange=()=>renderDecoAssets();
  $('wm29DecoFilter').onchange=()=>renderDecoAssets();
  const zoomAtCenter=()=>({x:DECO_CANVAS_SIZE/2,y:DECO_CANVAS_SIZE/2});
@@ -333,7 +564,7 @@ function initDecoEditor(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('decoModal').hidden)closeDecoEditor();else if(!$('tileActionModal').hidden)$('tileActionModal').hidden=true}});
  const label=document.querySelector('label.deco-import');label.style.cssText='border:1px solid #b7cbd3;background:#ebf1f7;color:#34465b;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700';
  // A discoverable JSON export/import control also lives in the map inspector.
- const inspector=document.querySelector('.map-edit-inspector');if(inspector){const box=document.createElement('div');box.className='ins-card';box.innerHTML='<div class="ins-title">🌳 Trang trí trên Tile</div><p class="note">Chọn công cụ 🌳 Trang trí rồi click bất kỳ tile đã đặt. Các object gắn với ô, xóa ô sẽ xóa cả Deco.</p><button id="decoExportInspector" class="btn" hidden>⇩ Xuất decorations.json</button> <label id="decoImportInspectorLabel" class="btn" hidden style="display:inline-block;cursor:pointer">⇧ Nhập JSON<input id="decoImportInspector" type="file" accept=".json" hidden></label>';inspector.append(box);$('decoExportInspector').onclick=exportDecoFile;$('decoImportInspector').onchange=importDecoFile}
+ const inspector=document.querySelector('.map-edit-inspector');if(inspector){const box=document.createElement('div');box.className='ins-card';box.innerHTML='<div class="ins-title">🌳 Trang trí trên Tile</div><p class="note">Kéo Deco từ Asset lên ô để đặt theo Map Level. Chọn ô để hiện lưới và chỉnh kích thước. Mở Chi tiết ô để chỉnh từng level.</p><button id="decoExportInspector" class="btn" hidden>⇩ Xuất decorations.json</button> <label id="decoImportInspectorLabel" class="btn" hidden style="display:inline-block;cursor:pointer">⇧ Nhập JSON<input id="decoImportInspector" type="file" accept=".json" hidden></label>';inspector.append(box);$('decoExportInspector').onclick=exportDecoFile;$('decoImportInspector').onchange=importDecoFile}
  requestDraw();
 }
 initDecoEditor();

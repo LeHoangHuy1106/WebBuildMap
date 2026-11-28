@@ -35,6 +35,11 @@ def rel(path: Path) -> str:
     return path.relative_to(ROOT).as_posix().replace('%','%25').replace('#','%23').replace('?','%3F')
 
 
+def asset_revision(path: Path) -> str:
+    info = path.stat()
+    return f'{info.st_mtime_ns:x}-{info.st_size:x}'
+
+
 def scan() -> dict:
     manifest = {
         'version': 1,
@@ -288,6 +293,7 @@ def scan() -> dict:
     level_assets = {}
     for level, img in level_files:
         path = rel(img)
+        revision_path = f'{path}?art={asset_revision(img)}'
         name = img.name.casefold()
         candidates = legacy_by_name.get(name, [])
         matching = [(aid, r, f) for aid, r, f in candidates
@@ -295,18 +301,19 @@ def scan() -> dict:
         matches = matching or (candidates if name_counts[name] == 1 else [])
         if len(matches) == 1:
             asset_id, record, frame = matches[0]
-            frame = {**frame, 'path': path, 'sourcePath': frame['path'], 'level': level, 'folderLevel': level}
+            frame = {**frame, 'path': revision_path, 'sourcePath': frame['path'], 'level': level, 'folderLevel': level}
             row = level_assets.setdefault(asset_id, {'id': record['name'], 'group': record['group'], 'assetId': asset_id, 'frames': []})
         else:
             group = f'Level_{level}'
             asset_id = 'deco_' + group + '/' + img.stem
             row = level_assets.setdefault(asset_id, {'id': img.stem, 'group': group, 'assetId': asset_id, 'frames': []})
-            frame = {'id': asset_id, 'path': path, 'level': level, 'folderLevel': level, 'order': 0}
+            frame = {'id': asset_id, 'path': revision_path, 'sourcePath': path, 'level': level, 'folderLevel': level, 'order': 0}
         row['frames'].append(frame)
         manifest['deco'][str(level)].append(frame)
     for row in level_assets.values():
         row['frames'].sort(key=lambda frame: frame.get('order', 0))
         row['path'] = row['frames'][0]['path']
+        row['sourcePath'] = row['frames'][0]['sourcePath']
         manifest['decoGroups'].setdefault(row['group'], []).append(row)
 
     # An older checkout can still open sprites in the former layout.
@@ -348,12 +355,18 @@ def scan() -> dict:
                     if level == 4 and img.stem.startswith('traffic_light_'):
                         manifest['trafficLights'][img.stem.split('_')[-1]]=rel(img)
 
+    def construction_asset(path, kind, level):
+        asset_path = rel(path)
+        return {'id': path.stem, 'assetId': stable_id(kind, asset_path), 'path': asset_path,
+                'level': level, 'sourceLevel': level,
+                'revision': asset_revision(path)}
+
     # Standardized modular construction assets, independent of generic Constructions cards.
     for level in range(1, 6):
         base=ASSET/'Constructions'/f'Level_{level}'
         for folder, destination in [('Houses','houses'),('Interiors','interiors'),('ClosedDoors','doors')]:
             for p in sorted((base/folder).glob('*.png')):
-                row={'id':p.stem,'assetId':stable_id(destination,rel(p)), 'path':rel(p),'level':level,'sourceLevel':level}
+                row=construction_asset(p,destination,level)
                 if destination=='interiors':
                     m=re.fullmatch(r'(\d{2})_(\d{2})',p.stem)
                     if not m or int(m.group(1))!=level or not 1<=int(m.group(2))<=35: continue
@@ -361,8 +374,7 @@ def scan() -> dict:
                 manifest['constructionAssets'][destination].append(row)
     for folder,destination in [('Houses','houses'),('ClosedDoors','doors')]:
         for p in sorted((ASSET/'Constructions'/folder).glob('*.png')):
-            aid=stable_id(destination,rel(p))
-            manifest['constructionAssets'][destination].append({'id':p.stem,'assetId':aid,'path':rel(p),'level':0,'sourceLevel':0})
+            manifest['constructionAssets'][destination].append(construction_asset(p,destination,0))
     for destination in ('houses','doors'):
         levels=ASSET_SETUP.get('constructionLevels',{})
         for row in manifest['constructionAssets'][destination]:
