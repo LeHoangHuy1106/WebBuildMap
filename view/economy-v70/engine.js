@@ -49,7 +49,7 @@ class EconomySim {
   this.npcCapitalsBD=Array.from({length:this.npcCount},(_,i)=>{
    const raw=npcCapitalsBD?.[i]??CFG.npcCapitalsBD[i]??100000;
    const value=Number(raw);
-   if(!Number.isInteger(value)||value<1000||value>1000000000)throw Error(`Vốn khởi nghiệp NPC #${i+1} không hợp lệ (1.000–1 tỷ BD).`);
+   if(!Number.isInteger(value)||value<1000||value>1000000000)throw Error(`Vốn khởi nghiệp NPC #${i+1} không hợp lệ (1,000–1 tỷ BD).`);
    return value;
   });
   // NPC startup credit is disbursed at Day 0, before any investment,
@@ -222,7 +222,7 @@ class EconomySim {
   const total=round(entries.reduce((s,e)=>s+e.bd,0));
   this.crypto.lastFundingDay=this.day;if(plan){this.crypto.lastLaunchDay=this.day;this._cryptoRefsDay=null;}
   prependHistory(this.crypto.fundingHistory,{day:this.day,bd:total,kind:plan?'launch':'topup',entries});
-  this.log(`Nhà nước ${plan?'mở toàn bộ':'bổ sung thanh khoản'} ${entries.length} mã: ${total.toLocaleString('vi-VN')} BD từ quỹ Coin 15%, ghép Coin dự trữ theo giá hiện tại.`, 'event');
+  this.log(`Nhà nước ${plan?'mở toàn bộ':'bổ sung thanh khoản'} ${entries.length} mã: ${total.toLocaleString('en-US')} BD từ quỹ Coin 15%, ghép Coin dự trữ theo giá hiện tại.`, 'event');
  }
  cryptoRecordDay(){
   for(const p of this.crypto.pools){if(p.launchDay===null)continue;
@@ -261,7 +261,7 @@ class EconomySim {
   const o=typeof ownerOrId==='string'?this.getOwner(ownerOrId):ownerOrId,p=this.crypto.pools[i];
   if(!o||o.bankrupt)return {ok:false,reason:'Tài khoản không hợp lệ.'};
   const q=this.cryptoSellQuote(o,i,Number(qty));if(!q.ok)return q;
-  if(q.bd<=0&&!allowDust)return {ok:false,reason:'Giá trị bán dưới 0,01 BD. Không khớp lệnh.'};
+  if(q.bd<=0&&!allowDust)return {ok:false,reason:'Giá trị bán dưới 0.01 BD. Không khớp lệnh.'};
   const held=o.cryptoHoldings[i],released=q.qty===held?o.cryptoCostBD[i]:round(o.cryptoCostBD[i]*q.qty/held);
   o.cash=round(o.cash+q.bd);p.reserveBD=round(p.reserveBD-q.bd);p.reserveCoin+=q.qty;
   o.cryptoHoldings[i]=Math.max(0,held-q.qty);o.cryptoCostBD[i]=Math.max(0,round(o.cryptoCostBD[i]-released));
@@ -463,7 +463,7 @@ class EconomySim {
    this.crypto.trades[0].reason='Bổ sung Coin tới mục tiêu 15% vốn thanh khoản';
    spent=round(spent+amount);budget=round(budget-amount);
   }
-  if(spent>0)note('Mua',`Ngân sách Coin riêng: đã phân bổ ${spent.toLocaleString('vi-VN')} BD, có giới hạn thanh khoản`,{bd:spent});
+  if(spent>0)note('Mua',`Ngân sách Coin riêng: đã phân bổ ${spent.toLocaleString('en-US')} BD, có giới hạn thanh khoản`,{bd:spent});
   else note('Giữ',ranked.length?'Coin chưa đủ hấp dẫn hoặc hết hạn mức thanh khoản hôm nay':'Chưa có Coin mở giao dịch');
   return spent;
  }
@@ -500,7 +500,7 @@ class EconomySim {
   // Coin gets its own envelope even if there is an unfinished Lv5 project.
   if(!deferCoin)coinBD=this.botCryptoReview(o,b.floor,{budgetLimit:b.crypto});
   const alloc=this.npcAllocationStatus(o);
-  const f=n=>n.toLocaleString('vi-VN');
+  const f=n=>n.toLocaleString('en-US');
   const reason=`Ngày ${this.day} · Vốn thanh khoản sau nghĩa vụ ${f(b.liquid)} BD (tiền ${f(b.cash)} + Coin ${f(b.coin)}) · Nâng cấp ${f(upgradeSpent)}/${f(b.upgrade)} · Mở rộng ${f(expansionSpent)}/${f(expansionBudget)} (gồm ${f(carry)} BD chuyển từ nâng cấp) · Coin ${f(coinBD)}/${f(b.crypto)} · Dự phòng mục tiêu ${f(b.floor)} BD · Vay dự án ${f(round(o.bankLoanIssued-loanBefore))} BD · Đất dân sự trống ${this.landGrid.available('civil')} · Đất NN trống ${this.landGrid.available('agriculture')} · Cơ sở rao bán ${this.getListings().length}`;
   o.investmentDecision={day:this.day,beforeRatio:before.ratio,ratio:alloc.ratio,cashBefore,cashAfter:o.cash,built,upgraded,acquired,coinBD,budget:b,upgradeSpent,expansionSpent,expansionBudget,upgradeCarryBD:carry,projectLoanBD:round(o.bankLoanIssued-loanBefore),reason,coinPending:deferCoin};
  }
@@ -692,7 +692,7 @@ class EconomySim {
    g.lastCycle=cycle;prependHistory(g.history,cycle);
    this.groupsDirty=true;
    const stage=waveIndex<0||waveFromLevel>=5?'đã đạt Lv5 toàn bộ':`đợt Lv${waveFromLevel}→Lv${waveToLevel}, còn ${waveRemaining} ô chưa nâng`;
-   this.log(`Nhà nước ngày ${this.day}: ${stage}; vừa nâng ${upgraded} ô Nhà nước quản lý nâng cấp (đường ${byType.road}, sông ${byType.river}, tự do ${byType.free}, hành chính ${byType.admin}, dân sự ${byType.civil}, nông nghiệp ${byType.agriculture}), chi ${spent.toLocaleString('vi-VN')} / ${cap.toLocaleString('vi-VN')} BD.`, 'event');
+   this.log(`Nhà nước ngày ${this.day}: ${stage}; vừa nâng ${upgraded} ô Nhà nước quản lý nâng cấp (đường ${byType.road}, sông ${byType.river}, tự do ${byType.free}, hành chính ${byType.admin}, dân sự ${byType.civil}, nông nghiệp ${byType.agriculture}), chi ${spent.toLocaleString('en-US')} / ${cap.toLocaleString('en-US')} BD.`, 'event');
    return cycle;
   }
   getSector(id){return id==='land_holding'?{id,name:'Đất trống đầu tư',kind:'land',licenseCostBD:0,buildCostBD:0,products:[]}:SC[SE[id]];}
@@ -841,7 +841,7 @@ class EconomySim {
   // Protect near-term operating expenses + upcoming loan interest instead.
   const reserve=owner.isUser?0:this.npcOperatingReserve(owner);
   const available=Math.max(0,round(this.npcSpendableCash(owner)-reserve));
-  if(!this.projectFundingPlan(owner,this.invoice(cost).total,reserve).ok)return {ok:false,reason:`Thiếu vốn nâng cấp. Cần ${cost.toLocaleString('vi-VN')} BD, sẵn dùng ${available.toLocaleString('vi-VN')} BD.`,landLevel,currentLevel:p.level,targetLevel,cost,available};
+  if(!this.projectFundingPlan(owner,this.invoice(cost).total,reserve).ok)return {ok:false,reason:`Thiếu vốn nâng cấp. Cần ${cost.toLocaleString('en-US')} BD, sẵn dùng ${available.toLocaleString('en-US')} BD.`,landLevel,currentLevel:p.level,targetLevel,cost,available};
   return {ok:true,cost,total:this.invoice(cost).total,currentLevel:p.level,targetLevel,landLevel,available,
    maxEmployees:targetLevel*(p.kind==='industry'?10:2)};
  }
@@ -857,7 +857,7 @@ class EconomySim {
   p.upgradeCostTotal=round((p.upgradeCostTotal||0)+quote.cost);
   p.level=quote.targetLevel;
   this.groupsDirty=true;
-  this.log(`${owner.name} nâng ${this.getSector(p.sectorId).name} #${p.id} lên Lv${p.level}, chi ${quote.cost.toLocaleString('vi-VN')} BD.` ,owner.isUser?'user':'ai');
+  this.log(`${owner.name} nâng ${this.getSector(p.sectorId).name} #${p.id} lên Lv${p.level}, chi ${quote.cost.toLocaleString('en-US')} BD.` ,owner.isUser?'user':'ai');
   return {ok:true,property:p,cost:bill.total,baseCost:quote.cost,tax:bill.tax,targetLevel:p.level};
  }
  getOwner(id){return this.ownerById.get(id);}
@@ -874,7 +874,7 @@ class EconomySim {
   this.userTopupTotalBD=round(this.userTopupTotalBD+amount);
   this.userTopupCount++;
   appendHistory(this.userTopups,{day:this.day,phase:this.phase,usd,amount});
-  this.log(`USER nạp mô phỏng gói $${usd}: +${amount.toLocaleString('vi-VN')} BD vào tiền mặt. Không phải doanh thu kinh doanh và không phát sinh giao dịch USD thật.`,'user');
+  this.log(`USER nạp mô phỏng gói $${usd}: +${amount.toLocaleString('en-US')} BD vào tiền mặt. Không phải doanh thu kinh doanh và không phát sinh giao dịch USD thật.`,'user');
   return {ok:true,usd,amount,cash:owner.cash,total:this.userTopupTotalBD};
  }
  grossAssets(owner){let v=owner.cash+this.microInventoryValue(owner.microStall);
@@ -1011,7 +1011,7 @@ class EconomySim {
     projectProductIndex:s.kind==='realestate'?this.rng.int(0,14):-1,
     contractProductIndex:s.kind==='industry'?this.rng.int(0,14):-1,cycle:this.blankCycle(),lastCycleProfit:0});
   this.groupsDirty=true;
-  this.log(`${owner.name} xây ${s.name} trên lô đất đã mua #${p.id}, chi ${total.toLocaleString('vi-VN')} BD (không mua lại đất).`,'ai');
+  this.log(`${owner.name} xây ${s.name} trên lô đất đã mua #${p.id}, chi ${total.toLocaleString('en-US')} BD (không mua lại đất).`,'ai');
   return {ok:true,property:p,cost:total};
  }
  // Pre-invest and cash-first startup BOTH buy land first. In cash-first mode this
@@ -1185,7 +1185,7 @@ class EconomySim {
   const reserve=o.startingFundsBD*CFG.initialCapitalReserveRatio;
   if(o.cash-fee<reserve)return false;
   o.cash=round(o.cash-fee);o.licenses.push('house_property');
-  this.log(`${o.name} đăng ký ngành kinh doanh nhà đất để mua bán lô đất trống; phí ${fee.toLocaleString('vi-VN')} BD.`,'ai');
+  this.log(`${o.name} đăng ký ngành kinh doanh nhà đất để mua bán lô đất trống; phí ${fee.toLocaleString('en-US')} BD.`,'ai');
   return true;
  }
  // Only a character with a real-estate license actively flips land for profit.
@@ -1752,7 +1752,7 @@ class EconomySim {
   const marketFactor=.58+this.rng.next()*.52;
   p.askingPrice=round(Math.max(1,(this.landValue(p)+p.buildCost*CFG.listingBuildingValueRatio)*marketFactor));
   if(p.kind!=='land')this.closedCount++;this.groupsDirty=true;
-  this.log(this.getOwner(p.ownerId).name+' ngưng '+this.getSector(p.sectorId).name+' #'+p.id+' ('+reason+'), rao bán đất + nhà giá '+p.askingPrice.toLocaleString('vi-VN')+' BD (chưa thuế).','warning');
+  this.log(this.getOwner(p.ownerId).name+' ngưng '+this.getSector(p.sectorId).name+' #'+p.id+' ('+reason+'), rao bán đất + nhà giá '+p.askingPrice.toLocaleString('en-US')+' BD (chưa thuế).','warning');
   return true;
  }
  getListings(){return this.properties.filter(p=>!p.sold&&(p.status==='for_sale'||p.status==='bank_sale'));}
@@ -1811,7 +1811,7 @@ class EconomySim {
   if(quote.mode==='listed')this.listingsSold++;
   else this.unlistedOffersAccepted++;
   this.groupsDirty=true;
-  this.log(buyer.name+' mua '+(quote.mode==='listed'?'niêm yết':'theo đề nghị 15%')+' nhà đất #'+p.id+' từ '+(seller?.name||'Ngân hàng thanh lý')+': giá '+quote.base.toLocaleString('vi-VN')+' + thuế '+quote.tax.toLocaleString('vi-VN')+' BD.','event');
+  this.log(buyer.name+' mua '+(quote.mode==='listed'?'niêm yết':'theo đề nghị 15%')+' nhà đất #'+p.id+' từ '+(seller?.name||'Ngân hàng thanh lý')+': giá '+quote.base.toLocaleString('en-US')+' + thuế '+quote.tax.toLocaleString('en-US')+' BD.','event');
   return {ok:true,property:p,paid:quote.total,price:quote.base,tax:quote.tax,mode:quote.mode};
  }
  buyListing(buyerOrId,propertyId){
@@ -1924,7 +1924,7 @@ class EconomySim {
   if(secured>0)this.newBankLoan(o,secured,'in_game');
   if(unsecured>0){const g=this.government;g.cash=round(g.cash-unsecured);g.capitalReserve=round(g.capitalReserve-unsecured);g.unsecuredIssuedBD=round(g.unsecuredIssuedBD+unsecured);o.unsecuredIssuedBD=round((o.unsecuredIssuedBD||0)+unsecured);this.newBankLoan(o,unsecured,'unsecured');}
   o.cash=round(o.cash+a);o.bankLoanIssued=round(o.bankLoanIssued+a);this.bankTotalLoanIssued=round(this.bankTotalLoanIssued+a);
-  this.log(`${o.name} vay ${a.toLocaleString('vi-VN')} BD: thế chấp ${secured.toLocaleString('vi-VN')} (${+(this.bankRate('in_game')*100).toFixed(4)}%), không thế chấp ${unsecured.toLocaleString('vi-VN')} (${+(this.bankRate('unsecured')*100).toFixed(4)}%).`,o.isUser?'user':'ai');
+  this.log(`${o.name} vay ${a.toLocaleString('en-US')} BD: thế chấp ${secured.toLocaleString('en-US')} (${+(this.bankRate('in_game')*100).toFixed(4)}%), không thế chấp ${unsecured.toLocaleString('en-US')} (${+(this.bankRate('unsecured')*100).toFixed(4)}%).`,o.isUser?'user':'ai');
   return {ok:true,amount:a,debt:o.bankDebt,secured,unsecured};
  }
  bankRepay(ownerOrId,amount){
@@ -1962,7 +1962,7 @@ class EconomySim {
    if(o.bankInterestDue>.005){
     o.bankForeclosure=true;
     this.bankStartForeclosure(o);
-    this.log(`${o.name} THIẾU LÃI ngân hàng: còn phải trả ${o.bankInterestDue.toLocaleString('vi-VN')} BD. Bắt buộc rao bán tài sản.`, 'warning');
+    this.log(`${o.name} THIẾU LÃI ngân hàng: còn phải trả ${o.bankInterestDue.toLocaleString('en-US')} BD. Bắt buộc rao bán tài sản.`, 'warning');
    }else{
     const due=round(o.bankDebt*(CFG.bankMonthlyPrincipalRatio??.05));
     if(o.cash+1e-8>=due&&due>0){
@@ -1970,7 +1970,7 @@ class EconomySim {
      o.cash=round(o.cash-paid);
     }
     this.bankReleaseForeclosureIfCurrent(o);
-    this.log(`${o.name}: ngân hàng thu lãi ${paidInterest.toLocaleString('vi-VN')} BD; dư nợ gốc ${o.bankDebt.toLocaleString('vi-VN')} BD.`, 'event');
+    this.log(`${o.name}: ngân hàng thu lãi ${paidInterest.toLocaleString('en-US')} BD; dư nợ gốc ${o.bankDebt.toLocaleString('en-US')} BD.`, 'event');
    }
    this.bankCheckInsolvency(o);
   }
@@ -2017,7 +2017,7 @@ class EconomySim {
    }
    if(!o.bankrupt){
     this.bankReleaseForeclosureIfCurrent(o);
-    this.log(`${o.name} đáo hạn ngày ${this.day}: gốc đến hạn ${principalDue.toLocaleString('vi-VN')} BD, lãi mới ${extraInterest.toLocaleString('vi-VN')} BD; dư gốc QUÁ HẠN ${this.bankMaturedPrincipal(o).toLocaleString('vi-VN')} BD.`,this.bankMaturedPrincipal(o)>.005?'warning':'event');
+    this.log(`${o.name} đáo hạn ngày ${this.day}: gốc đến hạn ${principalDue.toLocaleString('en-US')} BD, lãi mới ${extraInterest.toLocaleString('en-US')} BD; dư gốc QUÁ HẠN ${this.bankMaturedPrincipal(o).toLocaleString('en-US')} BD.`,this.bankMaturedPrincipal(o)>.005?'warning':'event');
    }
   }
  }
@@ -2069,7 +2069,7 @@ class EconomySim {
   p.askingPrice=round(Math.max(1,assessed*(CFG.bankResalePriceRatio??.78)));
   p.contracts=[];p.contractRemaining=0;p.contractProductIndex=-1;
   this.bankSeizedProperties.push(p.id);this.groupsDirty=true;
-  this.log('Ngân hàng thu hồi ô ('+p.x+','+p.y+') của '+o.name+', cấn '+(interest+principal).toLocaleString('vi-VN')+' BD vào nợ; tài sản do ngân hàng giữ và rao bán lại.','warning');
+  this.log('Ngân hàng thu hồi ô ('+p.x+','+p.y+') của '+o.name+', cấn '+(interest+principal).toLocaleString('en-US')+' BD vào nợ; tài sản do ngân hàng giữ và rao bán lại.','warning');
   return interest+principal;
  }
  bankLiquidateExpiredForeclosures(){
@@ -2102,7 +2102,7 @@ class EconomySim {
    for(const tranche of o.bankLoans)tranche.principal=0;
    this.syncBankPrincipal(o);o.bankInterestDue=0;
    this.bankBankruptcies++;
-   this.log(`${o.name} PHÁ SẢN: hết tiền, Coin và BĐS; ngân hàng ghi nợ xấu ${unpaid.toLocaleString('vi-VN')} BD.`, 'warning');
+   this.log(`${o.name} PHÁ SẢN: hết tiền, Coin và BĐS; ngân hàng ghi nợ xấu ${unpaid.toLocaleString('en-US')} BD.`, 'warning');
   }
  }
  // One-time startup NPC loan: debt AND money are booked immediately at Day 0.
@@ -2116,7 +2116,7 @@ class EconomySim {
   o.bankLoanIssued=round(o.bankLoanIssued+amount);
   this.bankTotalLoanIssued=round(this.bankTotalLoanIssued+amount);
   o.initialLoanStatus='disbursed';
-  this.log(`${o.name} được giải ngân VAY KHỞI ĐẦU ${amount.toLocaleString('vi-VN')} BD (không cần thế chấp); vốn tự có ${o.initialCapital.toLocaleString('vi-VN')} BD, dư nợ gốc ${o.bankDebt.toLocaleString('vi-VN')} BD.`, 'event');
+  this.log(`${o.name} được giải ngân VAY KHỞI ĐẦU ${amount.toLocaleString('en-US')} BD (không cần thế chấp); vốn tự có ${o.initialCapital.toLocaleString('en-US')} BD, dư nợ gốc ${o.bankDebt.toLocaleString('en-US')} BD.`, 'event');
   return {ok:true,amount,debt:o.bankDebt};
  }
  // Estimate one affordable operating location without automatically adding money.
@@ -2150,7 +2150,7 @@ class EconomySim {
   // Debt must be materially smaller than spare cash before NPC prepays.
   if(surplus<Math.max(100,debt*.35))return;
   const payoff=surplus>=debt?debt:Math.min(surplus,round(debt*.25));
-  if(payoff>=1&&o.cash>=keep+payoff-1e-8){const paid=this.bankRepay(o,payoff);if(paid.ok)this.log(`${o.name} trả nợ trước hạn ${paid.paid.toLocaleString('vi-VN')} BD bằng tiền mặt dư, còn nợ ${(o.bankDebt+o.bankInterestDue).toLocaleString('vi-VN')} BD.`,'ai');}
+  if(payoff>=1&&o.cash>=keep+payoff-1e-8){const paid=this.bankRepay(o,payoff);if(paid.ok)this.log(`${o.name} trả nợ trước hạn ${paid.paid.toLocaleString('en-US')} BD bằng tiền mặt dư, còn nợ ${(o.bankDebt+o.bankInterestDue).toLocaleString('en-US')} BD.`,'ai');}
  }
  // Borrow only after becoming unable to fund a real operation or an affordable new location.
  npcConsiderBankLoan(o){return 0;} // V59: credit only on committed project or actual operating shortfall.
@@ -2256,7 +2256,7 @@ class EconomySim {
   const n=Number(digits),price=CFG.lotteryTicketPriceBD||10;
   if(this.lottery.usedNumbers.has(n))return {ok:false,reason:'Bộ 3 Ball này đã được bán trong kỳ quay hiện tại.'};
   if(o.cash+1e-7<price)return {ok:false,reason:'Không đủ tiền mặt để mua vé.'};
-  if(this.lottery.tickets.length>=1000000)return {ok:false,reason:'1.000.000 bộ 3 Ball đã bán hết.'};
+  if(this.lottery.tickets.length>=1000000)return {ok:false,reason:'1,000,000 bộ 3 Ball đã bán hết.'};
   o.cash=round(o.cash-price);
   const l=this.lottery;
   l.tickets.push({ownerId:o.id,number:n});l.usedNumbers.add(n);
@@ -2396,7 +2396,7 @@ class EconomySim {
   this.recordSectorTrend();
   this.marketBySector=SC.map(()=>({orders:0,userOrders:0,salesBD:0}));
   if(this.day%5===0||this.day<=3)this.takeSnapshot();
-  if(prior!==this.population&&(this.day===1||this.day%30===0))this.log('Dân số đạt '+this.population.toLocaleString('vi-VN')+' người; mật độ '+this.density().toFixed(3)+' người/ô.','info');
+  if(prior!==this.population&&(this.day===1||this.day%30===0))this.log('Dân số đạt '+this.population.toLocaleString('en-US')+' người; mật độ '+this.density().toFixed(3)+' người/ô.','info');
  }
  reviewOwners(){
   for(let oi=0;oi<this.owners.length;oi++){
