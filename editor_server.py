@@ -50,10 +50,10 @@ class Handler(SimpleHTTPRequestHandler):
         if PUBLIC:
             if endpoint=='/':
                 self.send_response(302);self.send_header('Location','/view/');self.end_headers();return
-            allowed_scripts={'/map_edit_stroke.js','/supplemental_tiles.js','/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/main_appearance.js','/contact_zones.js','/view/index.html','/api/state'}
+            allowed_scripts={'/map_edit_stroke.js','/supplemental_tiles.js','/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/main_appearance.js','/contact_zones.js','/view/index.html','/view/gameplay.css','/view/town-layout.js','/view/economy-v64/index.html','/view/economy-v64/styles.css','/view/economy-v64/ui.js','/view/economy-v64/game-config.js','/view/economy-v64/config.js','/view/economy-v64/land_grid.js','/view/economy-v64/engine.js','/view/gameplay-core.js','/view/gameplay-ui.js','/view/catalog-v64.js','/view/catalog-art.js','/view/economy-v70/config.js','/view/economy-v70/land_grid.js','/view/economy-v70/engine.js','/api/state'}
             decoded=unquote(endpoint)
             allowed_data=decoded in {'/Data/'+f for f in ALLOWED}
-            allowed_image=decoded.startswith('/Asset/Sprites/') and '..' not in decoded.split('/') and Path(decoded).suffix.lower() in {'.png','.jpg','.jpeg','.webp'}
+            allowed_image=decoded.startswith(('/Asset/Sprites/', '/view/art/')) and '..' not in decoded.split('/') and Path(decoded).suffix.lower() in {'.png','.jpg','.jpeg','.webp'}
             if endpoint not in allowed_scripts and not allowed_data and not allowed_image:return self.respond(403,{'ok':False,'error':'Public viewer is read only'})
         if endpoint in ('/asset_manifest.js','/asset_manifest.json'):
             try:

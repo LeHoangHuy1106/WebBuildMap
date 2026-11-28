@@ -1,25 +1,46 @@
 'use strict';
 
 const DECO_SCATTER_DIRECTIONS=[[0,-1],[1,0],[0,1],[-1,0]];
-const DECO_SCATTER_DENSITY={courtyard:.20,street:.31,shore:.38,front:.25,roadBank:.29};
-
-function decoScatterContext(id,tile){
- const [x,y]=id.split(',').map(Number);
- const neighbors=DECO_SCATTER_DIRECTIONS.map(([dx,dy])=>map.get(key(x+dx,y+dy)));
- if(tileGroup(tile)==='road'&&Number(tile.code)%100===0){
-  const ports=baseDirs(tile);
-  if(ports.includes(1)&&ports.includes(3)){
-   if(isRiver(neighbors[0]))return {x,y,kind:'roadBank',side:-1};
-   if(isRiver(neighbors[2]))return {x,y,kind:'roadBank',side:1};
-  }
- }
- if(tile.code!=='305'||Number(tile.landType||0)!==0)return null;
- if(constructionObjects.has(id)||tile.builtLot)return {x,y,kind:'front'};
- const open=neighbors.filter(t=>t?.code==='305'&&!t.landType&&!t.builtLot).length;
- if(neighbors.some(isRiver))return {x,y,open,kind:'shore'};
- if(neighbors.some(isRoad))return {x,y,open,kind:'street'};
- return {x,y,open,kind:'courtyard'};
-}
+// Each entry names an asset in the existing rural art set and its height/width ratio.
+const DECO_SCATTER_RURAL={
+ tree:[['1_001',.916],['1_002',1.142],['1_003',1.522],['1_005',1.065]],
+ landmark:[['1_004',1.310],['1_006',.927]],
+ flowers:[['2_055',.499],['4_040',.573]],
+ lamp:[['2_026',1.395]],
+ stall:[['2_001',.727]],
+ notice:[['2_013',.725]],
+ bike:[['2_040',.570]],
+ pump:[['2_043',.843]],
+ hay:[['2_046',.773]],
+ supplies:[['2_066',.516],['4_072',.627]],
+ log:[['4_064',.386]],
+ leaves:[['4_025',.460]]
+};
+// A composition places the primary prop first. T is along the edge, D is toward it.
+const DECO_SCATTER_COMPOSITIONS={
+ shore:[
+  [['landmark',62,-18,34],['flowers',34,29,41]],
+  [['tree',50,20,36],['lamp',21,-22,43]],
+  [['flowers',40,-19,41],['flowers',30,26,45]]
+ ],
+ street:[
+  [['stall',55,-14,34],['bike',29,33,41]],
+  [['notice',36,21,36],['flowers',31,-23,42]],
+  [['lamp',23,-24,43],['flowers',34,20,41]]
+ ],
+ field:[
+  [['hay',51,-17,34],['supplies',28,27,42]],
+  [['pump',34,17,35],['supplies',27,-30,39]],
+  [['tree',48,-20,36],['log',33,27,44]]
+ ],
+ courtyard:[
+  [['landmark',65,-12,33],['leaves',26,30,38]],
+  [['pump',36,19,34],['flowers',33,-24,41]],
+  [['tree',55,16,35],['flowers',29,-30,42]]
+ ]
+};
+const DECO_SCATTER_LABELS={shore:'Ven sông',street:'Mặt phố',field:'Ven ruộng',courtyard:'Sân trong'};
+const DECO_SCATTER_PRIORITY={shore:3,field:2,street:1,courtyard:0};
 
 function decoScatterRandom(x,y,seed){
  let n=Math.imul(x,0x9e3779b1)^Math.imul(y,0x85ebca6b)^seed;
@@ -28,123 +49,187 @@ function decoScatterRandom(x,y,seed){
  return ((n^(n>>>16))>>>0)/4294967296;
 }
 
+function decoScatterPalette(level){
+ const palette=new Map(),byId=new Map();
+ for(const list of Object.values(ASSET_MANIFEST.decoGroups||{}))for(const asset of list){
+  const frame=asset.frames?.find(row=>Number(row.level)===level);
+  if(frame?.path)byId.set(asset.id,{asset,frame});
+ }
+ if(level===1)for(const [role,entries] of Object.entries(DECO_SCATTER_RURAL)){
+  const available=entries.flatMap(([suffix,aspect])=>{
+   const row=byId.get('asset_level_1_'+suffix);
+   return row?[{...row,aspect}]:[];
+  });
+  if(available.length)palette.set(role,available);
+ }
+ return palette;
+}
+
+function decoScatterIsFree(tile,id){
+ return tile?.code==='305'&&!Number(tile.landType)&&!tile.builtLot&&!constructionObjects.has(id);
+}
+function decoScatterBlocks(){
+ const free=new Map();
+ for(const [id,tile] of map){
+  if(!decoScatterIsFree(tile,id))continue;
+  const [x,y]=id.split(',').map(Number);
+  free.set(id,{id,x,y});
+ }
+ const blocks=[];
+ for(const [id,cell] of free){
+  const block=[cell];free.delete(id);
+  for(const {x,y} of block)for(const [dx,dy] of DECO_SCATTER_DIRECTIONS){
+   const neighbor=key(x+dx,y+dy);
+   if(free.has(neighbor)){block.push(free.get(neighbor));free.delete(neighbor);}
+  }
+  blocks.push(block);
+ }
+ return blocks;
+}
+
+function decoScatterContext(cell,seed){
+ const {x,y}=cell;
+ const isFarm=tile=>tileGroup(tile)==='farm';
+ const edges=DECO_SCATTER_DIRECTIONS.map(([dx,dy])=>{
+  const near=map.get(key(x+dx,y+dy)),far=map.get(key(x+2*dx,y+2*dy));
+  const road=isRoad(near);
+  const bank=isRiver(near)||(road&&isRiver(far));
+  return {dx,dy,near,road,bank,farm:isFarm(near)||(road&&isFarm(far))};
+ });
+ // Leave both the junction and the sidewalk at its approach open.
+ if(edges.some(({near,road})=>road&&(isBridge(near)||baseDirs(near).length>=3)))return null;
+ const start=Math.floor(decoScatterRandom(x,y,seed^361)*edges.length);
+ const faces=edges.slice(start).concat(edges.slice(0,start));
+ for(const [kind,flag] of [['shore','bank'],['field','farm'],['street','road']]){
+  const face=faces.find(edge=>edge[flag]);
+  if(face)return {...cell,kind,dx:face.dx,dy:face.dy};
+ }
+ const face=faces.find(edge=>!edge.near||edge.near.code!=='305'||edge.near.landType)||faces[0];
+ return {...cell,kind:'courtyard',dx:face.dx,dy:face.dy};
+}
+
 function decoScatterFootprint(item,level){
  const zone=wm51GetZone(wm51DecoKey(item.group,item.assetId,level));
  return wm51Prepared({wx:(item.tileX+.5)*TS+item.x,wy:(item.tileY+.5)*TS+item.y,
   w:item.width,h:item.height,angle:(Number(item.rotation)||0)*Math.PI/180,
   zone:zone?.enabled?zone:{x:.16,y:.82,w:.68,h:.18}});
 }
+function decoScatterFits(box,cell,occupied){
+ const {x,y,dx,dy}=cell,cx=(x+.5)*TS,cy=(y+.5)*TS;
+ if(box.minX<cx-58||box.maxX>cx+58||box.minY<cy-58||box.maxY>cy+58)return false;
+ const nearEdge=dx===1?box.minX-cx:dx===-1?cx-box.maxX:dy===1?box.minY-cy:cy-box.maxY;
+ if(nearEdge<10)return false;
+ return !occupied.some(other=>box.minX<other.maxX+5&&box.maxX>other.minX-5&&box.minY<other.maxY+5&&box.maxY>other.minY-5);
+}
 
-function decoScatterTemplates(level){
- const banks=new Map(),ground=new Map();
- for(const [id,list] of decoObjects){
-  const ctx=decoScatterContext(id,map.get(id)||{});
-  const bankRow=new Map();
-  // Hand-placed junction decorations can teach the coastal motif as well.
-  const [x,y]=id.split(',').map(Number),tile=map.get(id);
-  const north=tileGroup(tile)==='road'&&isRiver(map.get(key(x,y-1)));
-  const south=tileGroup(tile)==='road'&&isRiver(map.get(key(x,y+1)));
-  for(const item of list){
-   if(item.id.startsWith('auto-deco-'))continue;
-   const asset=decoAsset(item.group,item.assetId),frames=asset?.frames||[];
-   const frame=item.variantPath?frames.find(f=>f.path===item.variantPath||f.sourcePath===item.variantPath):frames[0];
-   if(!frame||Number(frame.level)!==level)continue;
-   const template={...item,variantPath:frame.sourcePath||frame.path},assetKey=frame.path;
-   if(((north&&item.y<=-48)||(south&&item.y>=48))&&item.width<=50&&item.height<=30){
-    if(!bankRow.has(assetKey))bankRow.set(assetKey,[]);
-    bankRow.get(assetKey).push(template);
-   }else if(ctx&&ctx.kind!=='roadBank'&&item.width<=125&&item.height<=150){
-    if(!ground.has(assetKey))ground.set(assetKey,template);
-   }
+function decoScatterSprite(entry,cell,spec,seed,index){
+ const [,baseWidth,tangent,depth]=spec;
+ const {x,y,dx,dy}=cell,{asset,frame,aspect}=entry;
+ const flip=decoScatterRandom(x,y,seed^8401)<.5?-1:1;
+ const t=flip*tangent;
+ const width=Math.round(baseWidth*(.91+.18*decoScatterRandom(x,y,seed^622^(index*673))));
+ // Offset the base forward a little on south-facing edges to fit elongated props.
+ const d=dy===1?depth+4:dx!==0?Math.min(depth,34):depth;
+ return {id:`auto-deco-${seed}-${x}-${y}-${index}`,tileX:x,tileY:y,
+  x:dx*d-dy*t,y:dy*d+dx*t,
+  width,height:Math.round(width*aspect*10)/10,rotation:0,
+  group:asset.group,assetId:asset.id,variantPath:frame.sourcePath||frame.path};
+}
+
+function decoScatterCompose(cell,palette,occupied,level,seed,primary){
+ const {x,y,kind}=cell,recipes=DECO_SCATTER_COMPOSITIONS[kind];
+ const start=primary?Math.floor(decoScatterRandom(x,y,seed^994)*2):recipes.length-1;
+ for(let n=0;n<recipes.length;n++){
+  const recipe=recipes[(start+n)%recipes.length],items=[],boxes=[];
+  const count=primary?recipe.length:1;
+  for(let i=0;i<count;i++){
+   const options=palette.get(recipe[i][0]);
+   if(!options?.length)break;
+   const choice=Math.floor(decoScatterRandom(x,y,seed^273^(i*81))*options.length);
+   const item=decoScatterSprite(options[choice],cell,recipe[i],seed,i);
+   const box=decoScatterFootprint(item,level);
+   if(!decoScatterFits(box,cell,occupied)||!decoScatterFits(box,cell,boxes))break;
+   boxes.push(box);items.push(item);
   }
-  for(const [assetKey,row] of bankRow){
-   if(row.length>(banks.get(assetKey)?.length||0))banks.set(assetKey,row.slice(0,3));
-  }
+  if(!items.length)continue;
+  occupied.push(...boxes);
+  return items;
  }
- const groundMotifs=[...ground.values()].map(item=>[item]);
- return {banks:[...banks.values()],ground:groundMotifs,fronts:groundMotifs.filter(([item])=>item.width<=54&&item.height<=65)};
-}
-
-function decoScatterSlots(ctx,seed){
- const {x,y,kind,side,open}=ctx;
- const flip=decoScatterRandom(x,y,seed^13579)<.5?-1:1;
- const vertical=decoScatterRandom(x,y,seed^24680)<.5?-1:1;
- const jitter=(decoScatterRandom(x,y,seed^8888)-.5)*8;
- if(kind==='roadBank')return [{x:jitter,y:side*55}];
- if(kind==='front')return [{x:flip*44,y:50},{x:-flip*44,y:50}];
- const corners=[{x:flip*(34+jitter),y:vertical*39},{x:-flip*34,y:vertical*39},
-  {x:flip*34,y:-vertical*39},{x:-flip*34,y:-vertical*39}];
- if(open>=2&&decoScatterRandom(x,y,seed^741)<.28)corners.unshift({x:0,y:vertical*40,wide:true});
- return corners;
-}
-
-function decoScatterFits(box,ctx,slot){
- const {x,y,kind,side}=ctx,cx=(x+.5)*TS,cy=(y+.5)*TS;
- const l=box.minX-cx,r=box.maxX-cx,t=box.minY-cy,b=box.maxY-cy;
- if(kind==='roadBank')return l>=-59&&r<=59&&(side<0?t>=-64&&b<=-39:t>=39&&b<=64);
- if(l<-56||r>56||t<-55||b>56)return false;
- if(kind==='front')return t>=24&&(r<=-20||l>=20);
- if(t<18&&b>-18)return false;
- return slot.wide?l>=-48&&r<=48:r<=-15||l>=15;
-}
-
-function decoScatterOverlap(box,occupied){
- return occupied.some(other=>box.minX<other.maxX+3&&box.maxX>other.minX-3&&box.minY<other.maxY+3&&box.maxY>other.minY-3);
+ return [];
 }
 
 function makeDecoScatterLayout(seed,level){
- const layout=new Map(),templates=decoScatterTemplates(level);
- if(!templates.ground.length&&!templates.banks.length)return layout;
- const existing=wm51StaticObstacles();
- for(const list of decoObjects.values())for(const item of list)existing.push(decoScatterFootprint(item,level));
- for(const [id,tile] of map){
-  if(decoObjects.has(id))continue;
-  const ctx=decoScatterContext(id,tile);
-  if(!ctx||decoScatterRandom(ctx.x,ctx.y,seed)>=DECO_SCATTER_DENSITY[ctx.kind])continue;
-  const pool=ctx.kind==='roadBank'?templates.banks:ctx.kind==='front'?templates.fronts:templates.ground;
-  if(!pool.length)continue;
-  const start=Math.floor(decoScatterRandom(ctx.x,ctx.y,seed^1234)*pool.length);
-  const slots=decoScatterSlots(ctx,seed);
-  for(let i=0;i<pool.length;i++){
-   const motif=pool[(start+i)%pool.length];
-   for(const slot of slots){
-    const items=[],boxes=[];
-    for(const template of motif){
-     const item={...template,id:`auto-deco-${seed}-${ctx.x}-${ctx.y}-${items.length}`,tileX:ctx.x,tileY:ctx.y,
-      x:motif.length>1?template.x:slot.x,y:slot.y};
-     const box=decoScatterFootprint(item,level);
-     if(!decoScatterFits(box,ctx,slot)||decoScatterOverlap(box,existing)||decoScatterOverlap(box,boxes))continue;
-     boxes.push(box);items.push(item);
-    }
-    if(!items.length)continue;
-    existing.push(...boxes);layout.set(id,items);break;
-   }
-   if(layout.has(id))break;
+ const layout=new Map(),contexts=new Map(),palette=decoScatterPalette(level);
+ if(!palette.size)return {layout,contexts};
+ const occupied=wm51StaticObstacles().filter(box=>box.kind==='house');
+ const anchors=[];
+ for(const list of decoObjects.values()){
+  if(list.length)anchors.push(list[0]);
+  for(const item of list)if(decoFrameForItem(item)?.path)occupied.push(decoScatterFootprint(item,level));
+ }
+ for(const block of decoScatterBlocks()){
+  const candidates=block.filter(({id})=>!decoObjects.has(id)).map(cell=>decoScatterContext(cell,seed)).filter(Boolean);
+  const score=cell=>DECO_SCATTER_PRIORITY[cell.kind]*.24+decoScatterRandom(cell.x,cell.y,seed);
+  candidates.sort((a,b)=>score(b)-score(a));
+  const budget=Math.min(3,Math.ceil(block.length/9));
+  let placed=0;
+  for(const cell of candidates){
+   const {x,y,id,kind}=cell;
+   if(anchors.some(other=>(x-other.tileX)**2+(y-other.tileY)**2<5))continue;
+   if(block.length<=3&&decoScatterRandom(x,y,seed^27391)<(4-block.length)*.19)continue;
+   const items=decoScatterCompose(cell,palette,occupied,level,seed,placed===0);
+   if(!items.length)continue;
+   layout.set(id,items);contexts.set(id,kind);anchors.push(items[0]);
+   if(++placed>=budget)break;
   }
  }
- return layout;
+ return {layout,contexts};
 }
 
 function previewDecoScatter(seed=Math.floor(Math.random()*0x7fffffff)){
- const level=activeMapLevel(),layout=makeDecoScatterLayout(seed,level);
- if(!layout.size){clearDecoScatterPreview();notify(`Level ${level} chưa có ô trống phù hợp với Deco mẫu`);return;}
- decoScatterPreview={level,seed,layout};
- $('decoScatterSummary').textContent=`Rải thử ${layout.size} ô · Level ${level}`;
+ if(window.WM45_VIEW||simMode||!WM29.ready||window.wm46Game?.active)return;
+ const level=activeMapLevel();
+ if(!decoScatterPalette(level).size){
+  clearDecoScatterPreview();notify(`Level ${level} chưa có bộ Deco đã chọn cho cảnh quan.`);return;
+ }
+ const {layout,contexts}=makeDecoScatterLayout(seed,level);
+ if(!layout.size){clearDecoScatterPreview();notify(`Level ${level} chưa có vị trí phù hợp để bố trí thêm Deco.`);return;}
+ const count=[...layout.values()].reduce((total,items)=>total+items.length,0);
+ decoScatterPreview={mapId:WM29.activeId,level,seed,layout,contexts,focusIndex:-1};
+ $('decoScatterSummary').textContent=`L${level} · ${layout.size} cụm · ${count} Deco`;
  $('decoScatterControls').hidden=false;requestDraw();
+}
+
+function focusDecoScatter(){
+ const preview=decoScatterPreview;
+ if(!preview)return;
+ const entries=[...preview.layout].sort((a,b)=>b[1].length-a[1].length||b[1][0].height-a[1][0].height);
+ const representative=new Map();
+ for(const entry of entries){
+  const kind=preview.contexts.get(entry[0]);
+  if(!representative.has(kind))representative.set(kind,entry);
+ }
+ const samples=new Set(representative.values());
+ const tour=[...samples,...entries.filter(entry=>!samples.has(entry))];
+ const [id,[item]]=tour[++preview.focusIndex%tour.length];
+ cam.x=(item.tileX+.5)*TS;cam.y=(item.tileY+.5)*TS-15;
+ zoomTo(2.4);
+ notify(`${DECO_SCATTER_LABELS[preview.contexts.get(id)]} · Ô (${item.tileX}, ${item.tileY})`);
 }
 
 function applyDecoScatter(){
  const preview=decoScatterPreview;
- if(!preview)return;
- const current=makeDecoScatterLayout(preview.seed,activeMapLevel());
- if(activeMapLevel()!==preview.level||JSON.stringify([...current])!==JSON.stringify([...preview.layout])){
+ if(!preview||simMode||window.wm46Game?.active)return;
+ if(WM29.activeId!==preview.mapId||activeMapLevel()!==preview.level){clearDecoScatterPreview();return;}
+ const {layout}=makeDecoScatterLayout(preview.seed,preview.level);
+ if(JSON.stringify([...layout])!==JSON.stringify([...preview.layout])){
   previewDecoScatter(preview.seed);notify('Bố trí đã đổi theo map hiện tại. Xem lại trước khi áp dụng.');return;
  }
- const changes=[...current].map(([key,after])=>({key,before:[],after}));
+ const changes=[...layout].map(([key,after])=>({key,before:[],after}));
  clearDecoScatterPreview();
  restoreDecoScatterBatch(changes,false);
  history.push({type:'decoBatch',changes});if(history.length>80)history.shift();future=[];
- updateStats();saveSoon();notify(`Đã rải Deco cho ${changes.length} ô · Level ${preview.level}`);
+ updateStats();saveSoon();notify(`Đã lưu cảnh quan cho ${changes.length} cụm · Level ${preview.level}`);
 }
 
 function restoreDecoScatterBatch(changes,reverse){
@@ -153,5 +238,6 @@ function restoreDecoScatterBatch(changes,reverse){
 }
 
 $('editorScatterDeco').onclick=()=>previewDecoScatter();
+$('focusDecoScatter').onclick=focusDecoScatter;
 $('applyDecoScatter').onclick=applyDecoScatter;
 $('cancelDecoScatter').onclick=clearDecoScatterPreview;

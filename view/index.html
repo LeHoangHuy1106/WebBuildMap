@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><base href="../"><script>window.WM45_VIEW=true;window.WM54_PLAY_ONLY=new URLSearchParams(location.search).get('play')==='1';if(window.WM54_PLAY_ONLY)document.documentElement.classList.add('wm54-play-only');(()=>{const data=new Map();try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear()}})}catch(e){console.warn('Viewer storage isolation unavailable',e)}})();</script>
+<head><base href="../"><link rel="stylesheet" href="view/gameplay.css"><script>try{window.wmPlayStorage=window.localStorage}catch{}</script><script>window.WM45_VIEW=true;window.WM54_PLAY_ONLY=new URLSearchParams(location.search).get('play')==='1';if(window.WM54_PLAY_ONLY)document.documentElement.classList.add('wm54-play-only');(()=>{const data=new Map();try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear()}})}catch(e){console.warn('Viewer storage isolation unavailable',e)}})();</script>
 
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Thất Nghiệp Về Quê • World Map Builder</title>
@@ -2221,7 +2221,7 @@ function syncDayNightUI(force=false){const clock=Math.floor(dayNight.minute);if(
  $('hudClock').textContent=(dayNight.enabled?(daylightFactor()<.15?'🌙 ':daylightFactor()<.9?'🌇 ':'☀ '):'☀ ')+clockText(dayNight.minute);
  document.body.classList.toggle('daynight-cycle-on',dayNight.enabled);
 }
-function advanceDayNight(dt){if(!dayNight.enabled)return;dayNight.minute=(dayNight.minute+dt*1440/14400*dayNight.speed)%1440;syncDayNightUI()}
+function advanceDayNight(dt){if(!dayNight.enabled && !(window.WM54_PLAY_ONLY && window.playWorldMinute))return;dayNight.minute=(window.WM54_PLAY_ONLY && window.playWorldMinute) ? window.playWorldMinute() : (dayNight.minute+dt*1440/14400*dayNight.speed)%1440;syncDayNightUI()}
 function switchDayNight(enabled){dayNight.enabled=!!enabled;syncDayNightUI(true);updateTrafficDensityUI();requestDraw();saveSoon()}
 function changeDayNightMinute(minute){dayNight.minute=Math.max(0,Math.min(1439,Number(minute)||0));syncDayNightUI(true);updateTrafficDensityUI();requestDraw();saveSoon()}
 function changeDayNightSpeed(speed){const v=Number(speed);if(![1,60,360,1440].includes(v))return;dayNight.speed=v;syncDayNightUI(true);saveSoon()}
@@ -2735,6 +2735,19 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="main_appearance.js?v=1"></script>
 <script src="contact_zones.js?v=63"></script>
 <script>
+ async function loadGameplayEconomy() {
+  for (const path of ['economy-v64/config.js','economy-v64/game-config.js','economy-v64/land_grid.js','economy-v64/engine.js','town-layout.js','gameplay-core.js','catalog-v64.js','catalog-art.js','gameplay-ui.js']) {
+   await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Không tải được ' + path));
+    script.src = 'view/' + path;
+    document.head.append(script);
+   });
+  }
+ }
+</script>
+<script>
 let gameplayAtmosphere=null;
 const gameplayWeather = {
  clear: { icon:'☀️', label:'Nắng' },
@@ -2938,7 +2951,7 @@ async function openPlayableMap(){
  message.textContent='Đang tải bản đồ…';
  viewport.append(message);
  try{
-  await window.wm45Ready;
+  await Promise.all([window.wm45Ready,loadGameplayEconomy()]);
   if(!map.size){
    message.textContent='Chưa có bản đồ đã lưu. Hãy lưu bản đồ trong Builder.';
    return;
@@ -2953,6 +2966,7 @@ async function openPlayableMap(){
    wm46Start();
    if(!wm46Game.active){message.textContent='Map cần có một vị trí mà nhân vật có thể đứng.';return;}
    message.remove();buildGameplayMinimap();addGameplayAtmosphere();addGameplayViewControls();
+   openEconomyGameplay(character);
   });
  }catch(error){
   console.error(error);

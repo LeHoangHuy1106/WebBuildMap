@@ -1620,12 +1620,176 @@
         "level": 1,
         "folderLevel": 1,
         "order": 0
+      },
+      {
+        "id": "deco_Level_1/choi-ben",
+        "path": "Asset/Sprites/Deco/Level_1/choi-ben.png?art=18ec1bede8c63184-26493",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/choi-ben.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/da-lang",
+        "path": "Asset/Sprites/Deco/Level_1/da-lang.png?art=18ec1bededfd7284-2b8b2",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/da-lang.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/ghe-go",
+        "path": "Asset/Sprites/Deco/Level_1/ghe-go.png?art=18ec1bedf2c05cb4-e263",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/ghe-go.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_1/lo-ca",
+        "path": "Asset/Sprites/Deco/Level_1/lo-ca.png?art=18ec1bede3539340-1b4f2",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/lo-ca.png",
+        "level": 1,
+        "folderLevel": 1,
+        "order": 0
       }
     ],
-    "2": [],
-    "3": [],
-    "4": [],
-    "5": []
+    "2": [
+      {
+        "id": "deco_Level_2/cau-cum",
+        "path": "Asset/Sprites/Deco/Level_2/cau-cum.png?art=18ec1bee025f0558-1c48c",
+        "sourcePath": "Asset/Sprites/Deco/Level_2/cau-cum.png",
+        "level": 2,
+        "folderLevel": 2,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_2/chum-sen",
+        "path": "Asset/Sprites/Deco/Level_2/chum-sen.png?art=18ec1bedf8385e44-19e7e",
+        "sourcePath": "Asset/Sprites/Deco/Level_2/chum-sen.png",
+        "level": 2,
+        "folderLevel": 2,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_2/ghe-cham",
+        "path": "Asset/Sprites/Deco/Level_2/ghe-cham.png?art=18ec1bee07915328-18b54",
+        "sourcePath": "Asset/Sprites/Deco/Level_2/ghe-cham.png",
+        "level": 2,
+        "folderLevel": 2,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_2/xe-rau",
+        "path": "Asset/Sprites/Deco/Level_2/xe-rau.png?art=18ec1bedfd6e3974-24ac7",
+        "sourcePath": "Asset/Sprites/Deco/Level_2/xe-rau.png",
+        "level": 2,
+        "folderLevel": 2,
+        "order": 0
+      }
+    ],
+    "3": [
+      {
+        "id": "deco_Level_3/den-pho",
+        "path": "Asset/Sprites/Deco/Level_3/den-pho.png?art=18ec1bee16f0ca10-a3bd",
+        "sourcePath": "Asset/Sprites/Deco/Level_3/den-pho.png",
+        "level": 3,
+        "folderLevel": 3,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_3/ghe-bon-hoa",
+        "path": "Asset/Sprites/Deco/Level_3/ghe-bon-hoa.png?art=18ec1bee1c127930-1ad35",
+        "sourcePath": "Asset/Sprites/Deco/Level_3/ghe-bon-hoa.png",
+        "level": 3,
+        "folderLevel": 3,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_3/hoa-giay",
+        "path": "Asset/Sprites/Deco/Level_3/hoa-giay.png?art=18ec1bee12714690-26038",
+        "sourcePath": "Asset/Sprites/Deco/Level_3/hoa-giay.png",
+        "level": 3,
+        "folderLevel": 3,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_3/sap-trai-cay",
+        "path": "Asset/Sprites/Deco/Level_3/sap-trai-cay.png?art=18ec1bee0d3ae6f4-248d2",
+        "sourcePath": "Asset/Sprites/Deco/Level_3/sap-trai-cay.png",
+        "level": 3,
+        "folderLevel": 3,
+        "order": 0
+      }
+    ],
+    "4": [
+      {
+        "id": "deco_Level_4/cay-bon",
+        "path": "Asset/Sprites/Deco/Level_4/cay-bon.png?art=18ec1bee26be424c-1e7af",
+        "sourcePath": "Asset/Sprites/Deco/Level_4/cay-bon.png",
+        "level": 4,
+        "folderLevel": 4,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_4/ghe-sat",
+        "path": "Asset/Sprites/Deco/Level_4/ghe-sat.png?art=18ec1bee30de2814-15291",
+        "sourcePath": "Asset/Sprites/Deco/Level_4/ghe-sat.png",
+        "level": 4,
+        "folderLevel": 4,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_4/tram-xe",
+        "path": "Asset/Sprites/Deco/Level_4/tram-xe.png?art=18ec1bee2176228c-1f066",
+        "sourcePath": "Asset/Sprites/Deco/Level_4/tram-xe.png",
+        "level": 4,
+        "folderLevel": 4,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_4/xe-ca-phe",
+        "path": "Asset/Sprites/Deco/Level_4/xe-ca-phe.png?art=18ec1bee2c052ab8-2233d",
+        "sourcePath": "Asset/Sprites/Deco/Level_4/xe-ca-phe.png",
+        "level": 4,
+        "folderLevel": 4,
+        "order": 0
+      }
+    ],
+    "5": [
+      {
+        "id": "deco_Level_5/dai-sen",
+        "path": "Asset/Sprites/Deco/Level_5/dai-sen.png?art=18ec1bee36020888-2115c",
+        "sourcePath": "Asset/Sprites/Deco/Level_5/dai-sen.png",
+        "level": 5,
+        "folderLevel": 5,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_5/dong-ho",
+        "path": "Asset/Sprites/Deco/Level_5/dong-ho.png?art=18ec1bee46c1bb50-e92e",
+        "sourcePath": "Asset/Sprites/Deco/Level_5/dong-ho.png",
+        "level": 5,
+        "folderLevel": 5,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_5/gian-hoa",
+        "path": "Asset/Sprites/Deco/Level_5/gian-hoa.png?art=18ec1bee4c4b8024-2e7b3",
+        "sourcePath": "Asset/Sprites/Deco/Level_5/gian-hoa.png",
+        "level": 5,
+        "folderLevel": 5,
+        "order": 0
+      },
+      {
+        "id": "deco_Level_5/phuong-tim",
+        "path": "Asset/Sprites/Deco/Level_5/phuong-tim.png?art=18ec1bee3b372e14-2b2f3",
+        "sourcePath": "Asset/Sprites/Deco/Level_5/phuong-tim.png",
+        "level": 5,
+        "folderLevel": 5,
+        "order": 0
+      }
+    ]
   },
   "decoGroups": {
     "Level_1": [
@@ -2053,6 +2217,354 @@
         ],
         "path": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png?art=18ec1722973389b8-1b93a",
         "sourcePath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_072.png"
+      },
+      {
+        "id": "choi-ben",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/choi-ben",
+        "frames": [
+          {
+            "id": "deco_Level_1/choi-ben",
+            "path": "Asset/Sprites/Deco/Level_1/choi-ben.png?art=18ec1bede8c63184-26493",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/choi-ben.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/choi-ben.png?art=18ec1bede8c63184-26493",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/choi-ben.png"
+      },
+      {
+        "id": "da-lang",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/da-lang",
+        "frames": [
+          {
+            "id": "deco_Level_1/da-lang",
+            "path": "Asset/Sprites/Deco/Level_1/da-lang.png?art=18ec1bededfd7284-2b8b2",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/da-lang.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/da-lang.png?art=18ec1bededfd7284-2b8b2",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/da-lang.png"
+      },
+      {
+        "id": "ghe-go",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/ghe-go",
+        "frames": [
+          {
+            "id": "deco_Level_1/ghe-go",
+            "path": "Asset/Sprites/Deco/Level_1/ghe-go.png?art=18ec1bedf2c05cb4-e263",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/ghe-go.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/ghe-go.png?art=18ec1bedf2c05cb4-e263",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/ghe-go.png"
+      },
+      {
+        "id": "lo-ca",
+        "group": "Level_1",
+        "assetId": "deco_Level_1/lo-ca",
+        "frames": [
+          {
+            "id": "deco_Level_1/lo-ca",
+            "path": "Asset/Sprites/Deco/Level_1/lo-ca.png?art=18ec1bede3539340-1b4f2",
+            "sourcePath": "Asset/Sprites/Deco/Level_1/lo-ca.png",
+            "level": 1,
+            "folderLevel": 1,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_1/lo-ca.png?art=18ec1bede3539340-1b4f2",
+        "sourcePath": "Asset/Sprites/Deco/Level_1/lo-ca.png"
+      }
+    ],
+    "Level_2": [
+      {
+        "id": "cau-cum",
+        "group": "Level_2",
+        "assetId": "deco_Level_2/cau-cum",
+        "frames": [
+          {
+            "id": "deco_Level_2/cau-cum",
+            "path": "Asset/Sprites/Deco/Level_2/cau-cum.png?art=18ec1bee025f0558-1c48c",
+            "sourcePath": "Asset/Sprites/Deco/Level_2/cau-cum.png",
+            "level": 2,
+            "folderLevel": 2,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_2/cau-cum.png?art=18ec1bee025f0558-1c48c",
+        "sourcePath": "Asset/Sprites/Deco/Level_2/cau-cum.png"
+      },
+      {
+        "id": "chum-sen",
+        "group": "Level_2",
+        "assetId": "deco_Level_2/chum-sen",
+        "frames": [
+          {
+            "id": "deco_Level_2/chum-sen",
+            "path": "Asset/Sprites/Deco/Level_2/chum-sen.png?art=18ec1bedf8385e44-19e7e",
+            "sourcePath": "Asset/Sprites/Deco/Level_2/chum-sen.png",
+            "level": 2,
+            "folderLevel": 2,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_2/chum-sen.png?art=18ec1bedf8385e44-19e7e",
+        "sourcePath": "Asset/Sprites/Deco/Level_2/chum-sen.png"
+      },
+      {
+        "id": "ghe-cham",
+        "group": "Level_2",
+        "assetId": "deco_Level_2/ghe-cham",
+        "frames": [
+          {
+            "id": "deco_Level_2/ghe-cham",
+            "path": "Asset/Sprites/Deco/Level_2/ghe-cham.png?art=18ec1bee07915328-18b54",
+            "sourcePath": "Asset/Sprites/Deco/Level_2/ghe-cham.png",
+            "level": 2,
+            "folderLevel": 2,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_2/ghe-cham.png?art=18ec1bee07915328-18b54",
+        "sourcePath": "Asset/Sprites/Deco/Level_2/ghe-cham.png"
+      },
+      {
+        "id": "xe-rau",
+        "group": "Level_2",
+        "assetId": "deco_Level_2/xe-rau",
+        "frames": [
+          {
+            "id": "deco_Level_2/xe-rau",
+            "path": "Asset/Sprites/Deco/Level_2/xe-rau.png?art=18ec1bedfd6e3974-24ac7",
+            "sourcePath": "Asset/Sprites/Deco/Level_2/xe-rau.png",
+            "level": 2,
+            "folderLevel": 2,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_2/xe-rau.png?art=18ec1bedfd6e3974-24ac7",
+        "sourcePath": "Asset/Sprites/Deco/Level_2/xe-rau.png"
+      }
+    ],
+    "Level_3": [
+      {
+        "id": "den-pho",
+        "group": "Level_3",
+        "assetId": "deco_Level_3/den-pho",
+        "frames": [
+          {
+            "id": "deco_Level_3/den-pho",
+            "path": "Asset/Sprites/Deco/Level_3/den-pho.png?art=18ec1bee16f0ca10-a3bd",
+            "sourcePath": "Asset/Sprites/Deco/Level_3/den-pho.png",
+            "level": 3,
+            "folderLevel": 3,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_3/den-pho.png?art=18ec1bee16f0ca10-a3bd",
+        "sourcePath": "Asset/Sprites/Deco/Level_3/den-pho.png"
+      },
+      {
+        "id": "ghe-bon-hoa",
+        "group": "Level_3",
+        "assetId": "deco_Level_3/ghe-bon-hoa",
+        "frames": [
+          {
+            "id": "deco_Level_3/ghe-bon-hoa",
+            "path": "Asset/Sprites/Deco/Level_3/ghe-bon-hoa.png?art=18ec1bee1c127930-1ad35",
+            "sourcePath": "Asset/Sprites/Deco/Level_3/ghe-bon-hoa.png",
+            "level": 3,
+            "folderLevel": 3,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_3/ghe-bon-hoa.png?art=18ec1bee1c127930-1ad35",
+        "sourcePath": "Asset/Sprites/Deco/Level_3/ghe-bon-hoa.png"
+      },
+      {
+        "id": "hoa-giay",
+        "group": "Level_3",
+        "assetId": "deco_Level_3/hoa-giay",
+        "frames": [
+          {
+            "id": "deco_Level_3/hoa-giay",
+            "path": "Asset/Sprites/Deco/Level_3/hoa-giay.png?art=18ec1bee12714690-26038",
+            "sourcePath": "Asset/Sprites/Deco/Level_3/hoa-giay.png",
+            "level": 3,
+            "folderLevel": 3,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_3/hoa-giay.png?art=18ec1bee12714690-26038",
+        "sourcePath": "Asset/Sprites/Deco/Level_3/hoa-giay.png"
+      },
+      {
+        "id": "sap-trai-cay",
+        "group": "Level_3",
+        "assetId": "deco_Level_3/sap-trai-cay",
+        "frames": [
+          {
+            "id": "deco_Level_3/sap-trai-cay",
+            "path": "Asset/Sprites/Deco/Level_3/sap-trai-cay.png?art=18ec1bee0d3ae6f4-248d2",
+            "sourcePath": "Asset/Sprites/Deco/Level_3/sap-trai-cay.png",
+            "level": 3,
+            "folderLevel": 3,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_3/sap-trai-cay.png?art=18ec1bee0d3ae6f4-248d2",
+        "sourcePath": "Asset/Sprites/Deco/Level_3/sap-trai-cay.png"
+      }
+    ],
+    "Level_4": [
+      {
+        "id": "cay-bon",
+        "group": "Level_4",
+        "assetId": "deco_Level_4/cay-bon",
+        "frames": [
+          {
+            "id": "deco_Level_4/cay-bon",
+            "path": "Asset/Sprites/Deco/Level_4/cay-bon.png?art=18ec1bee26be424c-1e7af",
+            "sourcePath": "Asset/Sprites/Deco/Level_4/cay-bon.png",
+            "level": 4,
+            "folderLevel": 4,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_4/cay-bon.png?art=18ec1bee26be424c-1e7af",
+        "sourcePath": "Asset/Sprites/Deco/Level_4/cay-bon.png"
+      },
+      {
+        "id": "ghe-sat",
+        "group": "Level_4",
+        "assetId": "deco_Level_4/ghe-sat",
+        "frames": [
+          {
+            "id": "deco_Level_4/ghe-sat",
+            "path": "Asset/Sprites/Deco/Level_4/ghe-sat.png?art=18ec1bee30de2814-15291",
+            "sourcePath": "Asset/Sprites/Deco/Level_4/ghe-sat.png",
+            "level": 4,
+            "folderLevel": 4,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_4/ghe-sat.png?art=18ec1bee30de2814-15291",
+        "sourcePath": "Asset/Sprites/Deco/Level_4/ghe-sat.png"
+      },
+      {
+        "id": "tram-xe",
+        "group": "Level_4",
+        "assetId": "deco_Level_4/tram-xe",
+        "frames": [
+          {
+            "id": "deco_Level_4/tram-xe",
+            "path": "Asset/Sprites/Deco/Level_4/tram-xe.png?art=18ec1bee2176228c-1f066",
+            "sourcePath": "Asset/Sprites/Deco/Level_4/tram-xe.png",
+            "level": 4,
+            "folderLevel": 4,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_4/tram-xe.png?art=18ec1bee2176228c-1f066",
+        "sourcePath": "Asset/Sprites/Deco/Level_4/tram-xe.png"
+      },
+      {
+        "id": "xe-ca-phe",
+        "group": "Level_4",
+        "assetId": "deco_Level_4/xe-ca-phe",
+        "frames": [
+          {
+            "id": "deco_Level_4/xe-ca-phe",
+            "path": "Asset/Sprites/Deco/Level_4/xe-ca-phe.png?art=18ec1bee2c052ab8-2233d",
+            "sourcePath": "Asset/Sprites/Deco/Level_4/xe-ca-phe.png",
+            "level": 4,
+            "folderLevel": 4,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_4/xe-ca-phe.png?art=18ec1bee2c052ab8-2233d",
+        "sourcePath": "Asset/Sprites/Deco/Level_4/xe-ca-phe.png"
+      }
+    ],
+    "Level_5": [
+      {
+        "id": "dai-sen",
+        "group": "Level_5",
+        "assetId": "deco_Level_5/dai-sen",
+        "frames": [
+          {
+            "id": "deco_Level_5/dai-sen",
+            "path": "Asset/Sprites/Deco/Level_5/dai-sen.png?art=18ec1bee36020888-2115c",
+            "sourcePath": "Asset/Sprites/Deco/Level_5/dai-sen.png",
+            "level": 5,
+            "folderLevel": 5,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_5/dai-sen.png?art=18ec1bee36020888-2115c",
+        "sourcePath": "Asset/Sprites/Deco/Level_5/dai-sen.png"
+      },
+      {
+        "id": "dong-ho",
+        "group": "Level_5",
+        "assetId": "deco_Level_5/dong-ho",
+        "frames": [
+          {
+            "id": "deco_Level_5/dong-ho",
+            "path": "Asset/Sprites/Deco/Level_5/dong-ho.png?art=18ec1bee46c1bb50-e92e",
+            "sourcePath": "Asset/Sprites/Deco/Level_5/dong-ho.png",
+            "level": 5,
+            "folderLevel": 5,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_5/dong-ho.png?art=18ec1bee46c1bb50-e92e",
+        "sourcePath": "Asset/Sprites/Deco/Level_5/dong-ho.png"
+      },
+      {
+        "id": "gian-hoa",
+        "group": "Level_5",
+        "assetId": "deco_Level_5/gian-hoa",
+        "frames": [
+          {
+            "id": "deco_Level_5/gian-hoa",
+            "path": "Asset/Sprites/Deco/Level_5/gian-hoa.png?art=18ec1bee4c4b8024-2e7b3",
+            "sourcePath": "Asset/Sprites/Deco/Level_5/gian-hoa.png",
+            "level": 5,
+            "folderLevel": 5,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_5/gian-hoa.png?art=18ec1bee4c4b8024-2e7b3",
+        "sourcePath": "Asset/Sprites/Deco/Level_5/gian-hoa.png"
+      },
+      {
+        "id": "phuong-tim",
+        "group": "Level_5",
+        "assetId": "deco_Level_5/phuong-tim",
+        "frames": [
+          {
+            "id": "deco_Level_5/phuong-tim",
+            "path": "Asset/Sprites/Deco/Level_5/phuong-tim.png?art=18ec1bee3b372e14-2b2f3",
+            "sourcePath": "Asset/Sprites/Deco/Level_5/phuong-tim.png",
+            "level": 5,
+            "folderLevel": 5,
+            "order": 0
+          }
+        ],
+        "path": "Asset/Sprites/Deco/Level_5/phuong-tim.png?art=18ec1bee3b372e14-2b2f3",
+        "sourcePath": "Asset/Sprites/Deco/Level_5/phuong-tim.png"
       }
     ]
   },
@@ -2080,6 +2592,19 @@
         "radius": 66,
         "color": "#ffd38c",
         "intensity": 1.75
+      }
+    ],
+    "Deco/Level_1/asset_level_1_2_026": [
+      {
+        "id": "light_mwzpi4w7_ohcr",
+        "shape": "circle",
+        "x": 205,
+        "y": 94,
+        "width": 82,
+        "height": 39,
+        "radius": 59,
+        "color": "#ffd38c",
+        "intensity": 1.2
       }
     ]
   },
@@ -2122,6 +2647,48 @@
           "radius": 6,
           "influence": 8,
           "speed": 0.6,
+          "randomness": 0.8
+        }
+      ]
+    },
+    "Deco/Level_1/asset_level_1_1_007": {
+      "enabled": true,
+      "grid": 5,
+      "points": [
+        {
+          "id": "pmwzr61z5ujn",
+          "x": 0.49,
+          "y": 0.21,
+          "radius": 31,
+          "influence": 45,
+          "speed": 1.2,
+          "randomness": 1
+        },
+        {
+          "id": "pmwzr62ohd7k",
+          "x": 0.69,
+          "y": 0.35,
+          "radius": 14,
+          "influence": 32,
+          "speed": 4,
+          "randomness": 0.85
+        },
+        {
+          "id": "pmwzr6bo9io1",
+          "x": 0.3,
+          "y": 0.41,
+          "radius": 9,
+          "influence": 36,
+          "speed": 4,
+          "randomness": 1
+        },
+        {
+          "id": "pmwzr6umxpd6",
+          "x": 0.69,
+          "y": 0.35,
+          "radius": 9,
+          "influence": 42,
+          "speed": 2.1,
           "randomness": 0.8
         }
       ]
@@ -2259,7 +2826,28 @@
     "Constructions/Level_1/Houses/L1:image 91_005": 1,
     "Constructions/Level_1/Houses/L1:image 91_004": 1,
     "Constructions/Level_1/Houses/L1:image 91_003": 1,
-    "Constructions/Level_1/Houses/L1:image 91_001": 1
+    "Constructions/Level_1/Houses/L1:image 91_001": 1,
+    "Deco/Level_1/asset_level_1_2_001/Level_1": 1,
+    "Deco/Level_1/asset_level_1_2_013/Level_1": 1,
+    "Deco/Level_1/asset_level_1_2_026/Level_1": 1,
+    "Deco/Level_1/asset_level_1_2_035/Level_1": 1,
+    "Deco/Level_1/asset_level_1_2_040/Level_1": 1,
+    "Deco/Level_1/asset_level_1_2_043/Level_1": 0.928,
+    "Deco/Level_1/asset_level_1_2_046/Level_1": 1,
+    "Deco/Level_1/asset_level_1_2_055/Level_1": 1,
+    "Deco/Level_1/asset_level_1_2_066/Level_1": 1,
+    "Deco/Level_1/asset_level_1_4_001/Level_1": 0.917,
+    "Deco/Level_1/asset_level_1_4_013/Level_1": 0.882,
+    "Deco/Level_1/asset_level_1_4_016/Level_1": 0.957,
+    "Deco/Level_1/asset_level_1_4_025/Level_1": 0.317,
+    "Deco/Level_1/asset_level_1_4_039/Level_1": 0,
+    "Deco/Level_1/asset_level_1_4_038/Level_1": 0,
+    "Deco/Level_1/asset_level_1_4_062/Level_1": 0.893,
+    "Deco/Level_1/asset_level_1_4_064/Level_1": 1,
+    "Deco/Level_1/asset_level_1_4_072/Level_1": 0.839,
+    "Deco/Level_1/asset_level_1_1_001/Level_1": 0.907,
+    "Deco/Level_1/asset_level_1_1_007/Level_1": 0.925,
+    "Deco/Level_1/asset_level_1_1_015/Level_1": 0.952
   },
   "constructions": {
     "1": [
