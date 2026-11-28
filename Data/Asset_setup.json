@@ -11955,7 +11955,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-28T05:36:10.260Z",
+  "updatedAt": "2026-11-28T10:37:15.558Z",
   "vehicleVisualHeights": {
     "Vehicles/Cars/1.xe": 61,
     "Vehicles/Cars/3.xe": 69,
@@ -12681,7 +12681,12 @@
       "deco_Level_1/asset_level_1_1_013": "folder_mwzooy5blbsb",
       "deco_Level_1/asset_level_1_1_015": "folder_mwzooy5blbsb",
       "deco_Level_1/asset_level_1_1_019": "folder_mwzooy5blbsb",
-      "deco_Level_1/asset_level_1_2_026": "folder_mwzq44u75xzh"
+      "deco_Level_1/asset_level_1_2_026": "folder_mwzq44u75xzh",
+      "deco_Level_1/asset_level_1_1_003": "folder_mwzooy5blbsb",
+      "deco_Level_1/asset_level_1_1_002": "folder_mwzooy5blbsb",
+      "deco_Level_1/asset_level_1_1_004": "folder_mwzooy5blbsb",
+      "deco_Level_1/asset_level_1_1_005": "folder_mwzooy5blbsb",
+      "deco_Level_1/asset_level_1_1_006": "folder_mwzooy5blbsb"
     }
   },
   "constructionLevels": {
@@ -13055,12 +13060,12 @@
   "gamePreview": {
     "characters": {
       "main": {
-        "height": 30,
+        "height": 34,
         "speed": 35
       }
     },
     "selectedCharacterId": "main",
-    "zoom": 3.231913205383805
+    "zoom": 3.704091119967164
   },
   "simulation": {
     "headlights": {
@@ -13172,7 +13177,7 @@
     },
     "dayNight": {
       "enabled": true,
-      "minute": 403,
+      "minute": 441,
       "speed": 360
     }
   },

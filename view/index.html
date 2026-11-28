@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><base href="../"><link rel="stylesheet" href="view/gameplay.css"><script>try{window.wmPlayStorage=window.localStorage}catch{}</script><script>window.WM45_VIEW=true;window.WM54_PLAY_ONLY=new URLSearchParams(location.search).get('play')==='1';if(window.WM54_PLAY_ONLY)document.documentElement.classList.add('wm54-play-only');(()=>{const data=new Map();try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear()}})}catch(e){console.warn('Viewer storage isolation unavailable',e)}})();</script>
+<head><base href="../"><link rel="stylesheet" href="view/gameplay.css?v=lottery-status"><script>try{window.wmPlayStorage=window.localStorage}catch{}</script><script>window.WM45_VIEW=true;window.WM54_PLAY_ONLY=new URLSearchParams(location.search).get('play')==='1';if(window.WM54_PLAY_ONLY)document.documentElement.classList.add('wm54-play-only');(()=>{const data=new Map();try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear()}})}catch(e){console.warn('Viewer storage isolation unavailable',e)}})();</script>
 
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Thất Nghiệp Về Quê • World Map Builder</title>
@@ -12,8 +12,7 @@
  display:none!important;
 }
 .wm54-minimap{
- position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));
- width:clamp(112px,22vmin,174px);z-index:30;pointer-events:none;
+ position:relative;width:min(100%,calc(60dvh * var(--game-map-ratio)));margin-inline:auto;
  border:2px solid #f5e3ae;border-radius:8px;background:#1b2a36;
  box-shadow:0 4px 16px #0008;overflow:hidden;
 }
@@ -23,15 +22,6 @@
  background:#fff;border:2px solid #192c3d;box-shadow:0 0 0 1px #fff;
  transform:translate(-50%,-50%);
 }
-.wm54-atmosphere{
- position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
- z-index:31;display:grid;gap:6px;min-width:112px;padding:9px 13px;border:1px solid #f5e3ae88;
- border-radius:9px;background:#172436e8;color:#fff4d8;box-shadow:0 3px 14px #0006;
- font-size:14px;pointer-events:none;
-}
-.wm54-atmosphere-row{display:flex;align-items:center;gap:8px;line-height:1.25}
-.wm54-atmosphere-icon{width:20px;text-align:center}
-.wm54-atmosphere-clock{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}
 .wm54-play-controls{
  position:absolute;z-index:32;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));
  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
@@ -961,7 +951,7 @@ function currentBackingDPR(width,height,deviceDPR=window.devicePixelRatio||1,mod
 function syncRenderQualityUI(){
  const button=$('renderQualityBtn');if(!button)return;
  button.textContent=renderQuality==='eco'?'◉ HQ Eco':renderQuality==='ultra'?'◉ HQ Ultra':'◉ HQ Auto';
- button.title=`DPR render: ${dpr.toFixed(2)}×. Eco = 1×, Auto = 2×, Ultra = 3× (nếu thiết bị hỗ trợ).`;
+ button.title=`DPR render: ${dpr.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}×. Eco = 1×, Auto = 2×, Ultra = 3× (nếu thiết bị hỗ trợ).`;
 }
 function resize(){
  const b=viewport.getBoundingClientRect();
@@ -977,7 +967,7 @@ function resize(){
 $('renderQualityBtn').onclick=()=>{
  renderQuality=renderQuality==='auto'?'ultra':renderQuality==='ultra'?'eco':'auto';
  try{localStorage.setItem(RENDER_QUALITY_KEY,renderQuality)}catch(e){}
- resize();notify('Render '+renderQuality.toUpperCase()+' · DPR '+dpr.toFixed(2)+'×');
+ resize();notify('Render '+renderQuality.toUpperCase()+' · DPR '+dpr.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'×');
 };
 new ResizeObserver(resize).observe(viewport);
 function saveSoon(){clearTimeout(saveSoon.timer);saveSoon.timer=setTimeout(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(serializeMap()));if(typeof saveConstructionLocal==='function')saveConstructionLocal();if(typeof saveDecorationsLocal==='function')saveDecorationsLocal();$('saveStatus').textContent='Đã lưu tạm trong trình duyệt';}catch(e){$('saveStatus').textContent='Không lưu tạm được'}} ,320)}
@@ -1002,7 +992,7 @@ const im=document.createElement('img');im.className='tile-preview';im.src=TILE_S
 $('materialLevel').addEventListener('change',e=>{materialLevel=Number(e.target.value);$('levelTitle').textContent=materialLevel;$('levelHint').textContent=Object.keys(TILE_SOURCES).some(c=>Math.floor(+c/100)===materialLevel-1)?'Sprite tự đọc từ Roads/Level_'+materialLevel+'.':'Chưa có PNG trong Roads/Level_'+materialLevel+'.';renderPalette();requestDraw()});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;const first=META.find(m=>m[2]===activeGroup&&String(m[0]).startsWith(String(materialLevel-1)));if(first)selectedCode=first[0];selectedRotation=0;renderPalette();updateSelected();setTool('paint')});
 function updateHover(){if(!hovering)return;const t=map.get(key(hovering.x,hovering.y));$('coordText').textContent=`Tọa độ ô: (${hovering.x}, ${hovering.y})`;$('cellCoord').textContent=`${hovering.x} / ${hovering.y}`;$('cellCode').textContent=t?(t.code==='305'?`305 · Đất ${t.landType||0}`:t.code):'Trống';$('cellPorts').textContent=t?portsBits(t):'—';$('cellRot').textContent=t?t.rotation+'°':'—';$('axisLabel').textContent=`Lưới vô hạn · 120 × 120 px · (${hovering.x}, ${hovering.y})`}
-function updateStats(){validationDirty=true;rebuildValidation();let r=0,s=0,w=0;for(const t of map.values()){const g=META_MAP[t.code]?.group;if(g==='road')r++;else if(g==='river')s++;else if(g==='sidewalk')w++;else if(g==='bridge')r++}$('totalPlaced').textContent=map.size.toLocaleString('vi');$('roadPlaced').textContent=r.toLocaleString('vi');$('riverPlaced').textContent=s.toLocaleString('vi');$('walkPlaced').textContent=w.toLocaleString('vi');$('statusCount').textContent=map.size+' ô đã đặt';$('undoBtn').disabled=!history.length;$('redoBtn').disabled=!future.length;requestDraw()}
+function updateStats(){validationDirty=true;rebuildValidation();let r=0,s=0,w=0;for(const t of map.values()){const g=META_MAP[t.code]?.group;if(g==='road')r++;else if(g==='river')s++;else if(g==='sidewalk')w++;else if(g==='bridge')r++}$('totalPlaced').textContent=map.size.toLocaleString('vi');$('roadPlaced').textContent=r.toLocaleString('vi');$('riverPlaced').textContent=s.toLocaleString('vi');$('walkPlaced').textContent=w.toLocaleString('vi');$('statusCount').textContent=map.size.toLocaleString('en-US',{useGrouping:'always'})+' ô đã đặt';$('undoBtn').disabled=!history.length;$('redoBtn').disabled=!future.length;requestDraw()}
 function undoRedo(target,other,reverse){const h=target.pop();if(!h)return;if(h.type==='stroke'){for(const c of h.changes){const t=reverse?c.before:c.after;if(t)map.set(c.key,clone(t));else map.delete(c.key);if(typeof restoreDecorationsAt==='function')restoreDecorationsAt(c.key,reverse?c.decoBefore:c.decoAfter)}}else if(h.type==='tileDecoLevels'){wm29ApplyTileDecoLevels(h,reverse)}else if(h.type==='deco'){if(typeof restoreDecorationsAt==='function')restoreDecorationsAt(h.key,reverse?h.before:h.after)}else if(h.type==='snapshot'){const src=reverse?h.before:h.after;map=new Map(src.map(([k,v])=>[k,clone(v)]));generatedBounds=reverse?(h.beforeBounds||null):(h.afterBounds||null);if(typeof restoreAllDecorations==='function')restoreAllDecorations(reverse?h.beforeDeco:h.afterDeco);if(typeof constructionObjects!=='undefined'){constructionObjects.clear();for(const [k,v] of (reverse?h.beforeBuildings:h.afterBuildings)||[])constructionObjects.set(k,v)}}other.push(h);updateStats();saveSoon()}
 $('undoBtn').onclick=()=>undoRedo(history,future,true);$('redoBtn').onclick=()=>undoRedo(future,history,false);
 function replaceMap(newMap,bounds=null){for(const [cell,tile] of newMap)newMap.set(cell,normalizeLandTile(tile));const beforeBounds=generatedBounds;generatedBounds=bounds;const before=[...map].map(([k,v])=>[k,clone(v)]),after=[...newMap].map(([k,v])=>[k,clone(v)]);const beforeBuildings=typeof constructionObjects!=='undefined'?[...constructionObjects]:[];const beforeDeco=typeof allDecorations==='function'?allDecorations():[];if(typeof clearAllDecorations==='function')clearAllDecorations();if(typeof constructionObjects!=='undefined')constructionObjects.clear();history.push({type:'snapshot',before,after,beforeBounds,afterBounds:bounds,beforeBuildings,afterBuildings:[],beforeDeco,afterDeco:[]});if(history.length>80)history.shift();future=[];map=newMap;updateStats();saveSoon()}
@@ -1351,8 +1341,8 @@ const simConfig={count:24,carCount:12,bikeInnerPercent:25,hand:'right',speedMin:
 const trafficPeriods=[{start:6,end:10,label:'06:00–10:00 • Sáng'},{start:10,end:17,label:'10:00–17:00 • Trưa'},{start:17,end:22,label:'17:00–22:00 • Tối'},{start:22,end:24,label:'22:00–00:00 • Khuya'},{start:0,end:6,label:'00:00–06:00 • Rạng sáng'}];
 let trafficDensity=[80,60,40,100,20],trafficDensityAccumulator=0;
 function restoreTrafficDensity(saved){if(!Array.isArray(saved)||saved.length!==5)return;trafficDensity=saved.map(v=>Math.max(0,Math.min(100,Number(v)||0)))}
-function trafficPeriodIndex(){const hour=dayNight.minute/60;return trafficPeriods.findIndex(p=>hour>=p.start&&hour<p.end)}
-function trafficDensityFraction(){const index=dayNight.enabled?trafficPeriodIndex():0;return trafficDensity[Math.max(0,index)]/100}
+function trafficPeriodIndex(minute=dayNight.minute){const hour=minute/60;return trafficPeriods.findIndex(p=>hour>=p.start&&hour<p.end)}
+function trafficDensityFraction(minute=dayNight.minute){const index=dayNight.enabled?trafficPeriodIndex(minute):0;return trafficDensity[Math.max(0,index)]/100}
 function desiredBikeCount(){return Math.round(simConfig.count*trafficDensityFraction())}
 function desiredCarCount(){return Math.round(simConfig.carCount*trafficDensityFraction())}
 function desiredPedestrianCount(){return pedestrianConfig.enabled?Math.round(pedestrianConfig.count*trafficDensityFraction()):0}
@@ -2736,7 +2726,7 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="contact_zones.js?v=63"></script>
 <script>
  async function loadGameplayEconomy() {
-  for (const path of ['economy-v64/config.js','economy-v64/game-config.js','economy-v64/land_grid.js','economy-v64/engine.js','town-layout.js','gameplay-core.js','catalog-v64.js','catalog-art.js','gameplay-ui.js']) {
+  for (const path of ['economy-v64/config.js?v=vi-100','economy-v64/game-config.js','economy-v64/land_grid.js?v=land-scarcity','economy-v64/engine.js?v=number-format','town-layout.js','gameplay-core.js?v=number-format','catalog-v64.js','catalog-art.js','gameplay-ui.js?v=number-format']) {
    await new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.onload = resolve;
@@ -2772,11 +2762,11 @@ function addGameplayAtmosphere(){
   return { icon,value };
  }
  gameplayAtmosphere={ clock:addRow('wm54-atmosphere-clock'), weather:addRow(), remaining:0, displayKey:'' };
- viewport.append(panel);
  dayNight.enabled=true;
  syncDayNightUI(true);
  weather.intensity=Math.max(25,weather.intensity);
  setGameplayWeather('clear');
+ return panel;
 }
 
 function setGameplayWeather(mode){
@@ -2832,6 +2822,7 @@ function buildGameplayMinimap(){
  const width=maxX-minX+1,height=maxY-minY+1;
  const frame=document.createElement('div');
  frame.className='wm54-minimap';
+ frame.style.setProperty('--game-map-ratio',width/height);
  frame.setAttribute('role','img');
  frame.setAttribute('aria-label','Bản đồ mini. Sông xanh dương, đường và cầu xám, đất nông nghiệp xanh lá, đất tự do và công trình vàng. Chấm trắng là nhân vật.');
  const canvas=document.createElement('canvas');
@@ -2849,9 +2840,9 @@ function buildGameplayMinimap(){
  const player=document.createElement('span');
  player.className='wm54-minimap-player';
  frame.append(canvas,player);
- viewport.append(frame);
  gameplayMinimap={player,minX,minY,width,height};
  syncGameplayMinimap();
+ return frame;
 }
 
 function syncGameplayMinimap(){
@@ -2965,8 +2956,10 @@ async function openPlayableMap(){
    wm48UseCharacterDefaults(baseMain);
    wm46Start();
    if(!wm46Game.active){message.textContent='Map cần có một vị trí mà nhân vật có thể đứng.';return;}
-   message.remove();buildGameplayMinimap();addGameplayAtmosphere();addGameplayViewControls();
-   openEconomyGameplay(character);
+   message.remove();
+   const minimap=buildGameplayMinimap();
+   addGameplayViewControls();
+   openEconomyGameplay(character,appearance,trafficDensityFraction,addGameplayAtmosphere(),minimap);
   });
  }catch(error){
   console.error(error);

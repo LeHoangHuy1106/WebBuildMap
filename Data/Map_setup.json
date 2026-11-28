@@ -13,7 +13,7 @@
       "schemaVersion": 5,
       "tileSize": 120,
       "createdAt": "2026-11-27T00:00:00+07:00",
-      "updatedAt": "2026-11-28T05:36:10.241Z",
+      "updatedAt": "2026-11-28T10:37:15.539Z",
       "generatedBounds": {
         "x": 0,
         "y": 0,
@@ -4934,16 +4934,18 @@
         {
           "x": -3,
           "y": 14,
-          "code": "303",
+          "code": "300",
           "landType": 0,
-          "rotation": 270
+          "rotation": 90
         },
         {
           "x": -2,
           "y": 14,
-          "code": "300",
+          "code": "316",
           "landType": 0,
-          "rotation": 0
+          "rotation": 0,
+          "economyLandType": "agriculture",
+          "landSubtype": "general_farm"
         },
         {
           "x": -1,
@@ -20104,20 +20106,22 @@
             {
               "x": -3,
               "y": 14,
-              "code": "303",
+              "code": "300",
               "landType": 0,
-              "rotation": 270,
+              "rotation": 90,
               "level": 1,
-              "artCode": "003"
+              "artCode": "000"
             },
             {
               "x": -2,
               "y": 14,
-              "code": "300",
+              "code": "316",
               "landType": 0,
               "rotation": 0,
+              "economyLandType": "agriculture",
+              "landSubtype": "general_farm",
               "level": 1,
-              "artCode": "000"
+              "artCode": "extra_1_316"
             },
             {
               "x": -1,
@@ -32580,6 +32584,188 @@
               "assetId": "da-lang",
               "rotation": 0,
               "variantPath": "Asset/Sprites/Deco/Level_1/da-lang.png"
+            },
+            {
+              "id": "deco_mx09n3ng_28aknh",
+              "tileX": 10,
+              "tileY": 5,
+              "x": -45.9,
+              "y": 60,
+              "width": 40.14,
+              "height": 61.17,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_1_003",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png"
+            },
+            {
+              "id": "deco_mx09nyea_n8sycm",
+              "tileX": 10,
+              "tileY": 5,
+              "x": -18.8,
+              "y": 60,
+              "width": 50,
+              "height": 76.2,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_1_003",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png"
+            },
+            {
+              "id": "deco_mx09ow5e_s68jxv",
+              "tileX": 10,
+              "tileY": 7,
+              "x": -34.8,
+              "y": -54.5,
+              "width": 40.7,
+              "height": 25.2,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_4_062",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_062.png"
+            },
+            {
+              "id": "deco_mx09p3kl_mh0551",
+              "tileX": 10,
+              "tileY": 7,
+              "x": -4,
+              "y": -54.7,
+              "width": 45.4,
+              "height": 27,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_4_001",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png"
+            },
+            {
+              "id": "deco_mx09p96a_ufywg4",
+              "tileX": 10,
+              "tileY": 7,
+              "x": 26.4,
+              "y": -44.7,
+              "width": 51.4,
+              "height": 19.6,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_4_064",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_064.png"
+            },
+            {
+              "id": "deco_mx09pbwi_6fueb8",
+              "tileX": 10,
+              "tileY": 7,
+              "x": -24.2,
+              "y": -28.3,
+              "width": 51.4,
+              "height": 20.8,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_4_038",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_038.png"
+            },
+            {
+              "id": "deco_mx09ps6a_ipla5q",
+              "tileX": 10,
+              "tileY": 7,
+              "x": -36.9,
+              "y": -58.1,
+              "width": 54.8,
+              "height": 76.3,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_2_026",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_026.png"
+            },
+            {
+              "id": "deco_mx09q4jh_j5r4h9",
+              "tileX": 11,
+              "tileY": 7,
+              "x": -35.4,
+              "y": -60,
+              "width": 48.97,
+              "height": 27.99,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_2_040",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_040.png"
+            },
+            {
+              "id": "deco_mx09qhwt_cgew96",
+              "tileX": 11,
+              "tileY": 7,
+              "x": 17.8,
+              "y": -60,
+              "width": 84,
+              "height": 65,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_2_046",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_046.png"
+            },
+            {
+              "id": "deco_mx09qy5x_qqeyax",
+              "tileX": 11,
+              "tileY": 7,
+              "x": -33.1,
+              "y": -31.3,
+              "width": 43.38,
+              "height": 20.14,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_4_025",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_025.png"
+            },
+            {
+              "id": "deco_mx09r6c7_wu2hcv",
+              "tileX": 11,
+              "tileY": 7,
+              "x": 23,
+              "y": 8.5,
+              "width": 34.2,
+              "height": 15.06,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_4_039",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_039.png"
+            },
+            {
+              "id": "deco_mx09qrt1_2hjzcq",
+              "tileX": 12,
+              "tileY": 7,
+              "x": 32.4,
+              "y": -60,
+              "width": 57.19,
+              "height": 34.04,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_4_001",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_4_001.png"
+            },
+            {
+              "id": "deco_mx09smso_rl58wq",
+              "tileX": 12,
+              "tileY": 7,
+              "x": 45.9,
+              "y": -59.6,
+              "width": 45.5,
+              "height": 69.33,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_1_003",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_1_003.png"
+            },
+            {
+              "id": "deco_mx09t291_cu7rsp",
+              "tileX": 12,
+              "tileY": 7,
+              "x": -25.9,
+              "y": -60,
+              "width": 46.07,
+              "height": 25.78,
+              "rotation": 0,
+              "group": "Level_1",
+              "assetId": "asset_level_1_2_035",
+              "variantPath": "Asset/Sprites/Deco/Level_1/asset_level_1_2_035.png"
             }
           ]
         },
@@ -38848,20 +39034,22 @@
             {
               "x": -3,
               "y": 14,
-              "code": "303",
+              "code": "300",
               "landType": 0,
-              "rotation": 270,
+              "rotation": 90,
               "level": 2,
-              "artCode": "103"
+              "artCode": "100"
             },
             {
               "x": -2,
               "y": 14,
-              "code": "300",
+              "code": "316",
               "landType": 0,
               "rotation": 0,
+              "economyLandType": "agriculture",
+              "landSubtype": "general_farm",
               "level": 2,
-              "artCode": "100"
+              "artCode": "extra_2_316"
             },
             {
               "x": -1,
@@ -56812,20 +57000,22 @@
             {
               "x": -3,
               "y": 14,
-              "code": "303",
+              "code": "300",
               "landType": 0,
-              "rotation": 270,
+              "rotation": 90,
               "level": 3,
-              "artCode": "203"
+              "artCode": "200"
             },
             {
               "x": -2,
               "y": 14,
-              "code": "300",
+              "code": "316",
               "landType": 0,
               "rotation": 0,
+              "economyLandType": "agriculture",
+              "landSubtype": "general_farm",
               "level": 3,
-              "artCode": "200"
+              "artCode": "extra_3_316"
             },
             {
               "x": -1,
@@ -74789,20 +74979,22 @@
             {
               "x": -3,
               "y": 14,
-              "code": "303",
+              "code": "300",
               "landType": 0,
-              "rotation": 270,
+              "rotation": 90,
               "level": 4,
-              "artCode": "303"
+              "artCode": "300"
             },
             {
               "x": -2,
               "y": 14,
-              "code": "300",
+              "code": "316",
               "landType": 0,
               "rotation": 0,
+              "economyLandType": "agriculture",
+              "landSubtype": "general_farm",
               "level": 4,
-              "artCode": "300"
+              "artCode": "extra_4_316"
             },
             {
               "x": -1,
@@ -92883,20 +93075,22 @@
             {
               "x": -3,
               "y": 14,
-              "code": "303",
+              "code": "300",
               "landType": 0,
-              "rotation": 270,
+              "rotation": 90,
               "level": 5,
-              "artCode": "403"
+              "artCode": "400"
             },
             {
               "x": -2,
               "y": 14,
-              "code": "300",
+              "code": "316",
               "landType": 0,
               "rotation": 0,
+              "economyLandType": "agriculture",
+              "landSubtype": "general_farm",
               "level": 5,
-              "artCode": "400"
+              "artCode": "extra_5_316"
             },
             {
               "x": -1,

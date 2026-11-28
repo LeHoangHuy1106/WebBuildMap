@@ -6,10 +6,10 @@ const PLAY_ECONOMY = Object.freeze({
  coinCost: Object.freeze({license: 3, land: 5, build: 5, listing: 5, reclaim: 5})
 });
 
-function createPlayEconomy(profile, layout) {
+function createPlayEconomy(profile, layout, {bankLoanTermGameDays,legacyLandScarcity}={}) {
  const world = new window.EconomySim({
   landGrid:{width:Math.max(20,layout.width),height:Math.max(20,layout.height)},
-  seed:window.ECON_CONFIG.gameSeed ?? profile.seed
+  seed:window.ECON_CONFIG.gameSeed ?? profile.seed,bankLoanTermGameDays,legacyLandScarcity
  });
  const player = world.user();
  Object.assign(player, {name: profile.name, cash: 0, initialCapital: 0, startingFundsBD: 0, auto: false});
@@ -66,7 +66,7 @@ function playCommand(run, action, ...args) {
    return {ok: true, amount: second};
   case 'borrow': result = world.bankBorrow('user', Number(first), {type: second,collateralIds:third??undefined}); break;
   case 'settleContract': result=world.bankSettleContract(player,first,second);break;
-  case 'settleContracts': result=world.bankSettleContracts(player,first,second);break;
+  case 'payInstallmentEarly': result=world.bankPayInstallmentEarly(player,first,second,third);break;
   case 'repay': result = world.bankRepay('user', Number(first)); break;
   case 'license':
    if (!sector || player.licenses.includes(sector.id)) return fail('Ngành này đã có giấy phép hoặc không còn trong danh mục.');

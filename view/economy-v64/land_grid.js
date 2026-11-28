@@ -28,8 +28,9 @@ function hash(a,b,salt=0){let x=(Math.imul(a+89,73856093)^Math.imul(b+53,1934966
  x^=x>>>16;x=Math.imul(x,2246822507);x^=x>>>13;x=Math.imul(x,3266489909);return (x^(x>>>16))>>>0;}
 function interpolate(arr,lv){let v=Math.max(1,Math.min(arr.length,lv)),a=Math.floor(v)-1,b=Math.min(arr.length-1,a+1),f=v-Math.floor(v);return arr[a]*(1-f)+arr[b]*f;}
 class LandGrid{
- constructor(config,rng){
+ constructor(config,rng,legacyScarcity=false){
   this.config=normalizeConfig(config);this.width=this.config.width;this.height=this.config.height;
+  this.legacyScarcity=legacyScarcity;
   this.types=new Uint8Array(this.width*this.height);
   this.occupied=new Map();this.pools={civil:[],agriculture:[]};this.counts=quota(this.size(),this.config.mix);
   this.levels=new Uint8Array(this.size());this.levels.fill(1);
@@ -81,14 +82,15 @@ class LandGrid{
   // Occupancy < start => absolutely no scarcity markup. Smoothly rising after it.
   const curve=[[0,1],[start,1]];
   if(start<.80)curve.push([.80,1.07]);
-  curve.push([.85,1.10],[.90,1.30],[.95,1.50],[.98,2.30],[1,3.00]);
+  curve.push([.85,1.10],[.90,1.30],[.95,1.50],
+   [.98,this.legacyScarcity?2.30:2.00],[1,this.legacyScarcity?3.00:2.30]);
   const t=Math.max(0,Math.min(1,occupancy));
   for(let i=1;i<curve.length;i++)if(t<=curve[i][0]){
    const [x0,y0]=curve[i-1],[x1,y1]=curve[i];
    const w=x1>x0?(t-x0)/(x1-x0):1;
    return y0+(y1-y0)*Math.max(0,Math.min(1,w));
   }
-  return 3;
+  return curve.at(-1)[1];
  }
  localScarcity(index,type,pricing){
   const radius=Math.min(8,Math.max(1,Math.floor(Number(pricing?.landLocalScarcityRadius??4))));

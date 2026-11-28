@@ -5,7 +5,7 @@ window.ECON_CONFIG = {
   "npcInitialLoansBD": Array(300).fill(50000),
   "bankMonthGameDays": 30,
   "bankRepaymentGameDays": 10,
-  "bankLoanTermGameDays": 300,
+  "bankLoanTermGameDays": 100,
   "bankMonthlyInterestRatio": 0.10,
   "bankStartupMonthlyInterestRatio": 0.05,
   "bankUnsecuredMonthlyInterestRatio": 0.05,

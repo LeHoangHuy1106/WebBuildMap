@@ -1,17 +1,22 @@
 'use strict';
 
-function openEconomyGameplay(character) {
+function openEconomyGameplay(character,appearance,activityFraction,atmospherePanel,minimap) {
  document.title = 'Khởi Nghiệp';
  const storage = window.wmPlayStorage;
  const layout = currentTownLayout();
  installTownGrid(layout);
  const baseKey = 'khoi-nghiep-v64/' + layout.key;
  const config = window.ECON_CONFIG;
+ const legacyLoanTerm=300;
+ const loanTerm=config.bankLoanTermGameDays??100;
  let fingerprint=2166136261;
- for(const ch of JSON.stringify(config,(key,value)=>key==='cryptoOpeningReserveRatio'?undefined:value)) fingerprint=Math.imul(fingerprint^ch.charCodeAt(0),16777619);
+ // Keep the existing save key and apply the bank term change as a journal event.
+ for(const ch of JSON.stringify(config,(key,value)=>key==='cryptoOpeningReserveRatio'?undefined:key==='bankLoanTermGameDays'?legacyLoanTerm:value)) fingerprint=Math.imul(fingerprint^ch.charCodeAt(0),16777619);
  const key=baseKey+'/'+(fingerprint>>>0).toString(36);
  const profileKey=baseKey+'/profile';
- const bd = new Intl.NumberFormat('vi-VN', {minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
+ const bd = new Intl.NumberFormat('en-US', {minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
+ const numberFormat = new Intl.NumberFormat('en-US', {maximumFractionDigits:8,useGrouping:'always'});
+ const num = value => numberFormat.format(value);
  const money = value => bd.format(Number(value || 0)) + ' BD';
  const sectors = window.ECON_CONFIG.sectors;
  const referenceCatalog = window.KHOI_NGHIEP_CATALOG_V64;
@@ -19,7 +24,7 @@ function openEconomyGameplay(character) {
  const states = {active:'Đang hoạt động',paused:'Tạm ngưng',for_sale:'Đang rao bán',bank_sale:'Ngân hàng thanh lý'};
  const el = (tag, text, cls) => {
   const node = document.createElement(tag);
-  if (text != null) node.textContent = text;
+  if (text != null) node.textContent = typeof text==='number'?num(text):text;
   if (cls) node.className = cls;
   return node;
  };
@@ -57,6 +62,16 @@ function openEconomyGameplay(character) {
  };
  const field = (label, input) => {const node = el('label', label); node.append(input); return node;};
  const input = (type, value, options = {}) => Object.assign(el('input'), {type, value, ...options});
+ const amountInput = (initial, {min=0,max=Infinity,digits=2}={}) => {
+  const node=input('text',initial===''?'':num(initial),{inputMode:digits?'decimal':'numeric',required:true});
+  const read=(precision=digits,minimum=min) => {
+   const value=window.ECON_PARSE_AMOUNT(node.value,precision);
+   const valid=Number.isFinite(value)&&value>=minimum&&value<=max;
+   node.setCustomValidity(valid?'':precision?'Nhập số hợp lệ, ví dụ 1,234.50.':'Nhập số nguyên trong giới hạn cho phép.');
+   return valid?value:NaN;
+  };
+  return {node,read};
+ };
  const select = entries => {
   const node = el('select');
   for (const [value, title] of entries) node.append(Object.assign(el('option', title), {value}));
@@ -72,7 +87,7 @@ function openEconomyGameplay(character) {
    for (const item of row) {
     const cell=line.insertCell();
     if(item instanceof HTMLElement)cell.append(item);
-    else cell.textContent=item;
+    else cell.textContent=typeof item==='number'?num(item):item;
    }
   }
   return node;
@@ -84,7 +99,7 @@ function openEconomyGameplay(character) {
   if (localBack) localBack();
   else if (review) dismissReview();
   else if (tab === 'catalog') show('business');
-  else show('launcher');
+  else dialog.close();
  }, 'play-phone-back');
  const close = button('×', () => dialog.close(), 'play-phone-close');
  back.setAttribute('aria-label', 'Về màn hình chính');
@@ -92,12 +107,31 @@ function openEconomyGameplay(character) {
  const header = el('header'); header.append(back, title, close);
  const msg = el('div', '', 'play-message'), body = el('div', null, 'play-body');
  msg.setAttribute('role', 'status');
+ const lotteryToast=el('div',null,'lottery-toast');
+ lotteryToast.setAttribute('role','status');
+ lotteryToast.setAttribute('aria-atomic','true');
  dialog.setAttribute('aria-label', 'Khởi Nghiệp');
  screen.append(header, msg, body);
- dialog.append(screen);
+ dialog.append(screen,lotteryToast);
  const hud = el('header', null, 'play-wallet');
- hud.setAttribute('aria-label', 'Số dư và ngày trong game');
+ hud.setAttribute('aria-label','Nhân vật, số dư và dân số');
  const cash = el('strong'), coins = el('strong'), clock = el('span', null, 'play-wallet-day');
+ const characterName=el('strong');
+ const identity=el('div',null,'play-wallet-identity');
+ const avatar=el('div',null,'play-wallet-avatar');
+ avatar.append(art('profile'));
+ const portrait=character?.idle?.down?.[0]||character?.frames?.down?.[0];
+ mainLookPortraits.get(portrait)?.then(image=>{
+  const canvas=Object.assign(el('canvas'),{width:96,height:96});
+  canvas.setAttribute('aria-hidden','true');
+  const portraitArt=mainLookBitmap(image,appearance);
+  const size=Math.min(image.naturalWidth,image.naturalHeight*.62);
+  canvas.getContext('2d').drawImage(portraitArt,(image.naturalWidth-size)/2,image.naturalHeight*.05,size,size,0,0,96,96);
+  avatar.replaceChildren(canvas);
+ }).catch(()=>{});
+ const identityCopy=el('div',null,'play-wallet-identity-copy');
+ identityCopy.append(characterName,clock);
+ identity.append(avatar,identityCopy);
  const walletItem = (kind, iconName, caption, value) => {
   const icon = art(iconName,'play-wallet-icon');
   const data = el('span', null, 'play-wallet-value');
@@ -108,16 +142,44 @@ function openEconomyGameplay(character) {
  };
  const simulationShortcut = button('▶ Giả lập Phase',()=>show('simulation'),'play-sim-shortcut');
  simulationShortcut.title='Chạy nhanh một số Phase trong Simulator v64';
- hud.append(walletItem('cash', 'bank', 'Tiền mặt', cash), walletItem('coins', 'coins', 'Coin', coins), clock, simulationShortcut);
- const launcher = button('', () => show('launcher'), 'play-phone-launch');
- launcher.setAttribute('aria-label', 'Menu game');
- launcher.title = 'Menu game';
- launcher.append(art('ledger'));
- hud.hidden = launcher.hidden = true;
+ const population=el('strong'),activity=el('strong');
+ const populationPanel=el('div',null,'play-wallet-population');
+ for(const [caption,value] of [['Dân số',population],['Dân số hoạt động',activity]]){
+  const metric=el('div',null,'play-wallet-value');
+  metric.append(el('small',caption),value);populationPanel.append(metric);
+ }
+ const activityFormat=new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1});
+ const townInfo=el('div',null,'play-wallet-town');
+ townInfo.append(populationPanel,atmospherePanel);
+ hud.append(identity,walletItem('cash','bank','Tiền mặt',cash),walletItem('coins','coins','Coin',coins),townInfo);
+ const settingsShortcut=button('',()=>show('settings'),'play-hud-settings');
+ settingsShortcut.setAttribute('aria-label','Cài đặt');
+ settingsShortcut.title='Cài đặt';
+ settingsShortcut.append(art('settings'));
+ let hudConcealed=false;
+ const eye=button('',()=>{
+  hudConcealed=!hudConcealed;
+  const label=hudConcealed?'Hiện giao diện':'Ẩn giao diện';
+  eye.setAttribute('aria-label',label);
+  eye.setAttribute('aria-pressed',String(hudConcealed));
+  eye.title=label;
+  document.documentElement.classList.toggle('play-hud-concealed',hudConcealed);
+  updateDockVisibility();
+ },'play-hud-eye');
+ eye.setAttribute('aria-label','Ẩn giao diện');
+ eye.setAttribute('aria-pressed','false');
+ eye.title='Ẩn giao diện';
+ eye.append(el('span',null,'play-hud-eye-mark'));
+ const hudTools=el('div',null,'play-hud-tools');
+ hudTools.append(settingsShortcut,eye);
+ hud.hidden = hudTools.hidden = true;
  const dock = el("nav",null,"town-dock"); dock.hidden=true; dock.setAttribute("aria-label","Chức năng gameplay");
  const personalDock=el('nav',null,'town-personal-dock');
  personalDock.hidden=true;personalDock.setAttribute('aria-label','Cá nhân và tài sản');
- const mount = () => (document.fullscreenElement || document.body).append(hud, launcher, personalDock, dock, dialog);
+ const updateDockVisibility=()=>{
+  personalDock.hidden=dock.hidden=!run?.funding||hudConcealed;
+ };
+ const mount = () => (document.fullscreenElement || document.body).append(hud,hudTools,personalDock,dock,dialog);
  mount();
  document.addEventListener('fullscreenchange', () => {
   const reopen = dialog.open;
@@ -132,7 +194,7 @@ function openEconomyGameplay(character) {
   save = JSON.parse(storage?.getItem(key) || 'null');
   if(!save){
    const previous=JSON.parse(storage?.getItem(profileKey)||'null') ?? JSON.parse(storage?.getItem(baseKey)||'null')?.profile;
-   if(previous){save={profile:previous,ticks:0,commands:[]};previousProfile=true;}
+   if(previous){save={profile:previous,ticks:0,commands:[],initialLoanTerm:loanTerm,revisedLandScarcity:true};previousProfile=true;}
   }
  } catch { save = null; }
  const status = (text, isError = false) => {msg.textContent = text;msg.classList.toggle('is-error', isError);};
@@ -142,10 +204,14 @@ function openEconomyGameplay(character) {
  };
  const update = () => {
   if (!run) return;
+  characterName.textContent=run.player.name;
   cash.textContent = money(run.player.cash);
-  coins.textContent = run.coin.toLocaleString('vi-VN');
-  const gameTime = clockText(window.playWorldMinute?.() ?? 0);
-  clock.textContent = stale ? 'Đang mở ở tab khác' : 'Ngày ' + (run.world.day + 1) + ' · ' + gameTime;
+  coins.textContent = num(run.coin);
+  const gameMinute=window.playWorldMinute?.()??0;
+  const activeShare=activityFraction(gameMinute);
+  population.textContent=num(run.world.population);
+  activity.textContent=num(Math.round(run.world.population*activeShare))+' ('+activityFormat.format(activeShare)+')';
+  clock.textContent=stale?'Đang mở ở tab khác':'Ngày '+num(run.world.day+1);
   simulationShortcut.disabled = stale || simulationBusy;
   if(dialog.open) live();
  };
@@ -184,20 +250,37 @@ function openEconomyGameplay(character) {
   clock.textContent = 'Hồ sơ đang mở ở tab khác';
   status('Tải lại tab này để đọc bản lưu mới nhất.');
  });
+ const lotteryStatus = (text,isError = false) => {
+  status('');
+  const toast=el('div',null,'lottery-toast-card');
+  toast.classList.toggle('is-error',isError);
+  if(isError){
+   const icon=el('span','!','lottery-toast-error-icon');
+   icon.setAttribute('aria-hidden','true');
+   toast.append(icon);
+  }else toast.append(art('ticket'));
+  toast.append(el('strong',text));
+  toast.addEventListener('animationend',()=>toast.remove(),{once:true});
+  lotteryToast.replaceChildren(toast);
+ };
  const transact = (action, ...args) => {
-  if (simulationBusy) {status('Đang chạy mô phỏng. Hãy chờ lượt này hoàn tất.'); return;}
-  if (stale) {status('Tải lại tab này để tiếp tục.'); return;}
+  const isLottery=action==='lottery';
+  const report=isLottery?lotteryStatus:status;
+  if(simulationBusy){report('Đang chạy mô phỏng. Hãy chờ lượt này hoàn tất.',true);return;}
+  if(stale){report('Tải lại tab này để tiếp tục.',true);return;}
   const result = playCommand(run, action, ...args);
   save.commands.push([run.ticks, action, ...args]); persist();
+  if(result?.ok&&isLottery)lotteryDraft='000000';
   if(result?.ok&&tab==='bank'&&action==='borrow')bankSection='contracts';
   render();
-  status(result?.ok ? receipts[action] || 'Đã thực hiện.' : result?.reason || 'Chưa thể thực hiện trong trạng thái hiện tại.', !result?.ok);
+  report(result?.ok ? receipts[action] || 'Đã thực hiện.' : result?.reason || 'Chưa thể thực hiện trong trạng thái hiện tại.', !result?.ok);
  };
  const actionButton = (label, action, ...args) => button(label, () => transact(action, ...args));
  const receipts = {
+  lottery:'Đã mua vé số.',
   cryptoBuy:'Đã khớp lệnh mua.',cryptoSell:'Đã khớp lệnh bán.',
   settleContract:'Đã tất toán hợp đồng.',
-  settleContracts:'Đã tất toán toàn bộ hợp đồng vay.',
+  payInstallmentEarly:'Đã thanh toán trước kỳ kế tiếp.',
   list:'Đã lưu giá rao bán.',listing:'Đã mua bất động sản.',
   license:'Đã cấp giấy phép kinh doanh.',land:'Đất đã vào Tài sản.',build:'Đã mở cơ sở mới.',
   restock:'Hàng đã vào kho.',borrow:'Đã giải ngân khoản vay.',repay:'Đã ghi nhận khoản trả nợ.',
@@ -207,6 +290,7 @@ function openEconomyGameplay(character) {
   review = null;
   if(page==='crypto'){cryptoPage='market';cryptoOrderDraft=null;}
   if(page==='bank')bankSection=null;
+  if(page==='lottery'){lotteryHistoryTab='draws';lotteryDraft='000000';}
   tab=page;status('');render();if(!dialog.open)dialog.showModal();update();
  };
  const dismissReview = () => {review = null;status('');render();};
@@ -218,40 +302,61 @@ function openEconomyGameplay(character) {
   if (localBack || review) {event.preventDefault(); (localBack || dismissReview)();}
   else if (!run?.funding) event.preventDefault();
  });
- dialog.addEventListener('close', () => {review = null;});
+ dialog.addEventListener('close', () => {review = null;lotteryToast.replaceChildren();});
 
  const views = {
   profile: ['Cá nhân', 'profile', 'clay'], home: ['Tài khoản', 'ledger', 'moss'],
   bank: ['Ngân hàng', 'bank', 'jade'], business: ['Cửa hàng', 'shop', 'spice'],
   opponents:['Đối thủ','jobs','clay'],government:['Ngân khố','bank','jade'],crypto:['Tiền số','market','indigo'],assets: ['Bất động sản', 'deed', 'indigo'], supply: ['Nông sản', 'farm', 'leaf'],
   market: ['Thị trường', 'market', 'lake'], lottery: ['Vé số', 'ticket', 'berry'], coin: ['Coin', 'coins', 'honey'],
+  map: ['Bản đồ', 'deed'],
   jobs: ['Việc làm', 'jobs', 'plum'], settings: ['Cài đặt', 'settings', 'slate']
  };
- const personalPages=new Set(['profile','home','business','supply','coin','settings']);
+ const personalPages=new Set(['profile','home','business','supply','coin','map']);
+ let dockPress;
  for (const [page,[label,icon]] of Object.entries(views)) {
-  const item=button('',()=>show(page)); item.append(art(icon),el('span',label)); item.dataset.page=page;
+  if(page==='settings')continue;
+  const mapIcon=page==='map'&&minimap?.querySelector('canvas');
+  const picture=mapIcon?Object.assign(el('img',null,'play-art'),{src:mapIcon.toDataURL(),alt:'',draggable:false}):art(icon);
+  if(mapIcon)picture.classList.add('play-map-icon');
+  const item=button('',async()=>{
+   dockPress?.cancel();
+   dockPress=null;
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const press=picture.animate([
+     {transform:'scale(1)'},{transform:'scale(.86)',offset:.36},{transform:'scale(1.13)',offset:.8},{transform:'scale(1)'}
+    ],{duration:185,easing:'ease-out'});
+    dockPress=press;
+    try{await press.finished;}catch{return;}
+    if(dockPress!==press)return;
+    dockPress=null;
+   }
+   show(page);
+  },'town-hud-action');
+  item.append(picture,el('span',label));item.dataset.page=page;
   (personalPages.has(page)?personalDock:dock).append(item);
  }
- function renderLauncher() {
-  const intro = el('div', null, 'play-phone-wallpaper');
-  const tree = el('img'); tree.src = 'Asset/Sprites/Deco/Level_1/da-lang.png'; tree.alt = '';
-  const cottage = el('img'); cottage.src = 'Asset/Sprites/Deco/Level_1/choi-ben.png'; cottage.alt = '';
-  intro.append(tree,cottage,el('h3', run.player.name));
-  const grid = el('div', null, 'play-app-grid');
-  for (const [page, [label, iconName, color]] of Object.entries(views)) {
-   const item = button('', () => show(page), 'play-app');
-   const icon = el('span', null, 'play-app-tile ' + color);
-   icon.append(art(iconName));
-   item.append(icon,el('span',label));
-   if (page === 'profile') item.setAttribute('aria-label', label);
-   grid.append(item);
+ function renderWorldMap() {
+  if(!minimap){
+   body.append(box('Bản đồ chưa tải được.'));
+   return;
   }
-  body.append(intro,grid);
+  const mapPanel=el('section',null,'play-world-map');
+  const legend=el('ul',null,'play-world-map-legend');
+  for(const [label,color] of [
+   ['Vị trí của bạn','#fff'],['Sông',gameplayMinimapColors.river],['Đường và cầu',gameplayMinimapColors.road],
+   ['Đất nông nghiệp',gameplayMinimapColors.farm],['Đất và công trình',gameplayMinimapColors.land]
+  ]){
+   const item=el('li',label),swatch=el('span');
+   swatch.style.backgroundColor=color;
+   item.prepend(swatch);legend.append(item);
+  }
+  mapPanel.append(minimap,legend);body.append(mapPanel);
  }
  function render() {
   localBack = null;
   live = () => {};
-  const bankPayment=review?.action==='settleContract'||review?.action==='settleContracts';
+  const bankPayment=review?.action==='settleContract'||review?.action==='payInstallmentEarly';
   const splitReceipt=bankPayment||review?.action==='cryptoBuy'||review?.action==='cryptoSell';
   body.replaceChildren(); body.scrollTop = 0;
   dialog.dataset.screen = review ? "review" : tab;
@@ -261,11 +366,10 @@ function openEconomyGameplay(character) {
   dialog.classList.toggle('play-planning-map', !review && tab==='assets' && assetPage==='map');
   const ready = Boolean(run?.funding);
   dialog.classList.toggle('play-phone', ready);
-  dialog.classList.toggle('play-launcher-screen', ready && tab === 'launcher');
-  title.textContent = review?.title || (dialog.classList.contains('play-planning-map') ? planningMapName : tab === 'launcher' ? 'Khởi Nghiệp' : tab === 'catalog' ? 'Danh mục hàng hóa' : tab === 'simulation' ? 'Giả lập Phase' : tab === 'crypto' ? 'Sàn Tiền số' : views[tab]?.[0] || 'Hồ sơ nhân vật');
-  close.hidden = hud.hidden = launcher.hidden = !ready;
-  personalDock.hidden = dock.hidden = !ready;
-  back.hidden = !ready || tab === 'launcher';
+  title.textContent = review?.title || (dialog.classList.contains('play-planning-map') ? planningMapName : tab === 'catalog' ? 'Danh mục hàng hóa' : tab === 'simulation' ? 'Giả lập Phase' : tab === 'crypto' ? 'Sàn Tiền số' : views[tab]?.[0] || 'Hồ sơ nhân vật');
+  close.hidden=hud.hidden=hudTools.hidden=!ready;
+  updateDockVisibility();
+  back.hidden = !ready;
   back.setAttribute('aria-label',review || tab === 'catalog' ? 'Quay lại' : 'Về màn hình chính');
   if (review) {
    const reviewRows=splitReceipt?review.rows.slice(0,-1):review.rows;
@@ -275,8 +379,9 @@ function openEconomyGameplay(character) {
    const actions=group(button('Quay lại',dismissReview),button('Xác nhận',review.submit,'play-primary'));
    if(payment){
     const receipt=el('article',null,'town-invoice');
-    const receiptTitle=bankPayment?'Phiếu tất toán dự kiến':review.action==='cryptoSell'?'Phiếu bán dự kiến':'Hóa đơn dự kiến';
-    receipt.append(el('small',(bankPayment?'NGÂN HÀNG KHỞI NGHIỆP':'KHỞI NGHIỆP')+' · NGÀY '+(run.world.day+1)),el('h3',receiptTitle),
+    const receiptTitle=review.action==='payInstallmentEarly'?'Phiếu thanh toán kỳ vay':bankPayment?'Phiếu tất toán dự kiến':
+     review.action==='cryptoSell'?'Phiếu bán dự kiến':'Hóa đơn dự kiến';
+    receipt.append(el('small',(bankPayment?'NGÂN HÀNG KHỞI NGHIỆP':'KHỞI NGHIỆP')+' · NGÀY '+num(run.world.day+1)),el('h3',receiptTitle),
      artLabel(review.icon,review.subject),breakdown);
     if(splitReceipt){
      receipt.classList.add('play-payment-receipt');
@@ -299,7 +404,7 @@ function openEconomyGameplay(character) {
   }
   const {world, player} = run;
   switch (tab) {
-   case 'launcher': renderLauncher(); break;
+   case 'map': renderWorldMap(); break;
    case 'simulation': renderSimulation(); break;
    case 'catalog': renderCatalog(); break;
    case 'profile': body.append(identityCard()); break;
@@ -314,13 +419,14 @@ function openEconomyGameplay(character) {
    case 'lottery': renderLottery(world); break;
    case 'coin': {
     const amount = el('p');
-    live = () => {amount.textContent = run.coin + ' Coin · +30 Coin mỗi ngày game';};
+    live = () => {amount.textContent = num(run.coin) + ' Coin · +30 Coin mỗi ngày game';};
     body.append(illustratedBox('Ví Coin','coins','',amount, el('p', 'Đăng ký ngành 3 Coin · Mua đất hoặc cơ sở 5 Coin · Xây 5 Coin.'),
      el('small', 'Gói mua Coin và quảng cáo cần tích hợp dịch vụ trên thiết bị.')));
     break;
    }
    case 'settings':
-    body.append(illustratedBox('Bản lưu trên thiết bị','settings','',el('p','Tiến độ được lưu trên trình duyệt này. Đồng hồ chạy khi View đang hiển thị.'),
+    body.append(illustratedBox('Mô phỏng','market','Chạy nhanh từng Phase của nền kinh tế.',simulationShortcut),
+     illustratedBox('Bản lưu trên thiết bị','settings','',el('p','Tiến độ được lưu trên trình duyệt này. Đồng hồ chạy khi View đang hiển thị.'),
      Object.assign(el('a','Mở Simulator v64'),{href:'view/economy-v64/index.html',target:'_blank',rel:'noopener'}),
      button('Tải bản lưu JSON',() => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:'application/json'}));
@@ -376,14 +482,14 @@ function openEconomyGameplay(character) {
    const account=world.getLeaderboard().find(row=>row.user);
    [account.cash,account.assets,account.netAfterDebt,account.debt].forEach((amount,index)=>{values[index].textContent=money(amount);});
    debtCard.classList.toggle('has-debt',account.debt>0);
-   coins.textContent='Coin · '+run.coin.toLocaleString('vi-VN');
+   coins.textContent='Coin · '+num(run.coin);
    const properties=world.getUserStores().filter(lot=>!lot.statePlant);
    const lots=new Set(properties.filter(lot=>Number.isInteger(lot.tileIndex)).map(lot=>lot.tileIndex));
    const stores=properties.filter(lot=>lot.kind!=='land');
    const parts=[
     ['bank','Tiền mặt',money(account.cash),'Ngân hàng',()=>show('bank')],
-    ['deed','Tổng số bất động sản',lots.size.toLocaleString('vi-VN'),'Định giá '+money(account.realEstate),()=>openAssetPage('mine')],
-    ['shop','Tổng số cửa hàng',stores.length.toLocaleString('vi-VN'),'Cửa hàng của bạn',()=>{businessPage='stores';show('business');}],
+    ['deed','Bất động sản',money(account.realEstate),'Tổng số bất động sản: '+num(lots.size),()=>openAssetPage('mine')],
+    ['shop','Tổng số cửa hàng',num(stores.length),'Cửa hàng của bạn',()=>{businessPage='stores';show('business');}],
     ['market','Tiền số',money(account.crypto),'Giá trị bán dự kiến',()=>show('crypto')]
    ];
    const breakdown=el('div',null,'account-breakdown');
@@ -402,7 +508,7 @@ function openEconomyGameplay(character) {
      world.getSector(lot.sectorId)?.name||'Đất trống','('+(lot.x+layout.minX)+', '+(lot.y+layout.minY)+')',money(world.propertyValue(lot))
     ])):el('p','Bạn chưa sở hữu đất hoặc công trình.'),
     ...(positions.length?[el('h3','Tiền số'),table(['Mã','Số lượng','Giá trị bán dự kiến'],positions.map(([ticker,quantity,value])=>[
-     ticker,quantity.toLocaleString('vi-VN',{maximumFractionDigits:8}),money(value)
+     ticker,num(quantity),money(value)
     ]))]:[]),group(button('Quản lý đất',()=>openAssetPage('mine')),button('Cửa hàng',()=>show('business'))));
    const logs=world.logs.filter(entry=>entry.type==='user'||entry.message.startsWith(player.name+' ')).slice(0,8);
    journal.replaceChildren(el('h3','Nhật ký tài khoản'),...(logs.length?logs.map(entry=>el('p',entry.message)):[el('p','Chưa có giao dịch.')]));
@@ -410,6 +516,8 @@ function openEconomyGameplay(character) {
  }
 
  function renderSimulation() {
+  localBack=()=>show('settings');
+  back.setAttribute('aria-label','Về Cài đặt');
   const summary=el('p'), progress=el('p');
   progress.setAttribute('role','status');
   const maximum=10000;
@@ -418,11 +526,11 @@ function openEconomyGameplay(character) {
    button('+1 ngày game',()=>{amount.value=String(config.phasesPerGameDay);}));
   const form=el('form',null,'play-box play-sim-panel');
   const submit=Object.assign(el('button','Chạy mô phỏng','play-primary'),{type:'submit'});
-  form.append(artLabel('market','Simulator v64', '300 NPC · '+config.phasesPerGameDay.toLocaleString('vi-VN')+' Phase mỗi ngày game'),
+  form.append(artLabel('market','Simulator v64', '300 NPC · '+num(config.phasesPerGameDay)+' Phase mỗi ngày game'),
    summary,presets,field('Số Phase cần chạy',amount),progress,submit);
   body.append(form);
   live=()=>{
-   summary.textContent='Ngày '+(run.world.day+1)+' · Phase '+run.world.phase+'/'+config.phasesPerGameDay;
+   summary.textContent='Ngày '+num(run.world.day+1)+' · Phase '+num(run.world.phase)+'/'+num(config.phasesPerGameDay);
    submit.disabled=stale||simulationBusy;
   };
   form.onsubmit=async event=>{
@@ -439,14 +547,14 @@ function openEconomyGameplay(character) {
      save.clockBase+=batch;
      save.ticks=run.ticks;
      done+=batch;
-     progress.textContent='Đã chạy '+done.toLocaleString('vi-VN')+' / '+count.toLocaleString('vi-VN')+' Phase';
+     progress.textContent='Đã chạy '+num(done)+' / '+num(count)+' Phase';
      persist();
      update();
      if(done<count)await new Promise(resolve=>setTimeout(resolve,0));
     }
    } catch(error) {
     console.error(error);
-    progress.textContent='Mô phỏng dừng ở '+done.toLocaleString('vi-VN')+' Phase.';
+    progress.textContent='Mô phỏng dừng ở '+num(done)+' Phase.';
    } finally {
     simulationBusy=false;
     update();
@@ -467,7 +575,7 @@ function openEconomyGameplay(character) {
    const clean = name.value.trim().replace(/\s+/g, ' ');
    if (clean.length < 2) { status('Nhập tên nhân vật từ 2 ký tự.'); name.focus(); return; }
    const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-   save = {profile: {name: clean, birth: birth.value, seed, id: 'KN-' + seed.toString(36).toUpperCase(), appearance: mainLookSaved()}, ticks: 0, commands: []};
+   save = {profile: {name: clean, birth: birth.value, seed, id: 'KN-' + seed.toString(36).toUpperCase(), appearance: mainLookSaved()}, ticks: 0, commands: [],initialLoanTerm:loanTerm,revisedLandScarcity:true};
    run = createPlayEconomy(save.profile,layout); persist(); show('profile');
   };
   body.append(form);
@@ -485,17 +593,22 @@ function openEconomyGameplay(character) {
   }
   card.append(heading,photo,identity);
   if(!run.funding) return card;
-  const bank=el('article',null,'town-bank-card'), balance=el('strong');
-  bank.append(art('bank'),el('h3','Ngân hàng Khởi Nghiệp'),el('span',null,'town-card-chip'),el('small','SỐ DƯ KHẢ DỤNG'),balance,el('p',save.profile.name));
+  const {card:bank,balance}=bankBalanceCard();
   const previous=live;
   live=()=>{previous();balance.textContent=money(run.player.cash);};
   const wallet=el('section',null,'town-card-wallet');wallet.append(card,bank);return wallet;
  }
+ function bankBalanceCard(){
+  const card=el('article',null,'town-bank-card'), balance=el('strong');
+  card.append(art('bank'),el('h3','Ngân hàng Khởi Nghiệp'),el('span',null,'town-card-chip'),
+   el('small','SỐ DƯ KHẢ DỤNG'),balance,el('p',save.profile.name));
+  return {card,balance};
+ }
  function startingLoanForm() {
-  const amount = input('number', PLAY_ECONOMY.startingLoanMax, {min: 1, max: PLAY_ECONOMY.startingLoanMax});
+  const {node:amount,read}=amountInput(PLAY_ECONOMY.startingLoanMax,{min:1,max:PLAY_ECONOMY.startingLoanMax,digits:0});
   return group(field('Số BD vay', amount), button('Xác nhận vay khởi đầu', () => {
    if (stale) {status('Tải lại tab này để tiếp tục.'); return;}
-   const value = Number(amount.value);
+   const value=read();
    if (!amount.reportValidity()) return;
    const result = playCommand(run, 'funding', 'loan', value);
    if (!result.ok) {status(result.reason); return;}
@@ -514,31 +627,38 @@ function openEconomyGameplay(character) {
  function renderBank(world, player) {
   const dashboard=el('div',null,'bank-dashboard');
   const summary=el('section',null,'bank-lobby-summary');
-  const brand=el('div',null,'bank-lobby-brand');
-  brand.append(art('bank'),el('h3','Ngân hàng Khởi Nghiệp'));
+  const {card:balanceCard,balance}=bankBalanceCard();
   const metrics=el('div',null,'bank-metrics');
-  const values=['Tiền khả dụng','Dư nợ gốc','Lãi quá hạn'].map(label=>{
+  const debtTotals=[['Dư nợ gốc','ledger'],['Lãi quá hạn','deed']].map(([label,icon])=>{
    const value=el('strong'), card=el('div');
-   card.append(el('span',label),value);metrics.append(card);
+   card.append(artLabel(icon,label),value);metrics.append(card);
    return value;
   });
-  summary.append(brand,metrics);
+  summary.append(balanceCard,metrics);
   const serviceMenu=el('nav',null,'bank-services');
   serviceMenu.setAttribute('aria-label','Dịch vụ ngân hàng');
   const services=[
-   ['borrow','Vay vốn','coins','Tín chấp và thế chấp'],
+   ['secured','Vay thế chấp','bank','Chọn tài sản bảo đảm'],
    ['contracts','Hợp đồng vay','deed','Lịch trả nợ và tất toán'],
+   ['unsecured','Vay tín chấp','coins','Chưa mở dịch vụ này'],
    ['savings','Gửi tiết kiệm','ledger','Bảo trì']
   ];
+  let loanType='secured';
   const serviceButtons=services.map(([key,label,icon,description])=>{
+   const isLoan=key==='unsecured'||key==='secured';
    const item=button('',()=>{
     showBankSection(key);
     body.scrollTop=0;
-    if(key==='borrow')borrowSheet.showModal();
+    if(isLoan){
+     loanType=key;
+     borrowTitle.textContent=label;
+     refreshCollateral();refreshQuote();
+     borrowSheet.showModal();
+    }
     else (key==='contracts'?contractHeading:savingsHeading).focus({preventScroll:true});
    },'bank-service');
    item.dataset.service=key;
-   if(key==='borrow')item.setAttribute('aria-haspopup','dialog');
+   if(isLoan)item.setAttribute('aria-haspopup','dialog');
    else item.setAttribute('aria-controls','bank-service-'+key);
    const copy=el('span',null,'bank-service-copy');
    copy.append(el('strong',label),el('small',description,key==='savings'?'bank-maintenance-badge':null));
@@ -547,19 +667,14 @@ function openEconomyGameplay(character) {
    serviceMenu.append(item);
    return item;
   });
+  const unsecuredService=serviceButtons.find(item=>item.dataset.service==='unsecured');
+  const unsecuredDescription=unsecuredService.querySelector('small');
   const toolbar=el('div',null,'bank-toolbar');
   const sort=select([['latest','Hợp đồng mới nhất'],['next','Sắp đến kỳ trả'],['overdue','Trễ hạn'],
    ['liquidated','Đã thanh lý'],['paid','Đã tất toán']]);
   sort.value=bankSort;sort.setAttribute('aria-label','Lọc và sắp xếp hợp đồng');
-  const settleAll=button('Tất toán toàn bộ',()=>{
-   const quote=world.bankSettlementQuote(player);
-   if(!quote)return;
-   confirmAction('Xác nhận tất toán toàn bộ','bank',quote.ids.length+' hợp đồng vay',[
-    ['Gốc còn lại',money(quote.principal)],['Lãi còn lại theo lịch đến đáo hạn',money(quote.interest)],['Tổng thanh toán',money(quote.total)]
-   ],'settleContracts',quote.ids,quote.total);
-  },'play-primary');
   const contractHeading=Object.assign(el('h3','Hợp đồng vay'),{tabIndex:-1});
-  toolbar.append(contractHeading,group(sort,settleAll));
+  toolbar.append(contractHeading,sort);
   const contracts=el('div',null,'bank-contracts');
   const section=el('section',null,'play-box bank-contract-panel');section.append(toolbar,contracts);
   section.id='bank-service-contracts';
@@ -595,14 +710,25 @@ function openEconomyGameplay(character) {
   documentHeading.append(art('bank'),headingText,closeContract);
   const documentBody=el('div',null,'bank-document-body');
   const documentFooter=el('footer',null,'bank-document-footer');
-  const settle=button('Trả trước hạn',()=>{
+  const payEarly=button('Thanh toán trước hạn',()=>{
+   const loan=player.bankLoans.find(item=>item.id===openContractId);
+   const current=world.bankContractQuote(player,loan);
+   if(!current||loan.advanceInstallment)return;
+   contractSheet.close();
+   confirmAction('Xác nhận thanh toán trước hạn','bank','Hợp đồng #'+loan.id,[
+    ['Kỳ trả',date(current.nextDay)],['Tiền gốc kỳ này',money(current.installmentPrincipal)],
+    ['Tiền lãi kỳ này',money(current.installmentInterest)],['Tổng thanh toán',money(current.installment)]
+   ],'payInstallmentEarly',loan.id,current.nextDay,current.installment);
+  });
+  const settle=button('Tất toán toàn bộ',()=>{
    const loan=player.bankLoans.find(item=>item.id===openContractId);
    const current=world.bankContractQuote(player,loan);
    if(!current)return;
    contractSheet.close();
-   confirmAction(world.day<loan.maturityDay?'Xác nhận trả trước hạn':'Tất toán hợp đồng','bank','Hợp đồng #'+loan.id,[
-    ['Gốc còn lại',money(current.principal)],['Lãi còn lại theo lịch đến đáo hạn',money(current.interest)],['Tổng thanh toán',money(current.total)]
-   ],'settleContract',loan.id,current.total);
+   const rows=[['Gốc còn lại',money(current.principal)],['Lãi còn lại theo lịch đến đáo hạn',money(current.interest)]];
+   if(current.credit)rows.push(['Trừ tiền kỳ trả đã thanh toán',money(current.credit)]);
+   rows.push(['Tổng thanh toán',money(current.total)]);
+   confirmAction(world.day<loan.maturityDay?'Xác nhận tất toán trước hạn':'Xác nhận tất toán','bank','Hợp đồng #'+loan.id,rows,'settleContract',loan.id,current.total);
   },'play-primary');
   documentFooter.append(button('Quay lại danh sách',()=>contractSheet.close()));
   contractSheet.append(documentHeading,documentBody,documentFooter);
@@ -613,62 +739,95 @@ function openEconomyGameplay(character) {
    openContractId=null;
   });
   const borrowSheet=el('dialog',null,'bank-borrow-sheet');
-  borrowSheet.setAttribute('aria-label','Hồ sơ vay vốn');
+  borrowSheet.setAttribute('aria-labelledby','bank-borrow-title');
   borrowSheet.addEventListener('cancel',event=>event.stopPropagation());
   borrowSheet.addEventListener('close',()=>{
-   if(borrowSheet.isConnected&&bankSection==='borrow')returnToBankLobby('borrow');
+   if(borrowSheet.isConnected&&bankSection===loanType)returnToBankLobby(loanType);
   });
-  const closeSheet=button('×',()=>borrowSheet.close());
+  const closeSheet=button('×',()=>borrowSheet.close(),'bank-contract-close');
   closeSheet.setAttribute('aria-label','Đóng hồ sơ vay');
-  const sheetHeader=group(el('h3','Vay vốn'),closeSheet);sheetHeader.classList.add('bank-toolbar');
-  const loanType=select([['unsecured','Tín chấp'],['secured','Thế chấp']]);
-  const amount=input('number',1000,{min:1,step:.01,required:true});
+  const borrowTitle=Object.assign(el('h3'),{id:'bank-borrow-title'});
+  const sheetHeader=el('div',null,'bank-document-heading');
+  const borrowHeading=el('div');
+  borrowHeading.append(el('p','Ngân hàng Khởi Nghiệp'),borrowTitle);
+  sheetHeader.append(art('bank'),borrowHeading,closeSheet);
+  const {node:amount,read:readAmount}=amountInput(1000,{min:1});
   const collateralFields=el('fieldset',null,'bank-collateral-fields');
   collateralFields.append(el('legend','Tài sản bảo đảm'));
-  const collateralChoices=el('div');
+  const collateralChoices=el('div',null,'bank-collateral-choices');
   collateralFields.append(collateralChoices);
   const quote=el('p',null,'bank-borrow-quote');
+  quote.setAttribute('aria-live','polite');
+  const financials=el('dl',null,'bank-borrow-financials');
+  const ask=el('section',null,'bank-borrow-ask');
+  const viewDebt=button('Xem hợp đồng đang vay',()=>{
+   borrowSheet.close();
+   showBankSection('contracts');
+   contractHeading.focus({preventScroll:true});
+  });
   const submit=Object.assign(el('button','Xem hợp đồng vay','play-primary'),{type:'submit'});
   const form=el('form',null,'bank-borrow-form');
-  form.append(field('Hình thức vay',loanType),field('Số BD muốn vay',amount),collateralFields,quote,submit);
+  ask.append(el('h4','Thông tin khoản vay'),field('Số tiền muốn vay (BD)',amount),financials,quote,viewDebt,submit);
+  form.append(collateralFields,ask);
   borrowSheet.append(sheetHeader,form);
   dashboard.append(summary,serviceMenu,section,savings);
   body.append(dashboard,borrowSheet,contractSheet);
 
   const collateralIds=()=>Array.from(collateralChoices.querySelectorAll('input:checked'),item=>Number(item.value));
   const location=p=>'Ô ('+(p.x+layout.minX)+', '+(p.y+layout.minY)+')';
-  const percent=rate=>rate.toLocaleString('vi-VN',{style:'percent',maximumFractionDigits:2});
-  const date=day=>'Ngày '+(day+1);
+  const percent=rate=>rate.toLocaleString('en-US',{style:'percent',maximumFractionDigits:2});
+  const date=day=>'Ngày '+num(day+1);
   function refreshCollateral(){
+   if(loanType!=='secured')return;
    const chosen=new Set(collateralIds());
    const eligible=world.bankEligibleCollateral(player);
    collateralChoices.replaceChildren(...eligible.map(p=>{
     const check=input('checkbox',String(p.id),{checked:chosen.has(p.id)});
     check.onchange=refreshQuote;
-    return field(location(p)+' · '+(world.getSector(p.sectorId)?.name||'Đất trống')+' · '+money(world.propertyValue(p)),check);
+    const asset=el('label',null,'bank-collateral-option');
+    const details=el('span',null,'bank-collateral-description');
+    details.append(el('strong',location(p)),el('small',p.kind==='land'?'Đất trống':world.getSector(p.sectorId)?.name||'Bất động sản'));
+    asset.append(check,details,el('strong',money(world.propertyValue(p)),'bank-collateral-value'));
+    return asset;
    }));
    if(!eligible.length)collateralChoices.append(el('p','Bạn chưa có tài sản đủ điều kiện để thế chấp.'));
   }
   function refreshQuote(){
-   const secured=loanType.value==='secured';
+   const secured=loanType==='secured';
    collateralFields.hidden=!secured;
-   const q=world.bankQuote(player,{type:loanType.value,collateralIds:secured?collateralIds():undefined});
-   submit.disabled=!q.ok||!amount.validity.valid||amount.valueAsNumber>q.max;
-   quote.textContent=q.ok?'Hạn mức '+money(q.max)+' · Lãi '+percent(q.interestRatio)+' / 30 ngày game':q.reason;
+   const q=world.bankQuote(player,{type:loanType,collateralIds:secured?collateralIds():undefined});
+   const requested=readAmount();
+   const overLimit=requested>q.max;
+   const rows=secured?[
+    ['Giá trị tài sản đã chọn',money(q.collateral)],
+    ['Hạn mức theo tài sản ('+percent(config.bankMaxCollateralLoanRatio??.35)+')',money(q.totalLimit)]
+   ]:[];
+   rows.push(['Có thể vay lúc này',money(q.max)],['Lãi suất',percent(q.interestRatio)+' / '+(config.bankMonthGameDays||30)+' ngày game']);
+   financials.replaceChildren(...rows.flatMap(([label,value])=>[el('dt',label),el('dd',value)]));
+   let notice=q.reason;
+   if(secured&&q.securedBlockedByDebt)notice+=' Dư nợ gốc hiện tại '+money(player.bankDebt)+'.';
+   if(secured&&q.totalLimit>0&&requested>q.totalLimit){
+    notice+=' Số tiền nhập vượt hạn mức theo tài sản '+money(q.totalLimit)+'.';
+   }else if(q.ok&&overLimit)notice='Số tiền nhập vượt hạn mức khả dụng '+money(q.max)+'.';
+   quote.textContent=notice.trim();
+   quote.hidden=!notice;
+   viewDebt.hidden=!secured||!q.securedBlockedByDebt;
+   submit.disabled=!q.ok||!amount.validity.valid||overLimit;
    return q;
   }
-  loanType.onchange=amount.oninput=refreshQuote;
+  amount.oninput=refreshQuote;
   form.onsubmit=event=>{
    event.preventDefault();
    const q=refreshQuote();
-   if(!q.ok||!amount.reportValidity()||amount.valueAsNumber>q.max)return;
+   const requested=readAmount();
+   if(!q.ok||!amount.reportValidity()||requested>q.max)return;
    bankSection=null;
    borrowSheet.close();
-   const secured=loanType.value==='secured';
-   const rows=[['Hình thức',secured?'Thế chấp':'Tín chấp'],['Giải ngân',money(amount.valueAsNumber)],
-    ['Lãi suất',percent(q.interestRatio)+' / 30 ngày game'],['Đáo hạn',date(world.day+(config.bankLoanTermGameDays??100))]];
+   const secured=loanType==='secured';
+   const rows=[['Hình thức',secured?'Thế chấp':'Tín chấp'],['Giải ngân',money(requested)],
+    ['Lãi suất',percent(q.interestRatio)+' / 30 ngày game'],['Đáo hạn',date(world.day+world.bankLoanTermGameDays)]];
    if(secured)rows.push(['Tài sản bảo đảm',collateralIds().map(id=>location(world.properties.find(p=>p.id===id))).join(' · ')]);
-   confirmAction('Xác nhận vay vốn','bank','Hợp đồng vay',rows,'borrow',amount.valueAsNumber,loanType.value,secured?collateralIds():null);
+   confirmAction('Xác nhận vay vốn','bank','Hợp đồng vay',rows,'borrow',requested,loanType,secured?collateralIds():null);
   };
   const names={active:'Đang vay',overdue:'Trễ hạn',paid:'Đã tất toán',liquidated:'Đã thanh lý'};
   function contractBadge(state){
@@ -689,10 +848,10 @@ function openEconomyGameplay(character) {
     ['Bên vay',run.player.name],['Vốn vay ban đầu',money(loan.originalPrincipal)],['Dư nợ gốc',money(loan.principal)],
     ['Lãi suất',percent(loan.rate)+' / '+(config.bankMonthGameDays||30)+' ngày game'],
     ['Lịch thu gốc và lãi','Mỗi '+(config.bankRepaymentGameDays||10)+' ngày game'],
-    ['Ngày giải ngân',date(loan.issuedDay)],['Ngày đáo hạn',date(loan.maturityDay)]
+    ['Ngày giải ngân',date(loan.issuedDay)],['Thời hạn',num(loan.maturityDay-loan.issuedDay)+' ngày game'],['Ngày đáo hạn',date(loan.maturityDay)]
    ]));
    const payment=el('section',null,'bank-document-payment');
-   const wasPaying=document.activeElement===settle;
+   const paymentFocus=[payEarly,settle].find(node=>document.activeElement===node);
    if(q){
     const interestDays=Math.max(0,q.nextDay-loan.lastInterestDay);
     payment.append(el('h4','Kỳ trả kế tiếp'),el('p',date(q.nextDay),'bank-document-date'),
@@ -700,8 +859,11 @@ function openEconomyGameplay(character) {
       [interestDays?'Tiền lãi · '+interestDays+' ngày':'Tiền lãi',money(q.installmentInterest)]]),
      group(el('span','Tổng kỳ tới'),el('strong',money(q.installment),'bank-payment-total')));
     if(loan.interestDue>.005)payment.append(el('p','Lãi quá hạn phải trả ngay · '+money(loan.interestDue),'bank-payment-overdue'));
-    settle.textContent=world.day<loan.maturityDay?'Trả trước hạn':'Tất toán hợp đồng';
-    payment.append(settle);
+    if(loan.advanceInstallment)payment.append(el('p','Đã thanh toán trước · '+money(loan.advanceInstallment.total),'bank-installment-paid'));
+    payEarly.disabled=Boolean(loan.advanceInstallment)||player.bankForeclosure||loan.interestDue>.005||q.nextDay<=world.day||q.installment<=0;
+    settle.disabled=player.bankrupt;
+    payment.append(group(payEarly,settle));
+    payment.lastChild.classList.add('bank-payment-actions');
    }else{
     payment.append(el('h4','Kết thúc hợp đồng'),contractFacts([['Ngày đóng hợp đồng',date(loan.closedDay)]]));
    }
@@ -716,10 +878,9 @@ function openEconomyGameplay(character) {
     security.append(assets);
    }else security.append(el('p',loan.type==='in_game'?'Tài sản theo hạn mức cũ':'Không có'));
    documentBody.replaceChildren(reference,clauses,security);
-   if(wasPaying)(q?settle:closeContract).focus({preventScroll:true});
+   if(paymentFocus)(q&&!paymentFocus.disabled?paymentFocus:closeContract).focus({preventScroll:true});
   }
   function refreshContracts(){
-   settleAll.disabled=player.bankrupt||!player.bankLoans.some(loan=>loan.principal>.005);
    const entries=[...player.bankLoans,...player.bankClosedLoans].map(loan=>({
     loan,q:world.bankContractQuote(player,loan),
     status:loan.closedStatus||(loan.interestDue>.005||loan.maturityDay<=world.day?'overdue':'active')
@@ -739,8 +900,9 @@ function openEconomyGameplay(character) {
     const card=el('article',null,'bank-contract');
     card.dataset.status=state;
     const identity=el('div',null,'bank-contract-identity');
-    identity.append(art('deed'),el('div',null,'bank-contract-name'));
-    identity.lastChild.append(el('h4',bankLoanLabels[loan.type]),el('small','Hợp đồng #'+loan.id));
+    const contractName=el('div',null,'bank-contract-name');
+    contractName.append(el('h4','Hợp đồng #'+loan.id),el('small',bankLoanLabels[loan.type]));
+    identity.append(art('deed'),contractName);
     const amount=el('div',null,'bank-contract-amount');
     amount.append(el('span',q?'Dư nợ gốc':'Vốn vay ban đầu'),el('strong',money(q?loan.principal:loan.originalPrincipal)));
     const details=button('Xem hợp đồng',()=>{
@@ -762,9 +924,15 @@ function openEconomyGameplay(character) {
   showBankSection(bankSection);
   let tick=-1;
   live=()=>{
-   [player.cash,player.bankDebt,player.bankInterestDue].forEach((value,index)=>{values[index].textContent=money(value);});
+   balance.textContent=money(player.cash);
+   debtTotals[0].textContent=money(player.bankDebt);
+   debtTotals[1].textContent=money(player.bankInterestDue);
    if(tick===run.ticks)return;
-   tick=run.ticks;refreshCollateral();refreshQuote();
+   tick=run.ticks;
+   const unsecuredOpen=world.bankUnsecuredOpen();
+   unsecuredService.disabled=!unsecuredOpen;
+   unsecuredDescription.textContent=unsecuredOpen?'Vay theo hạn mức tín dụng':'Chưa mở dịch vụ này';
+   if(borrowSheet.open){refreshCollateral();refreshQuote();}
    if(bankSection==='contracts')refreshContracts();
   };
  }
@@ -1019,7 +1187,7 @@ function openEconomyGameplay(character) {
   let previous='';
   const redraw=()=>{
    const key=metric.value;
-   const format=['pop','stores'].includes(key)?v=>Number(v).toLocaleString('vi-VN'):money;
+   const format=['pop','stores'].includes(key)?num:money;
    const series=world.history.slice(-Number(range.value)), signature=key+JSON.stringify(series.map(v=>[v.day,v[key]]));
    if(signature===previous)return;previous=signature;
    plot.hidden=!series.some(row=>row[key]>0);
@@ -1076,8 +1244,8 @@ function openEconomyGameplay(character) {
    const byId=new Map(world.getMarketShares().map(row=>[row.id,row]));
    const rows=world.getSectorActivity().filter(row=>!filter.value||row.kind===filter.value);
    activity.replaceChildren(table(['Ngành','Cơ sở hoạt động','Đối thủ','Giao dịch 7 ngày','Doanh thu 7 ngày','Thị phần của bạn 7 ngày'],
-    rows.map(row=>[byId.get(row.sectorId).name,row.active,row.npcOwners,row.units7Days.toLocaleString('vi-VN'),
-     money(row.revenue7Days),row.units7Days?(100*row.userUnits7Days/row.units7Days).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%':'—'])));
+    rows.map(row=>[byId.get(row.sectorId).name,row.active,row.npcOwners,num(row.units7Days),
+     money(row.revenue7Days),row.units7Days?(100*row.userUnits7Days/row.units7Days).toLocaleString('en-US',{maximumFractionDigits:1})+'%':'—'])));
   }
   function drawRanking(){
    if(!rankings.open)return;
@@ -1090,7 +1258,7 @@ function openEconomyGameplay(character) {
    if(previousTick===run.ticks)return;
    previousTick=run.ticks;
    summary.replaceChildren(table(['Chỉ số','Giá trị'],[
-    ['Dân số',world.population.toLocaleString('vi-VN')],
+    ['Dân số',num(world.population)],
     ['Sức mua hôm nay',money(world.consumerBudgetTodayBD)],
     ['Chi tiêu hôm nay',money(world.consumerSpentTodayBD)],
     ['Doanh thu tích lũy',money(world.totalRevenue)],
@@ -1108,7 +1276,7 @@ function openEconomyGameplay(character) {
   let previousTick=-1;
   live=()=>{if(previousTick===run.ticks)return;previousTick=run.ticks;const g=world.governmentAudit();values.replaceChildren(el('h3','Thu và chi ngân sách'),table(['Nguồn thu','Tổng BD'],[['Thuế',g.taxRevenue],['Bán đất',g.originalLandSalesRevenue],['Lãi vay',g.bankInterestRevenue],['Xổ số',g.lotteryRevenue]].map(([k,v])=>[k,money(v)])),el('p','Vốn khởi tạo dành cho sàn · '+money(g.cryptoOpeningCapitalBD)),el('strong','Số dư ngân khố · '+money(g.cash)));
    reserves.replaceChildren(el('h3','Phân bổ ngân khố'),table(['Quỹ vốn','Vận hành','Tiền số'],[[money(g.capitalReserve),money(g.operationsReserve),money(g.cryptoReserve)]]),el('p','Kỳ nâng cấp hạ tầng tiếp theo · Ngày '+(g.nextUpgradeDay+1)),el('p',g.publicLevels.map((v,i)=>'L'+(i+1)+' · '+v+' ô').join('   /   ')));
-   history.replaceChildren(el('p','Đợt L'+g.waveFromLevel+' → L'+g.waveToLevel+' · Còn '+g.waveRemaining.toLocaleString('vi-VN')+' ô · Tối đa '+g.maximumTilesPerCycle.toLocaleString('vi-VN')+' ô mỗi kỳ.'),
+   history.replaceChildren(el('p','Đợt L'+g.waveFromLevel+' → L'+g.waveToLevel+' · Còn '+num(g.waveRemaining)+' ô · Tối đa '+num(g.maximumTilesPerCycle)+' ô mỗi kỳ.'),
     g.history.length?table(['Ngày','Số ô đã nâng','Chi phí','Quỹ còn'],g.history.slice(0,15).map(row=>[
      row.day+1,row.upgraded,money(row.spent),money(row.remainingReserve)])):el('p','Chưa có kỳ nâng cấp.'));
    credit.replaceChildren(table(['Chỉ số','Giá trị'],[
@@ -1139,6 +1307,68 @@ function openEconomyGameplay(character) {
   AST:['Quan trắc','Trạm Astravon','Tổng hợp dữ liệu thời tiết phục vụ lịch vận tải và sản xuất.']
  };
  let selectedTicker, cryptoPeriod='trade', cryptoSide='buy', cryptoPage='market', cryptoReturnPage='market', cryptoOrderDraft=null;
+
+ function refreshCryptoOverview(world,overview){
+  const audit=world.cryptoAudit(), government=world.governmentAudit();
+  const {pools,active,reserveBD,buysBD,sellsBD}=audit;
+  const groupFunding=key=>pools.reduce((total,pool)=>total+pool[key],0);
+  const summary=el('section',null,'crypto-overview-hero');
+  const heading=el('div',null,'crypto-overview-heading');
+  const badge=el('span',num(active)+' / '+num(pools.length)+' mã niêm yết','crypto-overview-status');
+  heading.append(el('h3','Tổng quan tiền số'),el('p','Ngày '+num(world.day+1)+' · Phiên '+num(world.phase)),badge);
+  const reserve=el('div',null,'crypto-overview-reserve');
+  reserve.append(art('coins'),el('span','Thanh khoản BD trong AMM'),el('strong',money(reserveBD)));
+  summary.append(heading,reserve);
+
+  function metrics(rows){
+   const details=el('dl',null,'crypto-overview-metrics');
+   for(const [label,value] of rows)details.append(el('dt',label),el('dd',value));
+   return details;
+  }
+  function panel(title,icon,...content){
+   const card=el('section',null,'crypto-overview-card');
+   const heading=el('h4');
+   heading.append(art(icon),el('span',title));
+   card.append(heading,...content);
+   return card;
+  }
+  const trade=el('div',null,'crypto-overview-volume');
+  const maxVolume=Math.max(1,buysBD,sellsBD);
+  for(const [label,amount,side] of [['Tổng mua',buysBD,'buy'],['Tổng bán',sellsBD,'sell']]){
+   const row=el('div',null,'crypto-overview-volume-row');
+   row.append(el('span',label),el('strong',money(amount)));
+   const track=el('div',null,'crypto-overview-track'),fill=el('span');
+   track.setAttribute('aria-hidden','true');
+   fill.dataset.side=side;fill.style.width=(100*amount/maxVolume)+'%';
+   track.append(fill);row.append(track);trade.append(row);
+  }
+  const net=buysBD-sellsBD;
+  const flow=el('div',null,'crypto-overview-net');
+  flow.dataset.flow=net>0?'in':net<0?'out':'flat';
+  flow.append(el('span','Dòng tiền ròng'),el('strong',(net>0?'+':'')+money(net)));
+  const funding=panel('Vốn Nhà nước','bank',metrics([
+   ['Tổng phân bổ',money(government.cryptoAllocatedBD)],
+   ['Đã cấp cho sàn',money(audit.seedBD)],
+   ['Vốn mở mã',money(groupFunding('initialSeedBD'))],
+   ['Bổ sung thanh khoản',money(groupFunding('topupBD'))],
+   ['Quỹ chờ cấp',money(government.cryptoReserve)]
+  ]));
+  const launch=world.cryptoLaunchPlan();
+  if(launch)funding.append(el('p','Chờ niêm yết · Vốn tối thiểu '+money(launch.minimum),'crypto-overview-note'));
+  const cards=el('div',null,'crypto-overview-grid');
+  cards.append(panel('Dòng tiền giao dịch','market',trade,flow),funding,
+   panel('Hoạt động NPC · Phiên gần nhất','jobs',metrics([
+    ['NPC đã xét giao dịch',num(world.cryptoPhaseReviews??0)+' / '+num(world.npcCount)],
+    ['Lệnh mua',num(world.cryptoPhaseBuyCount??0)],
+    ['BD đã mua',money(world.cryptoPhaseBuyBD??0)],
+    ['NPC đang giữ Coin',num(world.owners.filter(owner=>!owner.isUser&&owner.cryptoHoldings.some(qty=>qty>0)).length)]
+   ])));
+  const auditPanel=panel('Đối soát sàn','ledger',metrics([
+   ['Chênh lệch BD',money(audit.bdDelta)],['Chênh lệch Coin lớn nhất',num(audit.maxCoinDelta)]
+  ]));
+  auditPanel.classList.add('crypto-overview-audit');
+  overview.replaceChildren(summary,cards,auditPanel);
+ }
 
  function renderCrypto(world) {
   const terminal=el('div',null,'crypto-terminal');
@@ -1184,7 +1414,10 @@ function openEconomyGameplay(character) {
    if(history)refreshTradeHistory();
   }
   walletTabs.append(holdingsTab,historyTab);
-  portfolio.append(walletTabs,holdingsPanel,tradeHistory);
+  portfolio.classList.add('crypto-wallet-page');
+  const walletHeading=el('div',null,'crypto-wallet-heading');
+  walletHeading.append(portfolio.firstElementChild,walletTabs);
+  portfolio.append(walletHeading,holdingsPanel,tradeHistory);
   holdingsTab.setAttribute('aria-pressed','true');historyTab.setAttribute('aria-pressed','false');tradeHistory.hidden=true;
 
   const marketReport=box('Bảng thị trường');marketReport.classList.add('crypto-market-report');
@@ -1200,18 +1433,12 @@ function openEconomyGameplay(character) {
   const available=el('div',null,'crypto-available'), balance=el('div');
   balance.append(el('small','Tiền khả dụng'),funds);available.append(art('coins'),balance);
   const bar=el('div',null,'crypto-topbar');
-  const scene=el('canvas',null,'crypto-town-scene');
-  scene.width=960;scene.height=128;scene.setAttribute('aria-hidden','true');
-  const town=$('mapCanvas');
-  if(town?.width&&town.height){
-   const strip=Math.min(town.height,town.width*scene.height/scene.width);
-   scene.getContext('2d').drawImage(town,0,(town.height-strip)/2,town.width,strip,0,0,scene.width,scene.height);
-  }
-  bar.append(scene,tabs,available);
-  const sections=[['market','Bảng thị trường',marketReport],['portfolio','Coin của bạn',portfolio]];
-  const buttons=sections.map(([id,label],index)=>{
+  bar.append(tabs,available);
+  const overview=el('section',null,'crypto-overview');
+  const sections=[['market','Bảng thị trường',marketReport,'market'],['overview','Tổng quan',overview,'ledger'],['portfolio','Coin của bạn',portfolio,'coins']];
+  const buttons=sections.map(([id,label,,icon])=>{
    const item=button('',()=>showCryptoPage(id));
-   item.append(art(['market','coins'][index]),el('span',label));
+   item.append(art(icon),el('span',label));
    return item;
   });
   function showCryptoPage(page){
@@ -1225,17 +1452,17 @@ function openEconomyGameplay(character) {
     section.hidden=!active;
     buttons[index].setAttribute('aria-pressed',String(active));
    });
+   if(page==='overview')refreshCryptoOverview(world,overview);
    body.scrollTop=0;
   }
   tabs.append(...buttons);
   body.append(bar,...sections.map(([, ,section])=>section),terminal,sheet);
   showCryptoPage(cryptoPage);
 
-  const tokenNumber=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:8});
-  const priceNumber=new Intl.NumberFormat('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:8});
-  const qty=value=>tokenNumber.format(value);
+  const priceNumber=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:8,useGrouping:'always'});
+  const qty=num;
   const price=value=>priceNumber.format(value)+' BD';
-  const percent=new Intl.NumberFormat('vi-VN',{style:'percent',signDisplay:'exceptZero',minimumFractionDigits:2,maximumFractionDigits:2});
+  const percent=new Intl.NumberFormat('en-US',{style:'percent',signDisplay:'exceptZero',minimumFractionDigits:2,maximumFractionDigits:2});
   const change=(current,baseline)=>current!=null&&baseline>0?current/baseline-1:null;
   function changeLabel(value){
    const trend=el('span',Number.isFinite(value)?percent.format(value):'—','crypto-move');
@@ -1264,7 +1491,7 @@ function openEconomyGameplay(character) {
    selectCoin(ticker);
   }
   function selectCoin(ticker){
-   selectedTicker=ticker;value.value='';
+   selectedTicker=ticker;value.value='';presetAmount=null;
    if(cryptoPage!=='chart')showCryptoPage('chart');
    refresh();
   }
@@ -1272,7 +1499,7 @@ function openEconomyGameplay(character) {
    const series=cryptoPeriod==='day' ? pool.history.filter(p=>p.day>=world.day-29) : pool.tradeHistory.slice(-100);
    const ctx=canvas.getContext('2d'), left=120, right=925, top=24, bottom=253;
    ctx.clearRect(0,0,canvas.width,canvas.height);
-   const label=point=>'Ngày '+(point.day+1)+(cryptoPeriod==='trade'?' · Phiên '+point.phase:'');
+   const label=point=>'Ngày '+num(point.day+1)+(cryptoPeriod==='trade'?' · Phiên '+num(point.phase):'');
    const latest=series.at(-1);
    chartNote.textContent=latest ? label(latest)+' · '+price(latest.price) : pool.price==null?'Mã đang chờ thanh khoản để niêm yết.':'Chưa khớp lệnh. Giá niêm yết '+price(pool.price)+' · chọn 30 ngày game để xem giá mở cửa.';
    canvas.setAttribute('aria-label','Giá '+pool.ticker+' · '+chartNote.textContent);
@@ -1285,7 +1512,7 @@ function openEconomyGameplay(character) {
    ctx.font='18px system-ui';ctx.lineWidth=1;ctx.strokeStyle='#b6a77538';ctx.fillStyle='#dfd1a6';
    for(let i=0;i<=4;i++){
     const y=top+(bottom-top)*i/4;
-    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText((high-(high-low)*i/4).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:Math.max(2,Math.min(8,Math.ceil(-Math.log10(pad))+2))}),8,y+5,left-17);
+    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText((high-(high-low)*i/4).toLocaleString('en-US',{useGrouping:'always',minimumFractionDigits:2,maximumFractionDigits:Math.max(2,Math.min(8,Math.ceil(-Math.log10(pad))+2))}),8,y+5,left-17);
    }
    ctx.fillText(label(series[0]),left,286);
    if(series.length>1){ctx.textAlign='right';ctx.fillText(label(latest),right,286);ctx.textAlign='left';}
@@ -1322,21 +1549,24 @@ function openEconomyGameplay(character) {
    };
   }
 
-  const value=input('number','',{min:.01,step:.01,required:true});
+  const {node:value,read:readOrder}=amountInput('');
+  let presetAmount=null;
+  const orderAmount=()=>cryptoSide==='buy'?readOrder(2,.01):presetAmount??readOrder(20,0);
   const valueField=field('Số BD chi',value);
   const orderNote=el('p',null,'crypto-order-quote'), wallet=el('p',null,'crypto-order-wallet');
   const action=button('Xem lệnh mua',preview,'play-primary');
   const form=el('form',null,'crypto-order-form');
   form.onsubmit=event=>{event.preventDefault();preview();};action.type='submit';action.onclick=null;
   const sideButtons=['buy','sell'].map(side=>button(side==='buy'?'Mua':'Bán',()=>{
-   cryptoSide=side;value.value='';updateOrder();value.focus();
+   cryptoSide=side;value.value='';presetAmount=null;updateOrder();value.focus();
   }));
   const label=valueField.firstChild;
   const sellSizes=el('div',null,'crypto-sell-sizes');
   sellSizes.setAttribute('role','group');sellSizes.setAttribute('aria-label','Tỷ lệ bán');
   for(const ratio of [.25,.5,.75,1]){
    sellSizes.append(button(String(ratio*100)+'%',()=>{
-    value.value=String(player.cryptoHoldings[poolIndex()]*ratio);updateOrder();
+    presetAmount=player.cryptoHoldings[poolIndex()]*ratio;
+    value.value=num(presetAmount);value.setCustomValidity('');updateOrder();
    }));
   }
   const orderFields=el('div',null,'crypto-order-fields'), orderSummary=el('div',null,'crypto-order-summary');
@@ -1345,7 +1575,7 @@ function openEconomyGameplay(character) {
   form.append(orderFields,orderSummary);order.append(form);
   const poolIndex=()=>world.crypto.pools.findIndex(p=>p.ticker===selectedTicker);
   function quote(){
-   const i=poolIndex(), amount=value.valueAsNumber;
+   const i=poolIndex(), amount=orderAmount();
    return playCryptoQuote(world,player,i,cryptoSide==='buy',amount);
   }
   function updateOrder(){
@@ -1353,7 +1583,6 @@ function openEconomyGameplay(character) {
    order.dataset.side=buying?'buy':'sell';
    sideButtons.forEach((btn,index)=>btn.setAttribute('aria-pressed',String(index===(buying?0:1))));
    label.textContent=buying?'Số BD mua trước VAT':'Số '+pool.ticker+' bán · có thể nhập tùy chỉnh';
-   value.step=buying?'.01':'any';value.min=buying?'.01':'0';
    sellSizes.hidden=buying;
    for(const option of sellSizes.children)option.disabled=player.cryptoHoldings[i]<=0;
    wallet.textContent='Khả dụng '+money(player.cash)+' · Đang giữ '+qty(player.cryptoHoldings[i])+' '+pool.ticker;
@@ -1366,17 +1595,18 @@ function openEconomyGameplay(character) {
     result.reason;
   }
   function preview(){
+   const amount=orderAmount();
    if(!value.reportValidity())return;
    const result=quote();if(!result.ok||result.bd<=0)return;
    const buying=cryptoSide==='buy';
-   const rate=(window.ECON_CONFIG.transactionTaxRatio??.10).toLocaleString('vi-VN',{style:'percent'});
-   cryptoOrderDraft=value.value;
+   const rate=(window.ECON_CONFIG.transactionTaxRatio??.10).toLocaleString('en-US',{style:'percent'});
+   cryptoOrderDraft={text:value.value,presetAmount};
    sheet.close();
    confirmAction(buying?'Xác nhận mua':'Xác nhận bán','market',selectedTicker,
     [[buying?'Số Coin nhận':'Số Coin bán',qty(result.qty)+' '+selectedTicker],
      ['Giá khớp trung bình',price(result.bd/result.qty)],['Giá trị trước thuế',money(result.bd)],
      ['VAT ('+rate+')',money(result.tax)],[buying?'Tổng thanh toán':'Thực thu',money(result.settlement)]],
-    buying?'cryptoBuy':'cryptoSell',selectedTicker,value.valueAsNumber,buying?result.qty:result.bd,true);
+    buying?'cryptoBuy':'cryptoSell',selectedTicker,amount,buying?result.qty:result.bd,true);
   }
   function refreshMarket(){
    const query=search.value.trim().toLowerCase();
@@ -1429,29 +1659,54 @@ function openEconomyGameplay(character) {
     return [[symbol,qty(held),price(cost/held),pool.price==null?'—':price(pool.price),
      money(cost),pool.price==null?'—':money(pool.price*held),payout.ok?money(payout.settlement):'—',changeLabel(change(pool.price==null?null:pool.price*held,cost))]];
    });
-   const scroll=el('div',null,'crypto-portfolio-scroll');
-   if(rows.length){
-    scroll.append(table(['Mã','Số Coin','Giá vốn TB','Giá hiện tại','Vốn mua','Giá trị','Thực thu nếu bán hết','Lãi/lỗ (%)'],rows));
-   }else scroll.append(el('p','Bạn chưa nắm giữ mã tiền số nào.'),button('Xem bảng thị trường',()=>showCryptoPage('market'),'play-primary'));
-   const totals=el('div',null,'crypto-portfolio-totals');
-   const metrics=[
-    ['ledger','Vốn mua',totalCost],['market','Giá trị hiện tại',totalValue],
-    ['coins','Thực thu nếu bán hết',totalPayout],['deed','Lãi/lỗ theo giá thị trường',totalValue-totalCost]
-   ];
-   metrics.forEach(([icon,label,amount],index)=>{
-    const stat=el('div'), figure=el('strong',money(amount));
-    stat.append(artLabel(icon,label),figure);
-    if(index===3){
+   const summary=el('div',null,'crypto-wallet-summary');
+   const value=el('div',null,'crypto-wallet-value');
+   value.append(artLabel('market','Giá trị hiện tại'),el('strong',money(totalValue)));
+   const stats=el('div',null,'crypto-wallet-stats');
+   for(const [icon,label,amount] of [
+    ['ledger','Vốn mua',totalCost],['coins','Thực thu nếu bán hết',totalPayout],
+    ['deed','Lãi/lỗ theo giá thị trường',totalValue-totalCost]
+   ]){
+    const stat=el('div',null,'crypto-wallet-stat'),figures=el('div',null,'crypto-wallet-figures');
+    const figure=el('strong',money(amount));
+    figures.append(figure);
+    if(icon==='deed'){
      const movement=changeLabel(totalCost?change(totalValue,totalCost):0);
-     stat.append(movement);figure.className=movement.className;
+     figures.append(movement);figure.className=movement.className;
     }
-    totals.append(stat);
-   });
-   holdingsPanel.replaceChildren(totals,scroll);
+    stat.append(artLabel(icon,label),figures);stats.append(stat);
+   }
+   summary.append(value,stats);
+   let positions;
+   if(rows.length){
+    positions=walletLedger(['Mã','Số Coin','Giá vốn TB','Giá hiện tại','Vốn mua','Giá trị','Thực thu nếu bán hết','Lãi/lỗ (%)'],rows);
+   }else{
+    positions=walletEmpty('Bạn chưa nắm giữ mã tiền số nào.','coins');
+    positions.append(button('Xem bảng thị trường',()=>showCryptoPage('market'),'play-primary'));
+   }
+   holdingsPanel.replaceChildren(summary,positions);
+  }
+  function walletEmpty(message,icon){
+   const empty=el('div',null,'crypto-wallet-empty');
+   empty.append(art(icon),el('p',message));
+   return empty;
+  }
+  function walletLedger(columns,rows){
+   const scroll=el('div',null,'crypto-portfolio-scroll crypto-wallet-ledger');
+   const ledger=table(columns,rows);
+   ledger.setAttribute('role','table');
+   for(const row of ledger.rows){
+    row.setAttribute('role','row');
+    for(const [i,cell] of Array.from(row.cells).entries()){
+     cell.setAttribute('role',cell.tagName==='TH'?'columnheader':'cell');
+     cell.dataset.label=columns[i];
+    }
+   }
+   scroll.append(ledger);return scroll;
   }
   function refreshTradeHistory(){
    const history=world.crypto.userTrades;
-   if(!history.length){tradeHistory.replaceChildren(el('p','Bạn chưa có giao dịch.'));return;}
+   if(!history.length){tradeHistory.replaceChildren(walletEmpty('Bạn chưa có giao dịch.','ledger'));return;}
    const pageSize=20, pages=Math.ceil(history.length/pageSize);
    const end=history.length-historyPage*pageSize;
    const rows=history.slice(Math.max(0,end-pageSize),end).reverse().map(trade=>[
@@ -1462,8 +1717,7 @@ function openEconomyGameplay(character) {
    const previous=button('Trang trước',()=>{historyPage--;refreshTradeHistory();});
    const next=button('Trang sau',()=>{historyPage++;refreshTradeHistory();});
    previous.disabled=historyPage===0;next.disabled=historyPage+1>=pages;
-   const scroll=el('div',null,'crypto-portfolio-scroll');
-   scroll.append(table(['Thời điểm','Mã','Lệnh','Số Coin','Giá khớp TB','VAT','BD thanh toán / thực thu'],rows));
+   const scroll=walletLedger(['Thời điểm','Mã','Lệnh','Số Coin','Giá khớp TB','VAT','BD thanh toán / thực thu'],rows);
    tradeHistory.replaceChildren(scroll,group(previous,el('span','Trang '+(historyPage+1)+' / '+pages),next));
   }
   const refresh=()=>{
@@ -1481,7 +1735,7 @@ function openEconomyGameplay(character) {
     table(['Chỉ số','Giá trị'],[
      ['Tổng cung',qty(pool.supply)+' '+pool.ticker],['Dự trữ thanh khoản',money(pool.reserveBD)],
      ['Đang lưu hành',qty(pool.supply-pool.lockedCoin-pool.reserveCoin)+' '+pool.ticker],
-     ['Ngày niêm yết',pool.launchDay==null?'Chờ mở':'Ngày '+(pool.launchDay+1)],
+     ['Ngày niêm yết',pool.launchDay==null?'Chờ mở':'Ngày '+num(pool.launchDay+1)],
      ['Lượt mua / bán',qty(pool.buyCount)+' / '+qty(pool.sellCount)]
     ]));
    refreshMarket();drawChart(pool);updateOrder();refreshPortfolio();refreshMarketReport();
@@ -1489,20 +1743,25 @@ function openEconomyGameplay(character) {
   };
   period.onchange=()=>{cryptoPeriod=period.value;drawChart(world.crypto.pools[poolIndex()]);};
   reportMode.onchange=refreshMarketReport;
-  search.oninput=refreshMarket;value.oninput=updateOrder;
+  search.oninput=refreshMarket;value.oninput=()=>{presetAmount=null;updateOrder();};
   if(cryptoPage==='chart'&&cryptoOrderDraft!==null){
-   value.value=cryptoOrderDraft;
+   value.value=cryptoOrderDraft.text;
+   presetAmount=cryptoOrderDraft.presetAmount;
    cryptoOrderDraft=null;
    openSheet(true);
   }
   refresh();
   let lastTick=run.ticks;
-  live=()=>{if(lastTick!==run.ticks){lastTick=run.ticks;refresh();}};
+  live=()=>{
+   if(lastTick===run.ticks)return;
+   lastTick=run.ticks;refresh();
+   if(cryptoPage==='overview')refreshCryptoOverview(world,overview);
+  };
  }
  function renderAssets(world) {
   const lots=world.getUserStores().filter(lot=>!lot.statePlant);
   const tabs=el('div',null,'play-segments land-tabs');
-  for(const [page,label] of [['mine','Đất của bạn · '+lots.length],['map',planningMapName]]){
+  for(const [page,label] of [['mine','Đất của bạn · '+num(lots.length)],['map',planningMapName]]){
    const item=button(label,()=>openAssetPage(page));
    item.setAttribute('aria-pressed',String(assetPage===page));tabs.append(item);
   }
@@ -1513,7 +1772,7 @@ function openEconomyGameplay(character) {
   const updates=[];
   const ownership=lots.map(lot=>lot.id+':'+lot.status).join(',');
   for (const lot of lots) {
-   const price = input('number',lot.askingPrice || Math.max(1,Math.round(world.propertyValue(lot)*100)/100),{min:.01,step:.01,required:true});
+   const {node:price,read:readPrice}=amountInput(lot.askingPrice||Math.max(1,Math.round(world.propertyValue(lot)*100)/100),{min:.01});
    const facts=el('div');
    const refreshFacts=()=>facts.replaceChildren(landFacts(world,world.landGrid.tile(lot.tileIndex),lot,false));
    refreshFacts();
@@ -1532,7 +1791,8 @@ function openEconomyGameplay(character) {
     } else controls.push(button('Đăng ký ngành để xây',() => {businessPage='licenses';show('business');}));
    }
    controls.push(group(field('Giá rao bán', price),button(lot.status==='for_sale'?'Cập nhật giá rao':'Rao bán',()=>{
-    if(price.reportValidity())transact('list',lot.id,price.valueAsNumber);
+    const requested=readPrice();
+    if(price.reportValidity())transact('list',lot.id,requested);
    })));
    cards.append(illustratedBox('Ô ('+(lot.x+layout.minX)+', '+(lot.y+layout.minY)+')',
     SECTOR_ART[lot.sectorId] || (lot.landType==='agriculture'?'farm':'house'),'',...controls));
@@ -1555,31 +1815,203 @@ function openEconomyGameplay(character) {
   }
   body.append(box('Đơn sản xuất đang mở',world.factoryOpenOrders.length ? table(['Mặt hàng','Số lượng'],world.factoryOpenOrders.map(o=>[o.product,o.quantity])) : el('p','Chưa có đơn mở trong kỳ này.')));
  }
+ let lotteryHistoryTab='draws',lotteryDraft='000000';
  function renderLottery(world) {
-  const code = input('text','',{maxLength:6,inputMode:'numeric',placeholder:'000000',pattern:'[0-9]{6}'});
-  const info = el('p');
-  live = () => {
-   const data = world.lotteryAudit();
-   info.textContent = 'Vé kỳ này ' + (data.userTickets.join(', ') || 'chưa có') + ' · Kỳ quay ngày ' + (world.lottery.drawDay + 1) +
-    (data.lastDraw ? ' · Kết quả gần nhất ' + world.lotteryFormat(data.lastDraw.number) : '');
+  const page=el('div',null,'lottery-page');
+  const top=el('div',null,'lottery-counter');
+  const ticket=el('section',null,'lottery-ticket');
+  const ticketHeading=el('div',null,'lottery-ticket-heading');
+  const title=el('div');
+  title.append(el('h3','Chọn bộ số'),el('p',money(config.lotteryTicketPriceBD)+' / vé'));
+  const reset=button('Đặt về 0',()=>setCode('000000'),'lottery-reset');
+  ticketHeading.append(art('ticket'),title,reset);
+  const form=el('form',null,'lottery-entry');
+  const picks=el('div',null,'lottery-picks');
+  const balls=[];
+  const picker=el('dialog',null,'lottery-picker');
+  const pickerTitle=el('h3');
+  pickerTitle.id='lottery-picker-title';
+  picker.setAttribute('aria-labelledby',pickerTitle.id);
+  const pickerHeading=el('div',null,'lottery-picker-heading');
+  const pickerClose=button('×',()=>picker.close());
+  pickerClose.setAttribute('aria-label','Đóng bảng chọn số');
+  pickerHeading.append(pickerTitle,pickerClose);
+  const choices=el('div',null,'lottery-digit-choices');
+  let selectedBall=0;
+  const digitOptions=Array.from({length:10},(_,digit)=>{
+   const choice=button(String(digit),()=>{
+    const code=Array.from(lotteryDraft);
+    code[selectedBall]=String(digit);
+    setCode(code.join(''));
+    picker.close();
+   });
+   choices.append(choice);
+   return choice;
+  });
+  picker.append(pickerHeading,choices);
+  picker.addEventListener('cancel',event=>event.stopPropagation());
+  picker.addEventListener('close',()=>{balls[selectedBall].focus({preventScroll:true});});
+  function openPicker(index){
+   selectedBall=index;
+   pickerTitle.textContent='Chọn chữ số '+(index%2+1)+' của cặp '+(Math.floor(index/2)+1);
+   digitOptions.forEach((choice,digit)=>choice.setAttribute('aria-pressed',String(String(digit)===lotteryDraft[index])));
+   picker.dataset.ball=String(index);
+   picker.showModal();
+   digitOptions[Number(lotteryDraft[index])].focus();
+  }
+  for(let pairIndex=0;pairIndex<3;pairIndex++){
+   const pair=el('div',null,'lottery-pair');
+   pair.setAttribute('role','group');pair.setAttribute('aria-label','Cặp '+(pairIndex+1));
+   for(let position=0;position<2;position++){
+    const index=pairIndex*2+position;
+    const ball=button('',()=>openPicker(index),'lottery-ball');
+    ball.dataset.ball=String(index);
+    ball.setAttribute('aria-haspopup','dialog');
+    ball.append(el('span'));
+    balls.push(ball);pair.append(ball);
+   }
+   picks.append(pair);
+  }
+  function setCode(code){
+   lotteryDraft=code;
+   balls.forEach((ball,index)=>{
+    ball.firstElementChild.textContent=code[index];
+    ball.setAttribute('aria-label','Cặp '+(Math.floor(index/2)+1)+', chữ số '+(index%2+1)+': '+code[index]);
+   });
+  }
+  setCode(lotteryDraft);
+  const buy=button('Mua vé',null,'play-primary');buy.type='submit';
+  const random=button('Chọn số ngẫu nhiên',()=>{
+   const sold=world.lottery.usedNumbers;
+   const total=1_000_000;
+   if(sold.size>=total){lotteryStatus('Kỳ này đã bán hết vé.',true);return;}
+   let number=Math.floor(Math.random()*total);
+   for(let attempt=0;attempt<32&&sold.has(number);attempt++)number=Math.floor(Math.random()*total);
+   while(sold.has(number))number=(number+1)%total;
+   setCode(world.lotteryFormat(number));
+   status('');
+  });
+  form.onsubmit=event=>{
+   event.preventDefault();
+   transact('lottery',lotteryDraft);
   };
-  const prizes=el('div'), ticketsLive=live, results=el('div');
+  form.append(picks,group(buy,random));
+  const drawFooter=el('div',null,'lottery-draw-footer');
+  const nextDraw=el('p',null,'lottery-next-draw');
+  const countdown=el('div',null,'lottery-countdown');
+  const remainingTime=el('strong');
+  remainingTime.setAttribute('role','timer');
+  remainingTime.setAttribute('aria-label','Thời gian thực còn lại đến kỳ quay');
+  countdown.append(el('span','Mở kỳ mới sau'),remainingTime);
+  drawFooter.append(nextDraw,countdown);
+  ticket.append(ticketHeading,form,drawFooter,picker);
+  const result=el('section',null,'lottery-result');
+  const resultSummary=el('div',null,'lottery-result-summary');
+  const treasury=el('details',null,'lottery-treasury');
+  const treasuryValues=el('dl',null,'lottery-treasury-values');
+  treasury.append(el('summary','Quỹ xổ số'),treasuryValues);
+  result.append(resultSummary,treasury);top.append(ticket,result);
+  const history=el('section',null,'lottery-history');
+  const historyHeading=el('div',null,'lottery-history-heading');
+  const tabs=el('nav',null,'play-segments lottery-tabs');
+  tabs.setAttribute('aria-label','Lịch sử vé số');
+  let pageIndex=0, lastDraw=null, purchaseCount=-1;
+  const drawsTab=button('Lịch sử quay thưởng',()=>setHistory('draws'));
+  const purchasesTab=button('Vé đã mua',()=>setHistory('purchases'));
+  tabs.append(drawsTab,purchasesTab);
+  historyHeading.append(el('h3','Lịch sử vé số'),tabs);
+  const historyContent=el('div',null,'lottery-history-content');
+  history.append(historyHeading,historyContent);
+  page.append(top,history);body.append(page);
+  const prizeNames={3:'Giải nhất',2:'Giải nhì',1:'Giải ba'};
+  function setHistory(mode){
+   lotteryHistoryTab=mode;pageIndex=0;refreshHistory(world.lotteryAudit());
+  }
+  function refreshHistory(audit){
+   const isDraw=lotteryHistoryTab==='draws';
+   drawsTab.setAttribute('aria-pressed',String(isDraw));
+   purchasesTab.setAttribute('aria-pressed',String(!isDraw));
+   const entries=isDraw?audit.draws:audit.userPurchases;
+   if(!entries.length){
+    historyContent.replaceChildren(el('p',isDraw?'Chưa có kỳ quay thưởng.':'Bạn chưa mua vé số.','lottery-empty'));
+    return;
+   }
+   const pageSize=10,totalPages=Math.ceil(entries.length/pageSize);
+   const start=pageIndex*pageSize;
+   const visible=isDraw?entries.slice(start,start+pageSize):
+    entries.slice(Math.max(0,entries.length-start-pageSize),entries.length-start).reverse();
+   const columns=isDraw?['Kỳ quay','Bộ số','Số vé bán','Vé giải nhất','Vé giải nhì','Vé giải ba','Tổng trả thưởng']:
+    ['Ngày mua','Bộ số','Kỳ quay','Giá vé','Kết quả','Tiền thưởng'];
+   const rows=isDraw?visible.map(draw=>[
+    'Ngày '+num(draw.day+1),el('strong',world.lotteryDisplay(draw.number),'lottery-code'),draw.tickets,
+    draw.counts[3],draw.counts[2],draw.counts[1],money(draw.totalPaid)
+   ]):visible.map(purchase=>[
+    'Ngày '+num(purchase.purchaseDay+1),el('strong',world.lotteryDisplay(purchase.number),'lottery-code'),
+    'Ngày '+num(purchase.drawDay+1),money(purchase.price),
+    purchase.matches===null?'Chờ quay':prizeNames[purchase.matches]||'Không trúng',
+    purchase.matches===null?'—':money(purchase.payout)
+   ]);
+   const tableWrap=el('div',null,'lottery-table-wrap');
+   const report=table(columns,rows);
+   report.dataset.history=lotteryHistoryTab;
+   report.setAttribute('aria-label',isDraw?'Kết quả quay thưởng':'Danh sách vé đã mua');
+   for(const cell of report.tHead.rows[0].cells)cell.scope='col';
+   tableWrap.append(report);
+   const previous=button('Trang trước',()=>{pageIndex--;refreshHistory(world.lotteryAudit());});
+   const next=button('Trang sau',()=>{pageIndex++;refreshHistory(world.lotteryAudit());});
+   previous.disabled=pageIndex===0;next.disabled=pageIndex+1===totalPages;
+   const caption=isDraw?'Tối đa 100 kỳ gần nhất':'Tổng '+num(entries.length)+' vé đã mua';
+   const controls=group(el('small',caption),group(previous,el('span',num(pageIndex+1)+' / '+num(totalPages)),next));
+   controls.classList.add('lottery-pagination');
+   historyContent.replaceChildren(tableWrap,controls);
+  }
   let previousTick=-1;
-  live=()=>{if(previousTick===run.ticks)return;previousTick=run.ticks;ticketsLive();const a=world.lotteryAudit();prizes.replaceChildren(table(['Quỹ giải 1','Quỹ giải 2','Quỹ giải 3'],[[1,2,3].map(t=>money(a.pools[t]))]),el('p','Vé đã bán hôm nay · '+a.ticketsToday+'   /   Tổng đã trả thưởng · '+money(a.paidTotal)));
-   results.replaceChildren(a.draws.length?table(['Ngày','Bộ số','Số vé','Doanh thu','Đã trả thưởng'],a.draws.slice(0,15).map(draw=>[
-    draw.day+1,world.lotteryFormat(draw.number),draw.tickets,money(draw.revenue),money(draw.totalPaid)])):el('p','Chưa có kỳ quay nào.'),
-    table(['Quỹ xổ số','Giá trị'],[['Thu tích lũy',money(a.revenueTotal)],['Đã chuyển ngân khố',money(a.remittedToGovernmentBD)],['Tồn quỹ',money(a.treasuryCash)]]));
+  live=()=>{
+   const drawTick=world.lottery.drawDay*config.phasesPerGameDay;
+   const remaining=Math.ceil(((drawTick-save.clockBase)*phaseMilliseconds-elapsed())/1000);
+   const duration=[Math.floor(remaining/3600),Math.floor(remaining/60)%60,remaining%60]
+    .map(part=>String(part).padStart(2,'0')).join(':');
+   const clockLabel=remaining>0?duration:'Đang chờ kỳ quay';
+   if(remainingTime.textContent!==clockLabel)remainingTime.textContent=clockLabel;
+   if(previousTick===run.ticks)return;
+   previousTick=run.ticks;
+   const audit=world.lotteryAudit();
+   nextDraw.textContent='Kỳ quay ngày '+num(audit.drawDay+1)+' lúc 00:00 · '+num(audit.userTickets.length)+' vé của bạn';
+   const overview=el('div',null,'lottery-result-main');
+   const resultTitle=el('div');
+   resultTitle.append(el('h3','Kết quả gần nhất'));
+   if(audit.lastDraw)resultTitle.append(el('small','Ngày '+num(audit.lastDraw.day+1)));
+   const winning=el('div',null,'lottery-winning');
+   if(audit.lastDraw){
+    for(const pair of world.lotteryDisplay(audit.lastDraw.number).split(' · '))winning.append(el('strong',pair));
+   }else winning.append(el('p','Chưa có kết quả'));
+   overview.append(resultTitle,winning);
+   const pools=el('div',null,'lottery-pools');
+   for(const tier of [3,2,1]){
+    const cell=el('div');
+    cell.append(el('span','Quỹ '+prizeNames[tier].toLowerCase()),el('strong',money(audit.pools[tier])));
+    pools.append(cell);
+   }
+   resultSummary.replaceChildren(overview,el('p',num(audit.ticketsToday)+' vé đã bán kỳ này'),pools);
+   treasuryValues.replaceChildren();
+   for(const [label,value] of [
+    ['Thu tích lũy',audit.revenueTotal],['Tổng đã trả thưởng',audit.paidTotal],
+    ['Đã chuyển ngân khố',audit.remittedToGovernmentBD],['Tồn quỹ',audit.treasuryCash]
+   ])treasuryValues.append(el('dt',label),el('dd',money(value)));
+   if(lastDraw!==audit.lastDraw||purchaseCount!==audit.userPurchases.length){
+    lastDraw=audit.lastDraw;purchaseCount=audit.userPurchases.length;
+    refreshHistory(audit);
+   }
   };
-  body.append(illustratedBox('Vé số Nhà nước','ticket',money(window.ECON_CONFIG.lotteryTicketPriceBD) + '/vé', prizes,info,
-   group(field('Sáu chữ số',code),button('Mua vé',()=>{ if (/^\d{6}$/.test(code.value)) transact('lottery',code.value); else status('Nhập đủ sáu chữ số.'); })),
-   actionButton('Mua 1 vé ngẫu nhiên','randomTicket',1)));
-  reportDetails('Kết quả các kỳ quay và quỹ xổ số',results);
  }
 
  if (!save?.profile) {show('profile');return;}
  tab = 'profile'; close.hidden = back.hidden = true; dialog.showModal(); status('Đang mở bản lưu…');
  (async () => {
-  run = createPlayEconomy(save.profile,layout);
+  run = createPlayEconomy(save.profile,layout,{
+   bankLoanTermGameDays:save.initialLoanTerm??legacyLoanTerm,
+   legacyLandScarcity:save.revisedLandScarcity!==true
+  });
   const advance = async end => {
    while (run.ticks < end) {
     playAdvance(run,Math.min(8,end-run.ticks));
@@ -1588,12 +2020,24 @@ function openEconomyGameplay(character) {
   };
   for (const [tick, action, ...args] of save.commands) {
    if (run.ticks < tick) await advance(tick);
-   playCommand(run, action, ...args);
+   // Older saves may contain a settlement covering multiple contract IDs.
+   if(action==='settleContracts')run.world.bankSettleContracts(run.player,...args);
+   else if(action==='bankLoanTerm')run.world.bankUpdateLoanTerm(args[0]);
+   else if(action==='reviseLandScarcity')run.world.landGrid.legacyScarcity=false;
+   else playCommand(run, action, ...args);
   }
   await advance(save.ticks);
+  if(run.world.bankLoanTermGameDays!==loanTerm){
+   run.world.bankUpdateLoanTerm(loanTerm);
+   save.commands.push([run.ticks,'bankLoanTerm',loanTerm]);
+  }
+  if(run.world.landGrid.legacyScarcity){
+   run.world.landGrid.legacyScarcity=false;
+   save.commands.push([run.ticks,'reviseLandScarcity']);
+  }
   if(save.profile)persist();
   startClock();
-  if (run.funding) {tab = 'launcher'; render(); dialog.close();}
+  if (run.funding) {tab = 'home'; render(); dialog.close();}
   else {show('profile');if(previousProfile)status('Kịch bản Simulator mới · Hồ sơ nhân vật đã được giữ lại.');}
  })().catch(error => { console.error(error); status('Không thể khôi phục hồ sơ trên thiết bị này.'); });
 }
