@@ -89,6 +89,7 @@ function assetSettingsRenderLevelPills(){
  row.hidden=false;
  for(let level=1;level<=5;level++){
   const frame=assetSettingsFrameForLevel(st.sourceRecord,level),b=document.createElement('button');
+  if(!frame&&st.sourceRecord.frames?.some(f=>f.folderLevel))continue;
   b.type='button';b.className=(st.level===level?'active ':'')+(frame?'':'no-frame');
   b.textContent='Level '+level;
   const pct=document.createElement('small');
@@ -129,7 +130,7 @@ function openAssetSettings(category,record,preferredLevel=null){
   const legacy=118*(simConfig.carScale/100)*(Number.isFinite(older)?older/100:1);
   $('assetCarSizeInput').value=Math.round(saved>=18&&saved<=160?saved:legacy);
  }
- st.level=Number(preferredLevel)||(Array.isArray(st.sourceRecord.frames)?st.sourceRecord.frames.find(f=>f.level)?.level:1)||1;
+ st.level=Number(preferredLevel)||(category==='Deco'?Number(record.level):0)||(Array.isArray(st.sourceRecord.frames)?st.sourceRecord.frames.find(f=>f.level)?.level:1)||1;
  $('assetOpenDecoLights').hidden=category!=='Deco';
  $('assetOpenDecoMesh').hidden=category!=='Deco';
  $('assetSettingsTitle').textContent=category+' / '+st.sourceRecord.id;
@@ -137,13 +138,14 @@ function openAssetSettings(category,record,preferredLevel=null){
  $('assetSortReset').disabled=!st.sortEnabled;
  $('assetSortApply').disabled=!st.sortEnabled;
  const t=assetSettingsFrameType(category);
- $('assetSettingsFrames').hidden=!t;
- if(t){
+ const editableFrames=t&&!(t==='deco'&&st.sourceRecord.frames?.some(f=>f.folderLevel));
+ $('assetSettingsFrames').hidden=!editableFrames;
+ if(editableFrames){
   $('assetFrameHeading').textContent= t==='deco'?'🌳 Gán sprite cho 5 level':t==='pedestrian'?'🚶 Phân nhóm frame animation':'🚗 Thứ tự frame · down / right / top';
   $('assetFrameHint').textContent=t==='deco'?'Kéo ảnh để đổi thứ tự và gán Level cho từng sprite; không cần đổi tên PNG.':'Kéo ảnh thả trực tiếp vào ba ô DOWN / RIGHT / TOP. Với cư dân, kéo để đổi thứ tự chạy animation.';
   wm29FrameEditor(t,st.sourceRecord,true);
   if(typeof wm35StartFramePreview==='function')wm35StartFramePreview(t);
- }
+ }else WM29.frameTarget=null;
  assetSettingsRenderVariants();
  if(isCar&&typeof wm35RefreshCarCompare==='function')wm35RefreshCarCompare();
  if(isCar&&typeof assetWheelLoad==='function')assetWheelLoad();

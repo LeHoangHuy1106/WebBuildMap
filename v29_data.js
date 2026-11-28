@@ -88,8 +88,10 @@ function wm29ShowLevel(lev,skipSnap=false){
 }
 function wm29SyncTrafficLights(lev){
  const entries=ASSET_MANIFEST.trafficLevels?.[String(lev)]||[];
- if(!entries.length)return;
- for(const color of ['red','yellow','green']){const r=entries.find(x=>x.id.toLowerCase().endsWith('_'+color));if(r)LIGHT_SOURCES[color]=r.path;}
+ for(const color of ['red','yellow','green']){
+  const path=entries.find(row=>row.id.toLowerCase()==='traffic_light_'+color)?.path||ASSET_MANIFEST.trafficLights?.[color];
+  if(path)LIGHT_SOURCES[color]=path;else delete LIGHT_SOURCES[color];
+ }
  initTrafficLights();
 }
 function wm29LocalSave(){
@@ -182,6 +184,10 @@ function wm29CanonicalAsset(){
  obj.format='tnvq-asset-setup';obj.schemaVersion=5;
  obj.assets??={};
  for(const [id,record] of Object.entries(wm29AssetRecord())){
+  if(record.kind==='Deco'&&obj.assets[id]?.frames?.length){
+   const paths=new Set(record.frames.map(frame=>frame.path));
+   record.frames.push(...obj.assets[id].frames.filter(frame=>!paths.has(frame.path)));
+  }
   obj.assets[id]={...obj.assets[id],...record};
  }
  obj.assetSortY=wm29Clone(ASSET_MANIFEST.assetSortY||{});
@@ -288,7 +294,7 @@ function wm29ApplyAssetFile(value){
   const positions=new Map((order||[]).map((path,index)=>[path,index]));
   for(const frame of asset.frames||[]){
    const path=frame.sourcePath||frame.path;
-   if(saved&&Object.hasOwn(saved,path))frame.level=saved[path]||null;
+   if(!frame.folderLevel&&saved&&Object.hasOwn(saved,path))frame.level=saved[path]||null;
   }
   if(positions.size&&asset.frames?.length){
    asset.frames.sort((a,b)=>(positions.get(a.sourcePath||a.path)??Infinity)-(positions.get(b.sourcePath||b.path)??Infinity));
@@ -601,7 +607,7 @@ function wm29PreviewAnimation(){
 // v33: Exactly ONE Settings button per Asset. Frame mapping is integrated into Asset Settings.
 function wm29RefreshAssetHooks(){}
 function wm29ScannerSupport(){
- // Override browser folder import to support the new Deco/Group/Asset/*.png structure,
+ // Override browser folder import to support the Deco/Level_N/*.png structure,
  // arbitrary Bike PNG names, and arbitrary Pedestrian animation frame counts.
  manifestFromBrowserFolder=function(files){
   const existing={version:29,root:'Asset/Sprites',vehicles:{bikes:[],cars:[]},pedestrians:[],invalidPedestrians:[],invalidBikes:[],roads:{},deco:{},decoGroups:{},assetSortY:wm29Clone(ASSET_MANIFEST.assetSortY||{}),decoLights:wm29Clone(ASSET_MANIFEST.decoLights||{}),decoMesh:wm29Clone(ASSET_MANIFEST.decoMesh||{}),constructions:{},trafficLights:{},trafficLevels:{},constructionAssets:{houses:[],interiors:[],doors:[]},houseConfigs:Object.fromEntries(houseRects)};
@@ -611,12 +617,40 @@ function wm29ScannerSupport(){
   function resolve(file){const path=(file.webkitRelativePath||file.name).replaceAll('\\','/');const p=path.indexOf('Sprites/');return p>=0?path.slice(p+8):path}
   const pathId=(type,p)=>type+'_'+p.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(-80);
   const entries=[...files].map(file=>({file,path:resolve(file)})).filter(x=>x.path.toLowerCase().endsWith('.png')).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}));
+  const physicalDeco=/^Deco\/(Level_([1-5]))\/([^/]+)\.png$/i;
+  const legacyDeco=new Map(),decoNameCounts=new Map(),levelDeco=new Map();
+  for(const [assetId,record] of Object.entries(WM29.asset.assets||{})){
+   if(record.kind!=='Deco')continue;
+   for(const frame of record.frames||[]){
+    const path=frame.path.replace(/^Asset\/Sprites\//,'');
+    if(!path.startsWith('Deco/')||physicalDeco.test(path))continue;
+    const name=path.split('/').pop().replace(/%25|%23|%3f/gi,code=>decodeURIComponent(code)).toLowerCase();
+    if(!legacyDeco.has(name))legacyDeco.set(name,[]);
+    legacyDeco.get(name).push({assetId,record,frame});
+   }
+  }
+  for(const {path} of entries)if(physicalDeco.test(path)){
+   const name=path.split('/').pop().toLowerCase();decoNameCounts.set(name,(decoNameCounts.get(name)||0)+1);
+  }
   const flatCounts={};for(const {path} of entries){const p=path.split('/');if(p[0]==='Deco'&&p.length===3)flatCounts[p[1]]=(flatCounts[p[1]]||0)+1;}
   for(const {file,path} of entries){const src=URL.createObjectURL(file);urls.push(src);
    const parts=path.split('/');
    if(parts[0]==='Vehicles'&&parts[1]==='Bikes'&&parts.length===4){(bikes[parts[2]]??=[]).push({path,src});continue}
    if(parts[0]==='Vehicles'&&parts[1]==='Cars'&&parts.length===4){(cars[parts[2]]??=[]).push({path,src});continue}
    if(parts[0]==='Pedestrians'&&parts.length===3){(people[parts[1]]??=[]).push({path,src});continue}
+   const deco=path.match(physicalDeco);
+   if(deco){
+    const level=Number(deco[2]),name=parts[2].toLowerCase(),candidates=legacyDeco.get(name)||[];
+    const matching=candidates.filter(({record,frame})=>Number(WM29.asset.decoFrames?.[record.group+'/'+record.name]?.[frame.path]??frame.level)===level);
+    const matches=matching.length?matching:decoNameCounts.get(name)===1?candidates:[];
+    const legacy=matches.length===1?matches[0]:null;
+    const group=legacy?.record.group||'Level_'+level,id=legacy?.record.name||deco[3],assetId=legacy?.assetId||'deco_'+group+'/'+id;
+    const sourcePath=legacy?.frame.path||'Asset/Sprites/'+path.replaceAll('%','%25').replaceAll('#','%23').replaceAll('?','%3F');
+    const frame={id:legacy?.frame.id||assetId,path:src,sourcePath,level,folderLevel:level,order:legacy?.frame.order??0};
+    if(!levelDeco.has(assetId))levelDeco.set(assetId,{group,id,assetId,frames:[]});
+    levelDeco.get(assetId).frames.push(frame);existing.deco[level].push(frame);
+    continue;
+   }
    if(parts[0]==='Deco'&&parts.length>=3&&!/^Level_[1-5]$/i.test(parts[1])){
     const flat=parts.length===3&&flatCounts[parts[1]]===5,group=flat?'_flat':parts[1],assetId=flat?parts[1]:parts.length>=4?parts[2]:parts[2].replace(/\.png$/i,'');
     (decoAssets[group+'/'+assetId]??=[]).push({path,src});continue;
@@ -666,6 +700,13 @@ function wm29ScannerSupport(){
    const [group,id]=k.split('/'),saved=WM29.asset.decoFrames?.[k]||{};
    const frames=list.map((x,i)=>({path:x.src,sourcePath:x.path,level:saved[x.path]??(i<5?i+1:null),order:i,id:pathId('frame',x.path)}));
    (existing.decoGroups[group]??=[]).push({id,group,assetId:(ASSET_MANIFEST.decoGroups?.[group]||[]).find(a=>a.id===id)?.assetId||pathId('deco',k),path:frames[0].path,sourcePath:frames[0].sourcePath,frames});
+  }
+  for(const row of levelDeco.values()){
+   row.frames.sort((a,b)=>a.order-b.order);
+   row.path=row.frames[0].path;row.sourcePath=row.frames[0].sourcePath;
+   const rows=existing.decoGroups[row.group]??=[];
+   const at=rows.findIndex(a=>a.id===row.id);
+   if(at>=0)rows[at]=row;else rows.push(row);
   }
   return{manifest:existing,urls};
  };
@@ -719,7 +760,7 @@ function wm29Install(){
   const items=Object.entries(groups).filter(([group])=>chosen==='all'||chosen===group)
    .flatMap(([group,list])=>list.map(x=>({...x,group})).filter(x=>levFilter==='all'||(x.frames||[]).some(f=>String(f.level)===levFilter)));
   $('assetCount').textContent=Object.keys(groups).length+' nhóm · '+items.length+' asset · '+items.reduce((n,a)=>n+(a.frames?.length||1),0)+' frame';
-  if(!items.length){target.textContent='Chưa có Deco. Đặt PNG vào Sprites/Deco/<Group>/<Asset>/ và tải lại trang.';return}
+  if(!items.length){target.textContent='Chưa có Deco. Đặt PNG vào Sprites/Deco/Level_1 đến Level_5 rồi tải lại trang.';return}
   for(const row of items){
    const card=spriteCard({...row,level:0},'Deco');const label=card.querySelector('.asset-badge');if(label)label.textContent=row.group+' · '+(row.frames?.length||1)+' frame';
 
@@ -764,10 +805,10 @@ async function wm35RefreshAssetsFromDisk(silent=false){
   for(const [code,name,group] of META)META_MAP[code]={name,group};
   for(const tile of map.values())tile.artCode=wm29FramePath(tile,WM29.activeLevel);
   applyBikeSources();applyCarSources();applyPedestrianSources();
-  for(const k of Object.keys(LIGHT_SOURCES))delete LIGHT_SOURCES[k];Object.assign(LIGHT_SOURCES,ASSET_MANIFEST.trafficLights||{});
+  wm29SyncTrafficLights(activeMapLevel());
   if(typeof loadConstructionRegistry==='function')loadConstructionRegistry(ASSET_MANIFEST);
   if(typeof refreshDecoManifest==='function')refreshDecoManifest();
-  loadTileImages();initBikes();initTrafficLights();initPedestrianSprites();
+  loadTileImages();initBikes();initPedestrianSprites();
   const keepChoices=(sources,known,enabled)=>Object.keys(sources).filter(id=>!known.includes(id)||enabled.has(id));
   restoreEnabledBikes(keepChoices(BIKE_SOURCES,knownBikes,bikeChoices));
   restoreEnabledCars(keepChoices(CAR_SOURCES,knownCars,carChoices));

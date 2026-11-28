@@ -28,7 +28,7 @@ function lightsForDeco(item){return decoLightConfigs[decoLightKey(item.group,ite
 function drawDecoNightLights(){
  if(!simMode||!dayNight.enabled)return;
  const dark=1-daylightFactor();if(dark<=.02)return;
- for(const group of decoObjects.values())for(const obj of group){
+ for(const group of visibleDecoGroups())for(const obj of group){
   const lights=lightsForDeco(obj);if(!lights.length)continue;
   const image=decoImage(obj);if(!image?.naturalWidth)continue;
   const wx=(obj.tileX+.5)*TS+obj.x,wy=(obj.tileY+.5)*TS+obj.y;

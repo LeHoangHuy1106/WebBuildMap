@@ -5,6 +5,7 @@ Run: python scan_assets.py && python build_standalone.py
 from __future__ import annotations
 import base64
 import json
+import re
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -54,13 +55,13 @@ def build() -> None:
     for group in ('roads','deco','constructions'):
         for entries in manifest[group].values():
             for asset in entries:
-                asset['sourcePath']=asset['path'];asset['path']=inline(asset['path'])
+                asset.setdefault('sourcePath',asset['path']);asset['path']=inline(asset['path'])
     for group in manifest.get('decoGroups',{}).values():
         for asset in group:
             asset['sourcePath']=asset['path']
             asset['path']=inline(asset['path'])
             for frame in asset.get('frames',[]):
-                frame['sourcePath']=frame['path']
+                frame.setdefault('sourcePath',frame['path'])
                 frame['path']=inline(frame['path'])
     for group in ('houses','interiors','doors'):
         for asset in manifest.get('constructionAssets',{}).get(group,[]):
@@ -76,15 +77,13 @@ def build() -> None:
     assert marker in source, 'Missing manifest script tag'
     source=source.replace(marker, '<script>window.__ASSET_MANIFEST__='+json.dumps(manifest,ensure_ascii=False,separators=(',',':'))+';</script>',1)
     construction=(ROOT/'construction_extension.js').read_text(encoding='utf-8')
-    source=source.replace('<script src="construction_extension.js?ground=7"></script>', '<script>'+construction+'</script>',1)
-    source=source.replace('<script src="deco_editor.js?v=58"></script>', '<script>'+(ROOT/'deco_editor.js').read_text(encoding='utf-8')+'</script>',1)
-    source=source.replace('<script src="asset_settings.js"></script>', '<script>'+(ROOT/'asset_settings.js').read_text(encoding='utf-8')+'</script>',1)
-    source=source.replace('<script src="deco_lights.js"></script>', '<script>'+(ROOT/'deco_lights.js').read_text(encoding='utf-8')+'</script>',1)
+    source=source.replace('<script src="construction_extension.js?ground=8"></script>', '<script>'+construction+'</script>',1)
+    for script in ('deco_editor.js','asset_settings.js','v29_data.js','wm45_library.js','deco_lights.js','contact_zones.js','deco_scatter.js'):
+        contents=(ROOT/script).read_text(encoding='utf-8')
+        source=re.sub(r'<script src="'+re.escape(script)+r'(?:\?[^\"]*)?"></script>',lambda _: '<script>'+contents+'</script>',source,count=1)
     source=source.replace('<script src="deco_mesh.js"></script>', '<script>'+(ROOT/'deco_mesh.js').read_text(encoding='utf-8')+'</script>',1)
-    source=source.replace('<script src="v29_data.js?play=3"></script>','<script>'+(ROOT/'v29_data.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm38_ground.js"></script>', '<script>'+(ROOT/'wm38_ground.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="wm30_menu.js"></script>','<script>'+(ROOT/'wm30_menu.js').read_text(encoding='utf-8')+'</script>',1)
-    source=source.replace('<script src="wm45_library.js"></script>','<script>'+(ROOT/'wm45_library.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="main_character_settings.js?v=64"></script>','<script>'+(ROOT/'main_character_settings.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="game_sim.js?v=65"></script>','<script>'+(ROOT/'game_sim.js').read_text(encoding='utf-8')+'</script>',1)
     source=source.replace('<script src="supplemental_tiles.js?ground=8"></script>', '<script>'+(ROOT/'supplemental_tiles.js').read_text(encoding='utf-8')+'</script>',1)

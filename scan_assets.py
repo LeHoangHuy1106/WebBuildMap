@@ -3,7 +3,7 @@
 Usage: python scan_assets.py
 Bikes: exactly 3 PNG of any filename in each vehicle folder; manual down/right/top mapping.
 Pedestrians: arbitrary number of PNG frames per direction, manual grouping supported.
-Deco: Group/Asset/*.png, independent per-frame level assignment in Data/Asset_setup.json.
+Deco: Level_1 through Level_5, with legacy sprite identities from Data/Asset_setup.json.
 Right is the base horizontal facing; runtime flips it for left.
 """
 from __future__ import annotations
@@ -12,6 +12,8 @@ import math
 import re
 import hashlib
 from pathlib import Path
+from collections import Counter
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent
 ASSET = ROOT / 'Asset' / 'Sprites'
@@ -263,13 +265,55 @@ def scan() -> dict:
         except (OSError, ValueError, TypeError) as exc:
             print(f'WARNING: Invalid deco_mesh.json: {exc}')
 
-    # v45: flat Deco/<asset>/5 PNG alongside legacy Deco/<group>/<asset>.
-    # The physical group is a stable identity namespace, NOT the UI folder.
     deco_root = ASSET / 'Deco'
     assignments = ASSET_SETUP.get('decoFrames', {})
+    legacy_by_name = {}
+    for asset_id, record in ASSET_SETUP.get('assets', {}).items():
+        if record.get('kind') != 'Deco':
+            continue
+        for frame in record.get('frames', []):
+            old_path = frame['path']
+            if not old_path.startswith('Asset/Sprites/Deco/') or re.match(r'Asset/Sprites/Deco/Level_[1-5]/', old_path, re.I):
+                continue
+            name = unquote(Path(old_path).name).casefold()
+            legacy_by_name.setdefault(name, []).append((asset_id, record, frame))
+
+    level_files = []
+    for level in range(1, 6):
+        folder = deco_root / f'Level_{level}'
+        if folder.is_dir():
+            level_files.extend((level, img) for img in sorted(folder.iterdir(), key=natural_key)
+                               if img.is_file() and img.suffix.lower() == '.png')
+    name_counts = Counter(img.name.casefold() for _, img in level_files)
+    level_assets = {}
+    for level, img in level_files:
+        path = rel(img)
+        name = img.name.casefold()
+        candidates = legacy_by_name.get(name, [])
+        matching = [(aid, r, f) for aid, r, f in candidates
+                    if assignments.get(r['group'] + '/' + r['name'], {}).get(f['path'], f.get('level')) == level]
+        matches = matching or (candidates if name_counts[name] == 1 else [])
+        if len(matches) == 1:
+            asset_id, record, frame = matches[0]
+            frame = {**frame, 'path': path, 'sourcePath': frame['path'], 'level': level, 'folderLevel': level}
+            row = level_assets.setdefault(asset_id, {'id': record['name'], 'group': record['group'], 'assetId': asset_id, 'frames': []})
+        else:
+            group = f'Level_{level}'
+            asset_id = 'deco_' + group + '/' + img.stem
+            row = level_assets.setdefault(asset_id, {'id': img.stem, 'group': group, 'assetId': asset_id, 'frames': []})
+            frame = {'id': asset_id, 'path': path, 'level': level, 'folderLevel': level, 'order': 0}
+        row['frames'].append(frame)
+        manifest['deco'][str(level)].append(frame)
+    for row in level_assets.values():
+        row['frames'].sort(key=lambda frame: frame.get('order', 0))
+        row['path'] = row['frames'][0]['path']
+        manifest['decoGroups'].setdefault(row['group'], []).append(row)
+
+    # An older checkout can still open sprites in the former layout.
     def add_deco(group, aid, files):
         if not files: return
         asset_key=group+'/'+aid
+        if stable_id('deco',asset_key) in level_assets: return
         chosen=assignments.get(asset_key,{})
         frames=[]
         for i,img in enumerate(files):

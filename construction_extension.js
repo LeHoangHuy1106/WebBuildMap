@@ -22,6 +22,7 @@ function preloadConstructionImages(){
   const image=new Image();image.onload=()=>{
    if(group==='houses'&&typeof wm51ResetCache==='function')wm51ResetCache();
    requestDraw();if(!$('buildingModal').hidden)drawBuildingPreview();if(!$('maskModal').hidden)renderMaskCanvas();
+   if(typeof refreshOpenDecoPreview==='function')refreshOpenDecoPreview();
   };
   image.onerror=()=>console.warn('Construction PNG not found',item.id,item.path);
   image.src=item.path;constructionImages.set(item.path,image);

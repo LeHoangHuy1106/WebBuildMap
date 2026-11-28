@@ -146,9 +146,14 @@
 .deco-panel button:hover,.deco-actions button:hover{background:#e8f0f6}
 .deco-sprites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .deco-sprite{display:grid;justify-items:center;gap:3px;padding:5px!important;min-width:0}.deco-sprite img{width:80px;height:70px;object-fit:contain}.deco-sprite small{font-size:10px;overflow-wrap:anywhere}
-.deco-stage{min-width:0;display:flex;align-items:center;justify-content:center;background:#e9decf;border:1px solid #d5c5ad;border-radius:10px;overflow:hidden}
+.deco-stage{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;background:#e9decf;border:1px solid #d5c5ad;border-radius:10px;overflow:hidden}
 .deco-stage canvas{width:min(100%,560px);height:auto;touch-action:none;cursor:grab}
 .deco-stage canvas.dragging{cursor:grabbing}
+.deco-zoom{position:absolute;top:10px;right:10px;display:flex;gap:2px;padding:3px;border-radius:8px;background:#162942}
+.deco-zoom button{min-width:32px;height:30px;border:0;border-radius:5px;background:#28405d;color:#fff;font-size:12px;font-weight:750;cursor:pointer}
+.deco-zoom button:disabled{opacity:.45;cursor:default}
+.deco-zoom #decoZoomReset{min-width:52px}
+.deco-empty{grid-column:1/-1;color:#697782;font-size:12px}
 .deco-fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.deco-fieldgrid input{font-variant-numeric:tabular-nums}
 .deco-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;border-top:1px solid #d8d4c9;padding:11px 14px;background:#fff}
 .deco-actions .primary,.tile-action-buttons .primary{background:#eabd86;border-color:#e0a766;color:#392d20}
@@ -682,7 +687,7 @@ body.wm35-server .wm35-manual-folder{display:none}
 </div>
 
 <div id="tileActionModal" class="deco-modal" hidden><div class="deco-dialog" style="width:min(430px,94vw)"><div class="deco-head"><div><b>Chọn thao tác cho ô</b><small id="tileActionLocation" style="display:block;color:#c5d5e8"></small></div><button id="closeTileActions">✕</button></div><div class="tile-action-buttons"><button class="primary" id="tileActionDeco">🌳 Trang trí</button><button id="tileActionBuilding">🏠 Thiết lập công trình</button></div></div></div>
-<div id="decoModal" class="deco-modal" hidden><div class="deco-dialog"><div class="deco-head"><div><b>🌳 Trang trí theo ô</b><small id="decoLocation" style="display:block;color:#b9c9d8;font-weight:400">Tile</small></div><button id="decoClose">✕</button></div><div class="deco-body"><div class="deco-panel"><label>Nhóm asset (theo tên folder)<select id="decoGroup"></select></label><label>Hiện Level<select id="wm29DecoFilter"><option value="all" selected>All</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select></label><div id="decoSpriteList" class="deco-sprites"></div><p class="deco-hint">Nhóm → Asset → 5 frame. Level của mỗi frame gán tại Asset Settings; bộ lọc không giới hạn level của map.</p></div><div class="deco-stage"><canvas id="decoCanvas" width="560" height="560"></canvas></div><div class="deco-panel"><b>Đối tượng đang chọn</b><label>Danh sách Deco trong ô<select id="decoObjectList" size="5"></select></label><div class="deco-fieldgrid"><label>X so với tâm ô<input id="decoX" type="number" step="1"/></label><label>Y so với tâm ô<input id="decoY" type="number" step="1"/></label><label>Rộng (px)<input id="decoWidth" type="number" min="2" step="1"/></label><label>Cao (px)<input id="decoHeight" type="number" min="2" step="1"/></label></div><label>Góc xoay<select id="decoRotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label><button id="decoRemove">🗑 Xóa object</button><button id="decoDuplicate">⧉ Nhân đôi object</button><p class="deco-hint">Kéo hình để đặt vị trí, kéo góc phải dưới để đổi kích thước. Nhập chiều rộng hoặc cao sẽ tự khóa tỷ lệ gốc. 6 đường căn: tâm X, tâm Y và 4 cạnh của ô.</p></div></div><div class="deco-actions"><button class="primary" id="decoSave">✓ Lưu trang trí ô</button><button id="decoCancel">Hủy</button><button id="decoCopy">⧉ Copy trang trí</button><button id="decoPaste">📋 Paste trang trí</button><span style="flex:1"></span><button id="decoExport" hidden>⇩ Xuất decorations.json</button><label class="deco-import" hidden>⇧ Nhập decorations.json<input id="decoImport" type="file" accept=".json,application/json" hidden/></label></div></div></div>
+<div id="decoModal" class="deco-modal" hidden><div class="deco-dialog"><div class="deco-head"><div><b>🌳 Trang trí theo ô</b><small id="decoLocation" style="display:block;color:#b9c9d8;font-weight:400">Tile</small></div><button id="decoClose">✕</button></div><div class="deco-body"><div class="deco-panel"><label>Nhóm Deco<select id="decoGroup"></select></label><label>Level sprite<select id="wm29DecoFilter"><option value="all" selected>Tất cả level</option><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select></label><div id="decoSpriteList" class="deco-sprites"></div></div><div class="deco-stage"><canvas id="decoCanvas" width="560" height="560"></canvas><div class="deco-zoom" role="group" aria-label="Zoom ô trang trí"><button type="button" id="decoZoomOut" aria-label="Thu nhỏ">−</button><button type="button" id="decoZoomReset" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn">100%</button><button type="button" id="decoZoomIn" aria-label="Phóng to">+</button></div></div><div class="deco-panel"><b>Đối tượng đang chọn</b><label>Danh sách Deco trong ô<select id="decoObjectList" size="5"></select></label><div class="deco-fieldgrid"><label>X so với tâm ô<input id="decoX" type="number" step="1"/></label><label>Y so với tâm ô<input id="decoY" type="number" step="1"/></label><label>Rộng (px)<input id="decoWidth" type="number" min="2" step="1"/></label><label>Cao (px)<input id="decoHeight" type="number" min="2" step="1"/></label></div><label>Góc xoay<select id="decoRotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label><button id="decoRemove">🗑 Xóa object</button><button id="decoDuplicate">⧉ Nhân đôi object</button><p class="deco-hint">Kéo hình để đặt vị trí, kéo góc phải dưới để đổi kích thước. Nhập chiều rộng hoặc cao sẽ tự khóa tỷ lệ gốc. Cuộn để zoom. Kéo vùng trống hoặc dùng chuột giữa để dịch khung nhìn.</p></div></div><div class="deco-actions"><button class="primary" id="decoSave">✓ Lưu trang trí ô</button><button id="decoCancel">Hủy</button><button id="decoCopy">⧉ Copy trang trí</button><button id="decoPaste">📋 Paste trang trí</button><span style="flex:1"></span><button id="decoExport" hidden>⇩ Xuất decorations.json</button><label class="deco-import" hidden>⇧ Nhập decorations.json<input id="decoImport" type="file" accept=".json,application/json" hidden/></label></div></div></div>
 
 <div id="assetSettingsModal" class="deco-modal asset-settings-modal" hidden aria-label="Cài đặt chung cho asset" role="dialog" aria-modal="true">
  <div class="deco-dialog">
@@ -843,53 +848,56 @@ function wm54LoadNearbySprites(){
 function viewTileImage(code){
  return window.WM54_PLAY_ONLY?wm54RequestSprite(TILE_SOURCES[code],0):tileImages[code];
 }
-function drawTerrainTile(tile,x,y){
+function drawTerrainTile(tile,x,y,preview=null){
  if(isBridge(tile)){
   const waterCode=baseDirs(tile).includes(0)?'308':'309';
-  drawTile({code:waterCode,rotation:0},x,y);
+  drawTile({code:waterCode,rotation:0},x,y,1,null,preview);
  }
- const grass=tile.code==='316'?agriculturalGrassFrame(x,y,simMode&&simPaused,simMode?null:requestDraw):null;
+ const grass=tile.code==='316'?agriculturalGrassFrame(x,y,!!preview||(simMode&&simPaused),preview||simMode?null:requestDraw):null;
  const previewHouse=tile.landType===1&&typeof simulationHouseAt==='function'&&simulationHouseAt(key(x,y));
- drawTile(previewHouse?{...tile,landType:0}:tile,x,y,1,grass);
+ drawTile(previewHouse?{...tile,landType:0}:tile,x,y,1,grass,preview);
 }
-function drawTile(tile,x,y,alpha=1,grass=null){
- const start=toScreen(x*TS,y*TS),end=toScreen((x+1)*TS,(y+1)*TS);
+function drawTile(tile,x,y,alpha=1,grass=null,preview=null){
+ const g=preview?.context??ctx,ratio=preview?1:dpr;
+ const toTarget=preview?.toScreen??toScreen;
+ const start=toTarget(x*TS,y*TS),end=toTarget((x+1)*TS,(y+1)*TS);
  // Both sides of every shared edge use the same backing-pixel coordinate.
- const left=Math.round(start.x*dpr),top=Math.round(start.y*dpr);
- const width=Math.round(end.x*dpr)-left,height=Math.round(end.y*dpr)-top;
+ const left=Math.round(start.x*ratio),top=Math.round(start.y*ratio);
+ const width=Math.round(end.x*ratio)-left,height=Math.round(end.y*ratio)-top;
+ const tileZoom=preview?width/TS:zoom;
  const land=Number(tile.landType||0),img=grass||viewTileImage(mapTileArtCode(tile));
- ctx.save();
- ctx.globalAlpha=alpha;
- ctx.setTransform(1,0,0,1,left,top);
+ g.save();
+ g.globalAlpha=alpha;
+ g.setTransform(1,0,0,1,left,top);
  if(grass||(img&&img.complete&&img.naturalWidth)){
   const rotation=safeRotation(tile.rotation);
   // Rotate inside the snapped bounds, including when rounding makes the tile one pixel wider than tall.
   switch(rotation){
-   case 90: ctx.transform(0,1,-1,0,width,0); break;
-   case 180: ctx.transform(-1,0,0,-1,width,height); break;
-   case 270: ctx.transform(0,-1,1,0,0,height); break;
+   case 90: g.transform(0,1,-1,0,width,0); break;
+   case 180: g.transform(-1,0,0,-1,width,height); break;
+   case 270: g.transform(0,-1,1,0,0,height); break;
   }
   const swap=rotation===90||rotation===270;
-  ctx.drawImage(img,0,0,swap?height:width,swap?width:height);
+  g.drawImage(img,0,0,swap?height:width,swap?width:height);
   if(alpha===1&&isRiver(tile)){
-   drawRiverCurrent(ctx,swap?height:width,swap?width:height,tile.code,x,y,simMode&&simPaused,simMode?null:requestDraw);
+   drawRiverCurrent(g,swap?height:width,swap?width:height,tile.code,x,y,!!preview||(simMode&&simPaused),preview||simMode?null:requestDraw);
   }
  }else{
-  ctx.fillStyle='#b9bcc2';
-  ctx.fillRect(0,0,width,height);
-  ctx.fillStyle='#2c3646';
-  ctx.font='bold '+(Math.max(9,12*zoom)*dpr)+'px Arial';
-  ctx.fillText(tile.code,8*dpr,18*dpr);
+  g.fillStyle='#b9bcc2';
+  g.fillRect(0,0,width,height);
+  g.fillStyle='#2c3646';
+  g.font='bold '+(Math.max(9,12*tileZoom)*ratio)+'px Arial';
+  g.fillText(tile.code,8*ratio,18*ratio);
  }
  if((tile.code==='305'&&land===2)||tile.code==='314'){
-  ctx.setTransform(1,0,0,1,left,top);
-  ctx.fillStyle='rgba(118,147,173,.22)';
-  ctx.fillRect(0,0,width,height);
-  ctx.fillStyle='#415b77';
-  ctx.font='bold '+(Math.max(10,13*zoom)*dpr)+'px Arial';
-  ctx.fillText('HÀNH CHÍNH',5*zoom*dpr,16*zoom*dpr);
+  g.setTransform(1,0,0,1,left,top);
+  g.fillStyle='rgba(118,147,173,.22)';
+  g.fillRect(0,0,width,height);
+  g.fillStyle='#415b77';
+  g.font='bold '+(Math.max(10,13*tileZoom)*ratio)+'px Arial';
+  g.fillText('HÀNH CHÍNH',5*tileZoom*ratio,16*tileZoom*ratio);
  }
- ctx.restore();
+ g.restore();
 }
 function draw(){if(vw<1||vh<1||window.WM54_PLAY_ONLY&&!window.wm46Game?.active)return;if(typeof meshBeginWorldFrame==='function')meshBeginWorldFrame();if(typeof placeSun==='function')placeSun();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=!sharpPixels;ctx.imageSmoothingQuality='high';ctx.fillStyle='#e8dac7';ctx.fillRect(0,0,vw,vh);const halfW=vw/(2*zoom),halfH=vh/(2*zoom),xmin=Math.floor((cam.x-halfW)/TS)-1,xmax=Math.ceil((cam.x+halfW)/TS)+1,ymin=Math.floor((cam.y-halfH)/TS)-1,ymax=Math.ceil((cam.y+halfH)/TS)+1;for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){const t=map.get(key(x,y));if(t)drawTerrainTile(t,x,y)}
 if(showGrid){ctx.strokeStyle='rgba(69,67,57,.21)';ctx.lineWidth=1;ctx.beginPath();for(let x=xmin;x<=xmax+1;x++){let sx=toScreen(x*TS,0).x+0.5;ctx.moveTo(sx,0);ctx.lineTo(sx,vh)}for(let y=ymin;y<=ymax+1;y++){let sy=toScreen(0,y*TS).y+0.5;ctx.moveTo(0,sy);ctx.lineTo(vw,sy)}ctx.stroke();const origin=toScreen(0,0);ctx.strokeStyle='rgba(207,124,55,.5)';ctx.lineWidth=2;ctx.setLineDash([8,7]);ctx.beginPath();ctx.moveTo(origin.x,0);ctx.lineTo(origin.x,vh);ctx.moveTo(0,origin.y);ctx.lineTo(vw,origin.y);ctx.stroke();ctx.setLineDash([])}
@@ -1688,11 +1696,13 @@ function initBikes(){for(const n of Object.keys(bikeImages)){delete bikeImages[n
  const mask=makeShadow(image);bikeShadows[n][dir]=mask;
  if(dir==='right'){const mirror=document.createElement('canvas');mirror.width=mask.width;mirror.height=mask.height;const c=mirror.getContext('2d');c.translate(mirror.width,0);c.scale(-1,1);c.drawImage(mask,0,0);bikeShadows[n].left=mirror}
  requestDraw()};image.onerror=()=>console.warn('Bike asset failed',src);image.src=src;bikeImages[n][dir]=image}}}
-function loadTileImages(){for(const code of Object.keys(tileImages))delete tileImages[code];loaded=0;if(window.WM54_PLAY_ONLY)return;for(const [code,src]of Object.entries(TILE_SOURCES)){const img=new Image();img.onload=()=>{loaded++;requestDraw()};img.onerror=()=>console.warn('Road sprite failed',code);img.src=src;tileImages[code]=img}}
-function initTrafficLights(){if(window.WM54_PLAY_ONLY)return;for(const [state,src] of Object.entries(LIGHT_SOURCES)){
- const img=new Image();img.onload=()=>{lightShadowMasks[state]=makeShadow(img);requestDraw()};
+function loadTileImages(){for(const code of Object.keys(tileImages))delete tileImages[code];loaded=0;if(window.WM54_PLAY_ONLY)return;for(const [code,src]of Object.entries(TILE_SOURCES)){const img=new Image();img.onload=()=>{loaded++;requestDraw();if(typeof refreshOpenDecoPreview==='function')refreshOpenDecoPreview()};img.onerror=()=>console.warn('Road sprite failed',code);img.src=src;tileImages[code]=img}}
+function initTrafficLights(){if(window.WM54_PLAY_ONLY)return;for(const state of ['red','yellow','green']){
+ const src=LIGHT_SOURCES[state];
+ if(!src){delete lightImages[state];delete lightShadowMasks[state];continue;}
+ const img=new Image();img.onload=()=>{if(lightImages[state]===img){lightShadowMasks[state]=makeShadow(img);requestDraw()}};
  img.onerror=()=>console.warn('Traffic light asset failed',src);
- img.src=src;lightImages[state]=img;
+ delete lightShadowMasks[state];lightImages[state]=img;img.src=src;
 }}
 // All dynamic world objects (NPC, trees, shops, vehicles...) share one Y-sort pipeline.
 // worldY = feet/contact position in world coordinates; draw ascending for Canvas +Y/down.
@@ -1760,14 +1770,14 @@ function drawSceneObjectShadow(o){
 }
 function intersectionLightState(slot){const phase=trafficPhaseInfo();return (slot===1||slot===3)?phase.ns:phase.ew}
 function trafficLightObjects(){if(!trafficConfig.enabled)return[];const out=[];for(const [k,t] of map){if(Number(t.code)%100!==2||tileGroup(t)!=='road')continue;const [x,y]=k.split(',').map(Number);const anchors=[{slot:1,px:-.03,py:-.03,flip:false},{slot:2,px:1.03,py:-.03,flip:false},{slot:3,px:1.03,py:1.03,flip:true},{slot:4,px:-.03,py:1.03,flip:true}];for(const a of anchors){const state=intersectionLightState(a.slot),footX=(x+a.px)*TS,footY=(y+a.py)*TS;if(window.WM54_PLAY_ONLY&&!wm54SpriteNear(footX,footY))continue;out.push({worldY:footY,drawShadow(){drawTrafficLightShadow(footX,footY,state,a.flip)},draw(){drawTrafficLightSprite(footX,footY,state,a.flip)}})}}return out}
-function drawTrafficLightSprite(worldX,worldY,state,flip){const img=window.WM54_PLAY_ONLY?wm54RequestSprite(LIGHT_SOURCES[state],2):lightImages[state];if(!img?.complete||!img.naturalWidth)return;const scale=.48*zoom,baseX=22,baseY=132,dw=img.naturalWidth*scale,dh=img.naturalHeight*scale,s=toScreen(worldX,worldY);let x,y;if(!flip){x=s.x-baseX*scale}else{x=s.x-(img.naturalWidth-baseX)*scale}y=s.y-baseY*scale;ctx.save();if(flip){ctx.translate(x+dw,y);ctx.scale(-1,1);ctx.drawImage(img,0,0,dw,dh)}else ctx.drawImage(img,x,y,dw,dh);ctx.restore()}
+function drawTrafficLightSprite(worldX,worldY,state,flip){const img=window.WM54_PLAY_ONLY?wm54RequestSprite(LIGHT_SOURCES[state],2):lightImages[state];if(!img?.complete||!img.naturalWidth)return;const density=img.naturalHeight/137,scale=.48*zoom/density,baseX=22*density,baseY=132*density,dw=img.naturalWidth*scale,dh=img.naturalHeight*scale,s=toScreen(worldX,worldY);let x,y;if(!flip){x=s.x-baseX*scale}else{x=s.x-(img.naturalWidth-baseX)*scale}y=s.y-baseY*scale;ctx.save();if(flip){ctx.translate(x+dw,y);ctx.scale(-1,1);ctx.drawImage(img,0,0,dw,dh)}else ctx.drawImage(img,x,y,dw,dh);ctx.restore()}
 function drawTrafficLightShadow(groundX,groundY,state,flip){
  const img=window.WM54_PLAY_ONLY?wm54RequestSprite(LIGHT_SOURCES[state],2):lightImages[state];if(!img?.naturalWidth)return;
- // The traffic pole's foot anchor is at (22,132) in each 116×137 original PNG.
- const scale=.48*zoom;
- const anchorX=flip?(1-22/img.naturalWidth):(22/img.naturalWidth);
+ // The foot anchor uses the 116×137 logical sprite canvas at every export resolution.
+ const density=img.naturalHeight/137,scale=.48*zoom/density;
+ const footX=22*density/img.naturalWidth,footY=132/137;
  castFullSpriteShadow(img,groundX,groundY,img.naturalWidth*scale,
-  img.naturalHeight*scale,anchorX,132/img.naturalHeight,flip,.90);
+  img.naturalHeight*scale,flip?1-footX:footX,footY,flip,.90);
 }
 function renderWorldObjects(){
  visibleBikeCache=[];
@@ -2393,9 +2403,9 @@ function installAssetBrowser(){
    if(!next.onlyCars){for(const u of blobAssetURLs)URL.revokeObjectURL(u);blobAssetURLs=next.urls;}else blobAssetURLs.push(...next.urls);
    ASSET_MANIFEST=next.manifest;loadLocalAssetSortY();applyTileSources();applyBikeSources();applyCarSources();enabledCarIds=new Set(Object.keys(CAR_SOURCES));if(typeof loadConstructionRegistry==='function')loadConstructionRegistry(ASSET_MANIFEST);
    addManifestLevelMetadata();for(const m of META)META_MAP[m[0]]={name:m[1],group:m[2]};
-   if(typeof refreshDecoManifest==='function')refreshDecoManifest();for(const k of Object.keys(LIGHT_SOURCES))delete LIGHT_SOURCES[k];Object.assign(LIGHT_SOURCES,ASSET_MANIFEST.trafficLights);
+   if(typeof refreshDecoManifest==='function')refreshDecoManifest();wm29SyncTrafficLights(activeMapLevel());
    enabledBikeIds=new Set(Object.keys(BIKE_SOURCES));applyPedestrianSources();enabledPedestrianIds=new Set(Object.keys(PEDESTRIAN_SOURCES));initPedestrianSprites();
-   loadTileImages();initBikes();initTrafficLights();renderAssetBrowser();renderPalette();updateSelected();
+   loadTileImages();initBikes();renderAssetBrowser();renderPalette();updateSelected();
    if(simMode){populateBikes(true);populatePedestrians(true)}requestDraw();saveSoon();
    notify(`Đã nạp: ${Object.keys(BIKE_SOURCES).length} xe máy; ${Object.keys(CAR_SOURCES).length} ô tô; ${(ASSET_MANIFEST.invalidCars||[]).length} folder Cars chưa hợp lệ.`);
   }catch(error){alert('Không đọc được Asset/Sprites: '+error.message)}finally{e.target.value=''}
@@ -2692,18 +2702,18 @@ $('resetPedestrians').onclick=()=>{readPedestrianControls();populatePedestrians(
 
 installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI();updateShadowUI();syncDayNightUI(true);
 </script>
-<script src="construction_extension.js?ground=7"></script>
-<script src="deco_editor.js?v=58"></script>
-<script src="asset_settings.js"></script>
-<script src="deco_lights.js"></script>
+<script src="construction_extension.js?ground=8"></script>
+<script src="deco_editor.js?v=63"></script>
+<script src="asset_settings.js?v=59"></script>
+<script src="deco_lights.js?v=61"></script>
 <script src="deco_mesh.js"></script>
-<script src="v29_data.js?play=3"></script>
+<script src="v29_data.js?v=62"></script>
 <script src="wm38_ground.js"></script>
 <script src="wm30_menu.js"></script>
-<script src="wm45_library.js?v=50"></script>
+<script src="wm45_library.js?v=60"></script>
 <script src="main_character_settings.js?v=64"></script>
 <script src="game_sim.js?v=65"></script>
-<script src="contact_zones.js?v=56"></script>
+<script src="contact_zones.js?v=63"></script>
 <script>
 let gameplayAtmosphere=null;
 const gameplayWeather = {

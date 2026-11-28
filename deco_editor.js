@@ -3,9 +3,31 @@
 // Placement uses local tile coordinates with (0,0) at the tile CENTER.
 const decoObjects=new Map(); // tile key => array of {id,tileX,tileY,x,y,width,height,assetId,group,rotation}
 const decoImageCache=new Map();
+let decoScatterPreview=null;
 let decoEditingCell=null,decoDraft=[],decoSelectedId=null,decoClipboard=[],decoDragging=null,decoSnap=[],decoActionCell=null;
 const DECO_STORAGE='tnvq_map_decorations_v23';
 const DECO_CANVAS_SIZE=560,DECO_PREVIEW={x:160,y:185,size:240};
+let decoView={zoom:1,x:0,y:0};
+function decoPreviewBounds(){
+ const size=DECO_PREVIEW.size*decoView.zoom;
+ const offset=(DECO_PREVIEW.size-size)/2;
+ return{x:DECO_PREVIEW.x+offset+decoView.x,y:DECO_PREVIEW.y+offset+decoView.y,size};
+}
+function setDecoZoom(value,anchor=null){
+ if(!decoEditingCell||decoDragging)return;
+ const next=Math.min(4,Math.max(.5,value));
+ if(anchor){
+  const {x,y,size}=decoPreviewBounds(),factor=next/decoView.zoom-1;
+  decoView.x+=(x+size/2-anchor.x)*factor;
+  decoView.y+=(y+size/2-anchor.y)*factor;
+ }else{decoView.x=0;decoView.y=0;}
+ decoView.zoom=next;updateDecoZoom();drawDecoPreview();
+}
+function updateDecoZoom(){
+ $('decoZoomOut').disabled=decoView.zoom<=.5;
+ $('decoZoomIn').disabled=decoView.zoom>=4;
+ $('decoZoomReset').textContent=Math.round(decoView.zoom*100)+'%';
+}
 function decoClone(o){return JSON.parse(JSON.stringify(o))}
 function decoNewId(){return 'deco_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
 function decoItems(tileKey){return decoObjects.get(tileKey)||[]}
@@ -17,9 +39,14 @@ function restoreDecorationsAt(tileKey,list){
  requestDraw();
 }
 function allDecorations(){return [...decoObjects.values()].flatMap(group=>group.map(decoClone))}
-function clearAllDecorations(){decoObjects.clear();requestDraw()}
+function clearDecoScatterPreview(){
+ decoScatterPreview=null;
+ const controls=$('decoScatterControls');if(controls)controls.hidden=true;
+ requestDraw();
+}
+function clearAllDecorations(){decoObjects.clear();clearDecoScatterPreview()}
 function restoreAllDecorations(rows){
- decoObjects.clear();if(Array.isArray(rows))for(const row of rows){
+ clearDecoScatterPreview();decoObjects.clear();if(Array.isArray(rows))for(const row of rows){
   const tx=Number(row.tileX),ty=Number(row.tileY),w=Number(row.width),h=Number(row.height);
   if(!Number.isInteger(tx)||!Number.isInteger(ty)||!map.has(key(tx,ty))||!Number.isFinite(w)||!Number.isFinite(h)||w<2||h<2)continue;
   if((row.group!=='_flat'&&!/^[A-Za-z][A-Za-z0-9_-]*$/.test(String(row.group||'')))||!String(row.assetId||''))continue;
@@ -34,6 +61,7 @@ function refreshDecoManifest(){
  if(typeof meshMergeManifest==='function')meshMergeManifest();
  // Clear obsolete blob URLs on scan: Image instances belonging to removed paths must be rebuilt.
  decoImageCache.clear();
+ if(typeof wm51ResetCache==='function')wm51ResetCache();
  if(window.WM54_PLAY_ONLY)return;
  for(const list of Object.values(ASSET_MANIFEST.decoGroups||{}))for(const row of list){
   for(const frame of (row.frames?.length?row.frames:[{path:row.path}])){if(!frame.path)continue;const im=new Image();im.onload=()=>{requestDraw();if(!$('decoModal').hidden)drawDecoPreview()};
@@ -43,8 +71,16 @@ function refreshDecoManifest(){
  requestDraw();
 }
 function decoAsset(group,id){return(ASSET_MANIFEST.decoGroups?.[group]||[]).find(a=>a.id===id)}
+function decoFrameForItem(item){
+ const asset=decoAsset(item.group,item.assetId);
+ if(!asset)return;
+ const frames=asset.frames?.length?asset.frames:[asset];
+ return item.variantPath?frames.find(f=>f.path===item.variantPath||f.sourcePath===item.variantPath):frames[0];
+}
 function decoImage(item){
- const path=item.variantPath||decoAsset(item.group,item.assetId)?.path;
+ // Saved paths identify a frame. Only the current library supplies the image URL.
+ const path=decoFrameForItem(item)?.path;
+ if(!path)return;
  if(!window.WM54_PLAY_ONLY)return decoImageCache.get(path);
  const x=(item.tileX+.5)*TS+item.x,y=(item.tileY+.5)*TS+item.y;
  if(wm54SpriteNear(x,y-item.height/2,Math.max(item.height,item.width)))return wm54RequestSprite(path);
@@ -66,8 +102,12 @@ function decoSortWorldPosition(item){
  // X is always centered; rotated sprites use the transformed Y offset.
  return{y:wy+Math.cos(angle)*dy};
 }
+function* visibleDecoGroups(){
+ for(const [k,list] of decoObjects)if(map.has(k))yield list;
+ for(const [k,list] of decoScatterPreview?.layout||[])if(map.has(k)&&!decoObjects.has(k))yield list;
+}
 function decoSceneItems(){
- const out=[];for(const [k,list] of decoObjects){if(!map.has(k))continue;
+ const out=[];for(const list of visibleDecoGroups()){
   for(const item of list){const im=decoImage(item);if(!im?.naturalWidth)continue;
    const wx=(item.tileX+.5)*TS+item.x,wy=(item.tileY+.5)*TS+item.y;
    const sizeW=item.width*zoom,sizeH=item.height*zoom,s=toScreen(wx,wy);
@@ -106,6 +146,7 @@ function showTileActions(cell){
 function openDecoEditorForTile(cell){
  if(!map.has(key(cell.x,cell.y))){notify('Cần đặt tile trước khi trang trí');return true}
  decoEditingCell={...cell};decoDraft=decorationsAt(key(cell.x,cell.y));decoSelectedId=decoDraft[decoDraft.length-1]?.id||null;
+ decoView={zoom:1,x:0,y:0};updateDecoZoom();
  $('decoLocation').textContent=`Ô (${cell.x}, ${cell.y}) · ${map.get(key(cell.x,cell.y))?.code} · ${decoDraft.length} object`;
  $('decoModal').hidden=false;
  updateDecoGroupOptions();renderDecoAssets();refreshDecoObjectList();drawDecoPreview();return true;
@@ -133,7 +174,8 @@ function renderDecoAssets(){
 function addDecoFromAsset(a){
  if(!decoEditingCell)return;const im=decoImageCache.get(a.path),iw=im?.naturalWidth||64,ih=im?.naturalHeight||64;
  const w=Math.round(Math.min(84,iw)),h=Math.max(2,Math.round(w*ih/iw));
- const item={id:decoNewId(),tileX:decoEditingCell.x,tileY:decoEditingCell.y,x:0,y:0,width:w,height:h,rotation:0,group:a.group,assetId:a.id,variantPath:a.path};
+ const frame=a.frames?.find(f=>f.path===a.path);
+ const item={id:decoNewId(),tileX:decoEditingCell.x,tileY:decoEditingCell.y,x:0,y:0,width:w,height:h,rotation:0,group:a.group,assetId:a.id,variantPath:frame?.sourcePath||a.path};
  decoDraft.push(item);decoSelectedId=item.id;refreshDecoObjectList();drawDecoPreview();
 }
 function refreshDecoObjectList(){
@@ -156,22 +198,24 @@ function commitDecoEditor(){
  restoreDecorationsAt(tileKey,after);updateStats();
  saveSoon();notify(`Đã lưu ${decoDraft.length} Deco trong ô (${decoEditingCell.x}, ${decoEditingCell.y})`);closeDecoEditor();
 }
-function closeDecoEditor(){decoEditingCell=null;decoDraft=[];decoSelectedId=null;decoDragging=null;$('decoModal').hidden=true;requestDraw()}
-function decoGeometry(item){const {x,y,size}=DECO_PREVIEW,scale=size/TS;
+function closeDecoEditor(){decoEditingCell=null;decoDraft=[];decoSelectedId=null;decoPointerUp();$('decoModal').hidden=true;requestDraw()}
+function decoGeometry(item){const {x,y,size}=decoPreviewBounds(),scale=size/TS;
  const wx=x+(TS/2+item.x)*scale,wy=y+(TS/2+item.y)*scale,w=item.width*scale,h=item.height*scale;
  return {x:wx-w/2,y:wy-h,w,h,ax:wx,ay:wy};
 }
+function refreshOpenDecoPreview(){if(decoEditingCell)drawDecoPreview()}
 function drawDecoPreview(){
- const canvas=$('decoCanvas');if(!canvas)return;const c=canvas.getContext('2d'),{x,y,size}=DECO_PREVIEW,scale=size/TS;
- c.clearRect(0,0,560,560);c.fillStyle='#eee4d7';c.fillRect(0,0,560,560);
- c.fillStyle='#dad3c4';c.fillRect(x,y,size,size);
+ const canvas=$('decoCanvas');if(!canvas)return;const c=canvas.getContext('2d'),{x,y,size}=decoPreviewBounds(),scale=size/TS;
+ c.fillStyle='#eee4d7';c.fillRect(0,0,DECO_CANVAS_SIZE,DECO_CANVAS_SIZE);
+ c.imageSmoothingQuality='high';
  const cell=decoEditingCell;if(!cell)return;const tile=map.get(key(cell.x,cell.y));
- const img=tile&&tileImages[tile.code==='305'&&tile.landType===1?'313':tile.code==='314'?'305':tile.code];
- if(img?.naturalWidth){c.save();if(tile.rotation){c.translate(x+size/2,y+size/2);c.rotate(tile.rotation*Math.PI/180);c.drawImage(img,-size/2,-size/2,size,size)}else c.drawImage(img,x,y,size,size);c.restore()}
+ if(tile)drawTerrainTile(tile,cell.x,cell.y,{
+  context:c,toScreen:(wx,wy)=>({x:x+(wx-cell.x*TS)*scale,y:y+(wy-cell.y*TS)*scale})
+ });
  // The editor uses the same Y-sort as the world: buildings and Deco are interleaved.
  const layers=[];
- const building=constructionObjects.get(key(cell.x,cell.y));
- if(building){const pos=constructionPlacement(building);if(pos){
+ const cellKey=key(cell.x,cell.y),building=constructionObjects.get(cellKey)||simulationHouseAt(cellKey);
+ if(building){const pos=constructionVisualPlacement(building);if(pos){
   const lx=x+(pos.left-cell.x*TS)*scale,ty=y+(pos.top-cell.y*TS)*scale;
   layers.push({sortY:pos.worldY+(assetSortY(wm45HouseSortKey(building.houseId,building.level),1)-1)*pos.height,draw:()=>{const bw=pos.width*scale,bh=pos.height*scale;if(typeof wm38PaintGround==='function')wm38PaintGround(c,lx+bw/2,ty+bh,bw,bh,houseRects.get(building.houseId)?.groundShadow);drawConstructionComposite(c,building,lx,ty,bw,bh,!shopIsOpen())}});
  }}
@@ -191,7 +235,7 @@ function drawDecoPreview(){
  }c.restore();
  const selected=decoCurrent();
  if(selected&&decoImage(selected)?.naturalWidth){const geom=decoGeometry(selected);
-  const point=decoSortPoint(selected.group,selected.assetId),angle=(selected.rotation||0)*Math.PI/180;
+  const point=decoSortPoint(selected.group,selected.assetId,selected.variantPath),angle=(selected.rotation||0)*Math.PI/180;
   const dx=(point.x-.5)*geom.w,dy=(point.y-1)*geom.h;
   const sx=geom.ax+Math.cos(angle)*dx-Math.sin(angle)*dy,sy=geom.ay+Math.sin(angle)*dx+Math.cos(angle)*dy;
   c.save();c.beginPath();c.arc(sx,sy,6,0,Math.PI*2);c.fillStyle='#00eeff';c.fill();c.strokeStyle='#123844';c.lineWidth=2;c.stroke();
@@ -217,21 +261,33 @@ function decoSnapMove(obj){
  obj.x=x;obj.y=y;decoSnap=lines;
 }
 function decoPointerDown(e){
- if(!decoEditingCell)return;const p=decoPointerXY(e),obj=decoHitTest(p);if(!obj)return;
- decoSelectedId=obj.id;const g=decoGeometry(obj);const isResize=Math.abs(p.x-(g.x+g.w))<17&&Math.abs(p.y-(g.y+g.h))<17;
- decoDragging={kind:isResize?'resize':'move',start:p,origin:{x:obj.x,y:obj.y,width:obj.width,height:obj.height},itemId:obj.id};
+ if(!decoEditingCell||decoDragging||![0,1].includes(e.button))return;
+ const p=decoPointerXY(e),selected=decoCurrent(),g=selected&&decoGeometry(selected);
+ const resize=e.button===0&&g&&Math.abs(p.x-(g.x+g.w))<=10&&Math.abs(p.y-(g.y+g.h))<=10;
+ const obj=e.button===1?null:resize?selected:decoHitTest(p);
+ if(obj)decoSelectedId=obj.id;
+ decoDragging=obj
+  ?{kind:resize?'resize':'move',start:p,origin:{x:obj.x,y:obj.y,width:obj.width,height:obj.height},pointerId:e.pointerId}
+  :{kind:'pan',start:p,origin:{x:decoView.x,y:decoView.y},pointerId:e.pointerId};
  $('decoCanvas').setPointerCapture(e.pointerId);$('decoCanvas').classList.add('dragging');refreshDecoObjectList();drawDecoPreview();e.preventDefault();
 }
 function decoPointerMove(e){
- if(!decoDragging)return;const p=decoPointerXY(e),obj=decoCurrent();if(!obj)return;
- const dx=(p.x-decoDragging.start.x)*TS/DECO_PREVIEW.size,dy=(p.y-decoDragging.start.y)*TS/DECO_PREVIEW.size;
- const orig=decoDragging.origin;
+ if(decoDragging?.pointerId!==e.pointerId)return;
+ const p=decoPointerXY(e),{start,origin:orig}=decoDragging;
+ if(decoDragging.kind==='pan'){
+  decoView.x=orig.x+p.x-start.x;decoView.y=orig.y+p.y-start.y;drawDecoPreview();return;
+ }
+ const obj=decoCurrent();if(!obj)return;
+ const scale=TS/decoPreviewBounds().size,dx=(p.x-start.x)*scale,dy=(p.y-start.y)*scale;
  if(decoDragging.kind==='resize'){
   const aspect=orig.height/orig.width;const increase=Math.max(dx,dy/Math.max(.01,aspect));obj.width=Math.max(2,Math.min(2000,Math.round((orig.width+increase)*10)/10));obj.height=Math.round(obj.width*aspect*10)/10;decoSnap=[];
  }else{obj.x=Math.round((orig.x+dx)*10)/10;obj.y=Math.round((orig.y+dy)*10)/10;decoSnapMove(obj)}
  refreshDecoObjectList();drawDecoPreview();
 }
-function decoPointerUp(){decoDragging=null;decoSnap=[];$('decoCanvas').classList.remove('dragging');drawDecoPreview()}
+function decoPointerUp(e){
+ if(e&&decoDragging?.pointerId!==e.pointerId)return;
+ decoDragging=null;decoSnap=[];$('decoCanvas').classList.remove('dragging');drawDecoPreview();
+}
 function changeDecoField(id){const obj=decoCurrent();if(!obj)return;const value=Number($(id).value);if(!Number.isFinite(value))return;
  if(id==='decoX')obj.x=value;else if(id==='decoY')obj.y=value;
  else if(id==='decoRotation')obj.rotation=safeRotation(value);
@@ -256,8 +312,15 @@ function initDecoEditor(){
  $('tileActionBuilding').onclick=()=>{const cell=decoActionCell;$('tileActionModal').hidden=true;if(cell)openBuildingEditor(cell)};
  $('closeTileActions').onclick=()=>{$('tileActionModal').hidden=true};
  $('decoClose').onclick=$('decoCancel').onclick=closeDecoEditor;$('decoSave').onclick=commitDecoEditor;
- $('decoGroup').onchange=renderDecoAssets;
- if($('wm29DecoFilter'))$('wm29DecoFilter').onchange=renderDecoAssets;
+ $('decoGroup').onchange=()=>renderDecoAssets();
+ $('wm29DecoFilter').onchange=()=>renderDecoAssets();
+ const zoomAtCenter=()=>({x:DECO_CANVAS_SIZE/2,y:DECO_CANVAS_SIZE/2});
+ $('decoZoomIn').onclick=()=>setDecoZoom(decoView.zoom*1.25,zoomAtCenter());
+ $('decoZoomOut').onclick=()=>setDecoZoom(decoView.zoom/1.25,zoomAtCenter());
+ $('decoZoomReset').onclick=()=>setDecoZoom(1);
+ $('decoCanvas').addEventListener('wheel',e=>{
+  e.preventDefault();if(e.deltaY)setDecoZoom(decoView.zoom*(e.deltaY<0?1.15:1/1.15),decoPointerXY(e));
+ },{passive:false});
  $('decoObjectList').onchange=e=>{decoSelectedId=e.target.value;refreshDecoObjectList();drawDecoPreview()};
  for(const id of ['decoX','decoY','decoWidth','decoHeight','decoRotation'])$(id).addEventListener('change',()=>changeDecoField(id));
  $('decoRemove').onclick=()=>{decoDraft=decoDraft.filter(o=>o.id!==decoSelectedId);decoSelectedId=decoDraft.at(-1)?.id||null;refreshDecoObjectList();drawDecoPreview()};

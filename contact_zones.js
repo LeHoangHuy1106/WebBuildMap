@@ -17,11 +17,6 @@ function wm51GetZone(zoneKey){const z=wm51Storage()[zoneKey];return z?wm51NormZo
 function wm51DecoKey(group,id,level){return `Deco/${group}/${id}/Level_${level}`;}
 function wm51HouseKey(id){return 'House/'+id;}
 function wm51VehicleKey(kind,id,dir){return `Vehicles/${kind}/${id}/${dir}`;}
-function wm51DecoLevel(item){
- const asset=decoAsset(item.group,item.assetId);
- const frame=(asset?.frames||[]).find(f=>f.path===item.variantPath||f.sourcePath===item.variantPath);
- return Number(frame?.level)||1;
-}
 let wm51StaticCache=null;
 function wm51ResetCache(){wm51StaticCache=null;}
 function wm51Prepared(ob){
@@ -36,7 +31,8 @@ function wm51Prepared(ob){
 function wm51StaticObstacles(){
  const out=[];
  for(const list of decoObjects.values())for(const item of list){
-  const config=wm51GetZone(wm51DecoKey(item.group,item.assetId,wm51DecoLevel(item)));
+  const frame=decoFrameForItem(item);if(!frame?.path)continue;
+  const config=wm51GetZone(wm51DecoKey(item.group,item.assetId,Number(frame.level)||1));
   if(!config?.enabled||!map.has(key(item.tileX,item.tileY)))continue;
   const wx=(item.tileX+.5)*TS+item.x,wy=(item.tileY+.5)*TS+item.y;
   out.push(wm51Prepared({kind:'deco',wx,wy,w:item.width,h:item.height,angle:(Number(item.rotation)||0)*Math.PI/180,zone:config}));

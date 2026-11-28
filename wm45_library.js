@@ -1,11 +1,13 @@
 'use strict';
 // UI folders are labels only; moving a card never changes its physical path or identity.
 let wm45DecoFolder=null,wm45BuildKind='houses',wm45BuildLevel=null,wm45Drag=null,wm45Page=0;
+let wm45DecoLevel='all';
 const wm45PageSize=24;
 function wm45Groups(){WM29.asset.decoLibrary??={folders:{},membership:{}};return WM29.asset.decoLibrary;}
 function wm45Decos(){return Object.values(ASSET_MANIFEST.decoGroups||{}).flat();}
-function wm45DecoFolderOf(a){return wm45Groups().membership[a.assetId]??(a.group==='_flat'?'':`legacy:${a.group}`);}
-function wm45Folders(){const d=wm45Groups();const folders={...Object.fromEntries([...new Set(wm45Decos().filter(a=>a.group!=='_flat').map(a=>a.group))].map(g=>['legacy:'+g,g])),...d.folders};return {'':'Chưa phân nhóm',...folders};}
+function wm45LegacyDecoFolder(group){return group==='_flat'||/^Level_[1-5]$/.test(group)?'':`legacy:${group}`;}
+function wm45DecoFolderOf(a){return wm45Groups().membership[a.assetId]??wm45LegacyDecoFolder(a.group);}
+function wm45Folders(){const d=wm45Groups();const folders={...Object.fromEntries(wm45Decos().filter(a=>wm45LegacyDecoFolder(a.group)).map(a=>[wm45LegacyDecoFolder(a.group),a.group])),...d.folders};return {'':'Chưa phân nhóm',...folders};}
 function wm45Btn(name,fn){const b=document.createElement('button');b.type='button';b.className='wm45-btn';b.textContent=name;b.onclick=fn;return b;}
 function wm45Bar(...children){const d=document.createElement('div');d.className='wm45-bar';d.append(...children);return d;}
 function wm45Commit(){wm29AssetLocalPersist();renderAssetBrowser();if(!$('decoModal').hidden){updateDecoGroupOptions();renderDecoAssets();}requestDraw();}
@@ -16,14 +18,25 @@ function wm45Paged(target,items,build){const max=Math.max(0,Math.ceil(items.leng
 function wm45MoveDeco(id,folder){if(!wm45Decos().some(a=>a.assetId===id))return;wm45Groups().membership[id]=folder;wm45Commit();}
 function wm45FolderCard(name,count,open,dropKind,drop){const b=wm45Btn(`📁 ${name} · ${count}`,open);b.classList.add('wm45-folder');wm45Drop(b,dropKind,drop);return b;}
 renderDecoAssetBrowser=function(target){
- const rows=wm45Decos(),folders=wm45Folders();if(wm45DecoFolder!==null&&!Object.hasOwn(folders,wm45DecoFolder))wm45DecoFolder=null;
+ const rows=wm45Decos().filter(a=>wm45DecoLevel==='all'||a.frames?.some(f=>String(f.level)===wm45DecoLevel));
+ const folders=wm45Folders();if(wm45DecoFolder!==null&&!Object.hasOwn(folders,wm45DecoFolder))wm45DecoFolder=null;
  $('assetCount').textContent=`${rows.length} Deco · ${Object.keys(folders).length} thư mục`;const create=wm45Btn('+ Nhóm',()=>{const name=prompt('Tên nhóm Deco');if(!name?.trim())return;const k='folder_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);wm45Groups().folders[k]=name.trim();wm45Commit();});
- target.append(wm45Bar(wm45Btn('⌂ Deco',()=>{wm45DecoFolder=null;wm45Page=0;renderAssetBrowser()}),create));
+ const levels=wm45Select([['all','Tất cả level'],...[1,2,3,4,5].map(l=>[l,'Level '+l])],wm45DecoLevel,v=>{wm45DecoLevel=v;wm45Page=0;renderAssetBrowser()});
+ levels.setAttribute('aria-label','Level Deco');
+ target.append(wm45Bar(wm45Btn('⌂ Deco',()=>{wm45DecoFolder=null;wm45Page=0;renderAssetBrowser()}),create,levels));
+ if(!wm45Decos().length){const empty=document.createElement('div');empty.className='asset-placeholder';empty.textContent='Thêm PNG vào Deco/Level_1 đến Deco/Level_5, rồi bấm Làm mới thư viện.';target.append(empty);}
  if(wm45DecoFolder===null){for(const [id,name] of Object.entries(folders))target.append(wm45FolderCard(name,rows.filter(a=>wm45DecoFolderOf(a)===id).length,()=>{wm45DecoFolder=id;wm45Page=0;renderAssetBrowser()},'deco',aid=>wm45MoveDeco(aid,id)));return;}
  // Drop destinations remain visible inside a folder, so dragging needs no navigation mid-drag.
  const destinations=document.createElement('div');destinations.className='wm45-drop-strip';for(const [id,name] of Object.entries(folders)){const b=wm45Btn('📁 '+name,()=>{wm45DecoFolder=id;wm45Page=0;renderAssetBrowser()});wm45Drop(b,'deco',aid=>wm45MoveDeco(aid,id));destinations.append(b);}target.append(destinations);
  const heading=document.createElement('div');heading.className='wm45-bar';heading.textContent=folders[wm45DecoFolder];target.append(heading);
- const listed=rows.filter(a=>wm45DecoFolderOf(a)===wm45DecoFolder);wm45Paged(target,listed,row=>{const card=spriteCard({...row,level:0},'Deco');const badge=card.querySelector('.asset-badge');if(badge)badge.textContent=(row.frames||[]).length+' PNG';const strip=document.createElement('div');strip.className='wm45-frame-strip';for(const f of row.frames||[]){const im=document.createElement('img');im.src=f.path;im.loading='lazy';im.title='Level '+(f.level||'?');strip.append(im);}card.append(strip);const s=wm45Select(Object.entries(folders),wm45DecoFolderOf(row),v=>wm45MoveDeco(row.assetId,v));s.title='Chuyển cả bộ sprite';s.onclick=e=>e.stopPropagation();card.append(s);wm45DragCard(card,{kind:'deco',id:row.assetId});return card;});
+ const listed=rows.filter(a=>wm45DecoFolderOf(a)===wm45DecoFolder);
+ wm45Paged(target,listed,row=>{
+  const frames=(row.frames||[]).filter(f=>wm45DecoLevel==='all'||String(f.level)===wm45DecoLevel);
+  const frame=frames[0],card=spriteCard({...row,path:frame?.path||row.path,level:frame?.level},'Deco');
+  card.querySelector('.asset-badge').textContent=frames.length===1&&frame.level?'Level '+frame.level:frames.length+' PNG';
+  if(frames.length>1){const strip=document.createElement('div');strip.className='wm45-frame-strip';for(const f of frames){const im=document.createElement('img');im.src=f.path;im.loading='lazy';im.title='Level '+(f.level||'?');strip.append(im);}card.append(strip);}
+  const s=wm45Select(Object.entries(folders),wm45DecoFolderOf(row),v=>wm45MoveDeco(row.assetId,v));s.title='Chuyển nhóm Deco';s.onclick=e=>e.stopPropagation();card.append(s);wm45DragCard(card,{kind:'deco',id:row.assetId});return card;
+ });
 };
 function wm45MoveConstruction(id,lev){const row=['houses','doors'].flatMap(k=>ASSET_MANIFEST.constructionAssets[k]||[]).find(a=>a.assetId===id);if(!row)return;WM29.asset.constructionLevels??={};WM29.asset.constructionLevels[id]=Number(lev);row.level=Number(lev);loadConstructionRegistry(ASSET_MANIFEST);wm45Commit();}
 const wm45OldConstructionBrowser=renderConstructionAssetsBrowser;
@@ -37,7 +50,25 @@ renderConstructionAssetsBrowser=function(target){
 };
 // Replace the old physical-group dropdown when picking Deco for a map tile.
 updateDecoGroupOptions=function(){const s=$('decoGroup'),prev=s.value;s.replaceChildren(new Option('Chọn thư mục…','__none'));for(const [id,name] of Object.entries(wm45Folders()))s.add(new Option(name+' · '+wm45Decos().filter(a=>wm45DecoFolderOf(a)===id).length,id));s.value=[...s.options].some(o=>o.value===prev)?prev:'__none';};
-renderDecoAssets=function(){const target=$('decoSpriteList');target.replaceChildren();const group=$('decoGroup').value;if(group==='__none'){target.textContent='Chọn thư mục Deco để mở.';return;}const list=wm45Decos().filter(a=>wm45DecoFolderOf(a)===group);const filter=$('wm29DecoFilter')?.value||'all';for(const asset of list)for(const frame of asset.frames||[]){if(filter!=='all'&&String(frame.level)!==filter)continue;const b=document.createElement('button');b.type='button';b.className='deco-sprite';const im=document.createElement('img');im.src=frame.path;im.loading='lazy';const text=document.createElement('small');text.textContent=asset.id+' · L'+(frame.level||'?');b.append(im,text);b.onclick=()=>addDecoFromAsset({...asset,path:frame.path});target.append(b);}};
+renderDecoAssets=function(){
+ const target=$('decoSpriteList'),group=$('decoGroup').value,filter=$('wm29DecoFilter').value;
+ target.replaceChildren();
+ for(const asset of wm45Decos()){
+  if(wm45DecoFolderOf(asset)!==group)continue;
+  for(const frame of asset.frames||[]){
+   if(filter!=='all'&&String(frame.level)!==filter)continue;
+   const b=document.createElement('button');b.type='button';b.className='deco-sprite';
+   const im=document.createElement('img');im.src=frame.path;im.loading='lazy';
+   const text=document.createElement('small');text.textContent=asset.id+' · L'+(frame.level||'?');
+   b.append(im,text);b.onclick=()=>addDecoFromAsset({...asset,path:frame.path});target.append(b);
+  }
+ }
+ if(!target.childElementCount){
+  const hint=document.createElement('small');hint.className='deco-empty';
+  hint.textContent=group==='__none'?'Chọn nhóm Deco.':'Không có sprite khớp bộ lọc.';
+  target.append(hint);
+ }
+};
 const wm45OldRender=renderAssetBrowser;renderAssetBrowser=function(...args){wm45OldRender(...args);if(assetCategory==='deco'){for(const id of ['wm29AssetGroupWrap','wm29AssetFrameLevelWrap'])if($(id))$(id).hidden=true;}if(assetCategory==='constructions')$('assetLevelWrap').hidden=true;};
 const wm45Styles=document.createElement('style');wm45Styles.textContent=`.wm45-bar,.wm45-drop-strip{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px}.wm45-btn,.wm45-folder{background:#28415e;color:#f4e7d1;border:1px solid #5a7697;border-radius:7px;padding:9px;font-size:12px;font-weight:bold;cursor:pointer}.wm45-folder{text-align:left;min-height:64px}.wm45-drag-over{outline:3px solid #efbe79;background:#385f79}.wm45-frame-strip{display:flex;gap:2px;max-width:100%;margin:5px 0}.wm45-frame-strip img{min-width:0;width:19%;height:35px;object-fit:contain}.asset-generic-card select{width:100%;margin-top:5px}.wm45-public .sidebar,.wm45-public .wm30-menubar,.wm45-public .library-switch,.wm45-public .wm30-map-level,.wm45-public .wm30-house-context,.wm45-public .wm30-active-hint,.wm45-public #simToggle,.wm45-public .map-edit-inspector,.wm45-public .toolsbar,.wm45-public .canvas-help{display:none!important}.wm45-public .sim-panel{display:block!important}.wm45-public .inspector{display:block!important}.wm45-public .wm30-map-title input{pointer-events:none}.wm45-public .status{pointer-events:none}`;document.head.append(wm45Styles);
 async function wm45StartView(){document.body.classList.add('wm45-public');setLibraryView('materials');$('mapName').readOnly=true;await window.wm45Ready;setTool('pan');showGrid=false;fitMap();if(map.size){toggleSimulation(true);if(!simMode)notify('Map chưa hợp lệ để mô phỏng.');}else{const msg=document.createElement('div');msg.style.cssText='position:absolute;top:16px;left:16px;padding:12px;background:#fff;color:#34445c;border-radius:8px;max-width:85%;pointer-events:none';msg.textContent='Chưa có map đã lưu. Editor cần Save Map trước khi deploy.';viewport.append(msg);}document.addEventListener('keydown',e=>{if(!e.target.matches('input,select,textarea')&&!['Escape','Tab'].includes(e.key)){e.stopImmediatePropagation();e.preventDefault();}},true);document.querySelectorAll('.sim-panel input,.sim-panel select,.sim-panel button').forEach(el=>{if(el.id==='simNetwork'&&el.closest('label'))el.closest('label').hidden=true;});}
