@@ -37,7 +37,7 @@ function playCryptoQuote(world,player,index,buying,amount,withVAT=true) {
  if(!quote.ok)return quote;
  const tax=withVAT?world.invoice(quote.bd).tax:0;
  const settlement=Math.round((quote.bd+(buying?tax:-tax))*100)/100;
- if(buying&&settlement>player.cash)return {ok:false,reason:'Không đủ BD để thanh toán cả VAT.'};
+ if(buying&&settlement>player.cash)return {ok:false,reason:'Không đủ tiền để thanh toán cả VAT.'};
  return {...quote,tax,settlement};
 }
 
@@ -54,7 +54,7 @@ function playCommand(run, action, ...args) {
   case 'funding':
    if (run.funding === 'loan' || run.funding && first !== 'loan') return fail('Bạn đã chọn cách khởi nghiệp.');
    if (first === 'earn') { run.funding = first; world.takeSnapshot(); return {ok: true}; }
-   if (first !== 'loan' || !Number.isInteger(second) || second < 1 || second > PLAY_ECONOMY.startingLoanMax) return fail('Nhập số BD trong hạn mức vay khởi đầu.');
+   if (first !== 'loan' || !Number.isInteger(second) || second < 1 || second > PLAY_ECONOMY.startingLoanMax) return fail('Nhập số tiền trong hạn mức vay khởi đầu.');
    world.newBankLoan(player, second, 'startup');
    player.cash = second;
    player.bankLoanIssued += second;
@@ -70,7 +70,7 @@ function playCommand(run, action, ...args) {
   case 'repay': result = world.bankRepay('user', Number(first)); break;
   case 'license':
    if (!sector || player.licenses.includes(sector.id)) return fail('Ngành này đã có giấy phép hoặc không còn trong danh mục.');
-   if (player.cash < sector.licenseCostBD) return fail('Thiếu BD để trả phí đăng ký ngành.');
+   if (player.cash < sector.licenseCostBD) return fail('Thiếu tiền để trả phí đăng ký ngành.');
    player.cash = Math.round((player.cash - sector.licenseCostBD) * 100) / 100;
    player.licenses.push(sector.id);
    world.log(`Đã đăng ký ngành ${sector.name}.`, 'user');
@@ -100,9 +100,9 @@ function playCommand(run, action, ...args) {
    const lot = property(first), productIndex = Number(second), count = Number(third);
    const product = window.ECON_CONFIG.sectors.find(item => item.id === lot?.sectorId)?.products[productIndex];
    if (!lot || !['retail','food'].includes(lot.kind) || lot.status !== 'active' || !product ||
-       !Number.isInteger(count) || count < 1 || count > 5000) return fail('Chọn mặt hàng đang bán và số lượng từ 1 đến 5.000.');
+       !Number.isInteger(count) || count < 1 || count > 5000) return fail('Chọn mặt hàng đang bán và số lượng từ 1 đến 5,000.');
    const bill = world.invoice(count * product.costBD);
-   if (player.cash < bill.total) return fail('Không đủ BD để nhập hàng.');
+   if (player.cash < bill.total) return fail('Không đủ tiền để nhập hàng.');
    player.cash = Math.round((player.cash - bill.total) * 100) / 100;
    lot.stock[productIndex] += count;
    world.collectTax(bill.tax);

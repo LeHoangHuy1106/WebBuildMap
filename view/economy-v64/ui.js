@@ -20,7 +20,7 @@ function getTimingDraft(){
 }
 function renderTimingPreview(){
  const q=getTimingDraft();const target=$('timingConfigPreview');if(!target)return;
- target.textContent=q.ok?`✓ 1 ngày game = ${fmt(q.minutes)} phút thực · 1 Phase = ${fmt(q.seconds)} giây · ${fmt(q.phases)} Phase/ngày · 1 ngày thực ≈ ${number(q.gamesPerRealDay,3)} ngày game · Level đất chỉ lên khi nhà nước hoặc chủ đất trả tiền. Chỉ áp dụng sau Reset.`:'⚠ Thông số chưa hợp lệ: thời lượng ngày 15–10,080 phút; Phase 5–86,400 giây; tổng Phase/ngày phải là số nguyên chia hết cho 5, không vượt 10.000.';
+ target.textContent=q.ok?`✓ 1 ngày game = ${fmt(q.minutes)} phút thực · 1 Phase = ${fmt(q.seconds)} giây · ${fmt(q.phases)} Phase/ngày · 1 ngày thực ≈ ${number(q.gamesPerRealDay,3)} ngày game · Level đất chỉ lên khi nhà nước hoặc chủ đất trả tiền. Chỉ áp dụng sau Reset.`:'⚠ Thông số chưa hợp lệ: thời lượng ngày 15–10,080 phút; Phase 5–86,400 giây; tổng Phase/ngày phải là số nguyên chia hết cho 5, không vượt 10,000.';
  target.classList.toggle('land-invalid',!q.ok);
 }
 function renderClock(){
@@ -356,7 +356,7 @@ function renderSettings(){
  $('scarcityLocalRadius').value=C.landLocalScarcityRadius;
  $('scarcityLocalCap').value=(C.landLocalScarcityMaxPremiumRatio*100).toFixed(0);
  $('landPriceConfigTable').innerHTML='<thead><tr><th>Level ô</th><th class="num">Giá gốc VND/m²</th><th class="num">Giá 1 ô (100 m²) BD</th><th class="num">Đất NN 1 ô BD (60%)</th></tr></thead><tbody>'+landPriceDraft.map((value,i)=>`<tr><td><strong>Lv${i+1}</strong></td><td class="num"><input type="number" class="land-price-input" data-land-lv="${i}" min="100000" max="5000000000" step="100" value="${value}"></td><td class="num">${fmt(value*C.landTileAreaM2/C.fxVNDPerBD)}</td><td class="num">${fmt(value*C.landTileAreaM2/C.fxVNDPerBD*.6)}</td></tr>`).join('')+'</tbody>';
- $('landPriceConfigSummary').textContent=`1 ô = ${C.landTileAreaM2} m²; 1 BD ≈ ${fmt(C.fxVNDPerBD)} VND. Giá đất = đơn giá/m² × diện tích × hệ số đường × hệ số khan hiếm toàn bản đồ × hệ số khan hiếm lân cận; không nhân mật độ dân số. Lv1 = 5,000 BD/ô trước hệ số đường và khan hiếm; Lv5 = 7,000 BD/ô. Đất NN = 60%.`;
+ $('landPriceConfigSummary').textContent=`1 ô = ${C.landTileAreaM2} m²; 1 BD = 1 USD = ${fmt(C.fxVNDPerBD)} VND. Giá đất = đơn giá/m² × diện tích × hệ số đường × hệ số khan hiếm toàn bản đồ × hệ số khan hiếm lân cận; không nhân mật độ dân số. Lv1 = 5,000 BD/ô trước hệ số đường và khan hiếm; Lv5 = 7,000 BD/ô. Đất NN = 60%.`;
 
  $('sourceLinks').innerHTML='<div class="sources"><p>Giá tham khảo bán lẻ Việt Nam 2026; % nhu cầu không phải số liệu điều tra đã kiểm chứng mà là tỷ lệ nhỏ phục vụ mẫu User/NPC; tỷ giá cấu hình <b>'+fmt(C.fxVNDPerBD)+' VND / 1 BD</b>. Các mục chưa đối chiếu cụ thể được đánh dấu “Ước tính”. Giá đất Lv1–Lv5 dùng mức tham chiếu thực tế theo VND/m² nhưng nội suy từng Level là giả định mô phỏng; giá nhà, giá vốn và chi phí nhân sự chưa phải báo giá thị trường xác nhận.</p>'+[...(C.landMarketSources||[]),...C.marketPriceSources].map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.label)} ↗</a>`).join('')+'</div>';
 }
@@ -364,7 +364,7 @@ function renderSettings(){
 function renderLottery(){
  const audit=sim.lotteryAudit(),last=audit.lastDraw;
  const display=n=>sim.lotteryDisplay(n);
- const kpis=[['Kỳ quay kế tiếp','Ngày '+fmt(audit.drawDay),'00:00 ngày game'],['Vé bán kỳ này',fmt(audit.ticketsToday),money(audit.revenueToday)+' BD'],['Vé User đã mua',fmt(audit.userTickets.length),'Mỗi bộ số chỉ bán một lần'],['Tiền mặt User',fmt(sim.user().cash)+' BD','Chỉ trừ tiền mặt']];
+ const kpis=[['Kỳ quay kế tiếp','Ngày '+fmt(audit.drawDay),'00:00 ngày game'],['Vé bán kỳ này',fmt(audit.ticketsToday),money(audit.revenueToday)+' BD'],['Vé User đã mua',fmt(audit.userTickets.length),'Mỗi bộ số chỉ bán một lần'],['Tiền mặt User',money(sim.user().cash)+' BD','Chỉ trừ tiền mặt']];
  $('lotteryTopKPIs').innerHTML=kpis.map(([name,value,sub])=>`<div class="kpi"><div class="kpi-label">${name}</div><div class="kpi-value">${value}</div><small>${sub||''}</small></div>`).join('');
  $('lotteryUserTickets').innerHTML='<thead><tr><th>Vé User đang giữ · quay ngày '+audit.drawDay+'</th></tr></thead><tbody>'+(audit.userTickets.length?audit.userTickets.slice(-60).map(code=>`<tr><td class="bold">${display(code)}</td></tr>`).join(''):`<tr><td>Chưa mua vé cho kỳ hiện tại.</td></tr>`)+(audit.userTickets.length>60?`<tr><td>Chỉ hiển thị 60 vé cuối; tổng ${fmt(audit.userTickets.length)} vé.</td></tr>`:'')+'</tbody>';
  const entries=[['Tổng số vé đã bán',fmt(audit.ticketsTotal)],['Tổng doanh thu vé',money(audit.revenueTotal)+' BD'],['Đã trả thưởng',money(audit.paidTotal)+' BD'],['Tiền còn trong công ty xổ số',money(audit.treasuryCash)+' BD'],['Đã chuyển Kho bạc',money(audit.remittedToGovernmentBD)+' BD'],['Quỹ 3/2/1 Ball còn tích lũy',money(audit.reservedPools)+' BD'],['Số kỳ đã quay',fmt(audit.drawCount)],['Ngân quỹ cần bù',money(audit.deficit)+' BD'],['Kiểm toán tổng thu − trả − tiền quỹ',money(audit.check)+' BD']];
@@ -513,7 +513,7 @@ function getNewWorldOptions(){
   const soft=Number($('botVacantSoftPct').value),hard=Number($('botVacantHardPct').value),builds=Number($('botDevelopmentMaxBuilds').value);
   if(!Number.isFinite(soft)||soft<0||soft>90||!Number.isFinite(hard)||hard<=soft||hard>100||!Number.isInteger(builds)||builds<1||builds>12)throw Error('Ưu tiên chuyển ngành: cần 0 ≤ ngưỡng ưu tiên < ngưỡng dừng mua ≤ 100 và 1–12 công trình/kỳ.');
   C.botVacantShareBuildPriority=soft/100;C.botVacantShareStopBuying=hard/100;C.botDevelopmentMaxBuildsPerReview=builds;
-  const timing=getTimingDraft();if(!timing.ok)throw Error('Thời gian: chọn ngày 15–10,080 phút, Phase 5–86,400 giây và số Phase/ngày chia hết cho 5, không quá 10.000.');
+  const timing=getTimingDraft();if(!timing.ok)throw Error('Thời gian: chọn ngày 15–10,080 phút, Phase 5–86,400 giây và số Phase/ngày chia hết cho 5, không quá 10,000.');
  C.gameDayRealMinutes=timing.minutes;C.gameHoursPerDay=timing.minutes/60;C.phaseRealSeconds=timing.seconds;C.phasesPerGameDay=timing.phases;C.populationGrowthDivisor=timing.gamesPerRealDay;
  for(const sector of C.sectors)sector.demandPctPerPhase=(sector.dailyOrdersPerResident||0)/C.phasesPerGameDay;
  const rateInputs=[$('bankSecuredRatePct'),$('bankUnsecuredRatePct')];
@@ -628,8 +628,8 @@ function events(){
   try {
    const options=getNewWorldOptions();
    if(options.npcCount!==300)throw Error('View dùng 300 NPC. Hãy nhập 300 trước khi lưu.');
-   if(!Number.isInteger(options.seed)||options.seed<0||options.seed>4294967295)throw Error('Seed phải là số nguyên từ 0 đến 4.294.967.295.');
-   if(!Number.isInteger(options.population)||options.population<10000||options.population>1000000)throw Error('Dân số ban đầu phải từ 10,000 đến 1.000.000.');
+   if(!Number.isInteger(options.seed)||options.seed<0||options.seed>4294967295)throw Error('Seed phải là số nguyên từ 0 đến 4,294,967,295.');
+   if(!Number.isInteger(options.population)||options.population<10000||options.population>1000000)throw Error('Dân số ban đầu phải từ 10,000 đến 1,000,000.');
    window.publishGameSimulatorConfig(options);
    toast('Đã lưu cấu hình. Tải lại View để mở kịch bản này.');
   } catch(error) { toast(error.message,true); }

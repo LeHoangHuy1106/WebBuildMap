@@ -11,7 +11,7 @@ const DEFAULT_MIX={road:20,river:5,civil:43,agriculture:25,free:4,admin:3};
 function normalizeConfig(value){
  const cfg=value||{};
  const width=Number(cfg.width??500),height=Number(cfg.height??500);
- if(!Number.isInteger(width)||!Number.isInteger(height)||width<20||height<20||width>1000||height>1000||width*height>1000000)throw Error('Chiều rộng/cao phải là số nguyên 20–1.000 ô, tối đa 1.000.000 ô tổng cộng.');
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width<20||height<20||width>1000||height>1000||width*height>1000000)throw Error('Chiều rộng/cao phải là số nguyên 20–1,000 ô, tối đa 1,000,000 ô tổng cộng.');
  const src=cfg.mix||DEFAULT_MIX,mix={};
  for(const id of IDS){const n=Number(src[id]);if(!Number.isFinite(n)||n<0||n>100)throw Error(`Tỷ lệ ${NAMES[id]} không hợp lệ.`);mix[id]=n;}
  const sum=IDS.reduce((a,k)=>a+mix[k],0);
@@ -140,7 +140,7 @@ class LandGrid{
   // Price per m² × 100 m², plus road and actual scarcity of purchaseable lots.
   // No artificial geographic zones, no automatic population-density land inflation.
   const areaM2=Number(pricing.landTileAreaM2??100);
-  const fxVNDPerBD=Number(pricing.fxVNDPerBD??25980);
+  const fxVNDPerBD=Number(pricing.fxVNDPerBD??26000);
   const perM2VND=interpolate(pricing.landBaseVNDPerM2ByLevel,lv);
   if(!(areaM2>0&&fxVNDPerBD>0&&perM2VND>0))throw Error('Giá đất/m², diện tích ô hoặc tỷ giá không hợp lệ.');
   const perM2BD=perM2VND/fxVNDPerBD;

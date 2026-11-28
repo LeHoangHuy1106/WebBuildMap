@@ -40,7 +40,7 @@ window.ECON_CONFIG = {
   "bankNpcCashRatioTrigger": 0.32,
   "bankNpcBorrowFractionOfLimit": 0.70,
   "startMode": "cash",
-  "fxVNDPerBD": 25980,
+  "fxVNDPerBD": 26000,
   "phasesPerGameDay": 60, // Derived: gameDayRealMinutes * 60 / phaseRealSeconds
   "marketDemandMode": "per_day",
   "phaseRealSeconds": 5760,
@@ -64,16 +64,16 @@ window.ECON_CONFIG = {
   },
   "landTileAreaM2": 100,
   "landBaseVNDPerM2ByLevel": [
-    1299000,
-    1428900,
-    1558800,
-    1688700,
-    1818600
+    1300000,
+    1430000,
+    1560000,
+    1690000,
+    1820000
   ],
   "landScarcityStartPercent": 70,
   "landLocalScarcityRadius": 4,
   "landLocalScarcityMaxPremiumRatio": 0.45,
-  "landPriceModelStatus": "Giá game mốc Lv1 đúng 5.000 BD/ô 100 m² (1.299.000 VND/m² khi tỷ giá 25.980); Lv5 7.000 BD/ô (mức thử). Biến động mạnh theo đất được mua, không theo mật độ dân số. KHÔNG phải bảng giá nhà nước.",
+  "landPriceModelStatus": "Giá game mốc Lv1 đúng 5,000 BD/ô 100 m² (1,300,000 VND/m² khi tỷ giá 26,000); Lv5 7,000 BD/ô (mức thử). Biến động mạnh theo đất được mua, không theo mật độ dân số. KHÔNG phải bảng giá nhà nước.",
   "retailPropertyPremiumPerLog2": 0.045,
   "retailBuildingLevelPremium": 0.025,
   "retailPropertyPremiumCap": 0.28,

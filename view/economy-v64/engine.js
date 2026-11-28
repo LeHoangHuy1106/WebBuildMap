@@ -442,7 +442,7 @@ class EconomySim {
   // Coin gets its own envelope even if there is an unfinished Lv5 project.
   if(!deferCoin)coinBD=this.botCryptoReview(o,b.floor,{budgetLimit:b.crypto});
   const alloc=this.npcAllocationStatus(o);
-  const f=n=>displayNumber(n);
+  const f=n=>displayNumber(n,3);
   const reason=`Ngày ${this.day} · Vốn thanh khoản sau nghĩa vụ ${f(b.liquid)} BD (tiền ${f(b.cash)} + Coin ${f(b.coin)}) · Nâng cấp ${f(upgradeSpent)}/${f(b.upgrade)} · Mở rộng ${f(expansionSpent)}/${f(b.expansion)} · Coin ${f(coinBD)}/${f(b.crypto)} · Dự phòng mục tiêu ${f(b.floor)} BD · Vay dự án ${f(round(o.bankLoanIssued-loanBefore))} BD`;
   o.investmentDecision={day:this.day,beforeRatio:before.ratio,ratio:alloc.ratio,cashBefore,cashAfter:o.cash,built,upgraded,acquired,coinBD,budget:b,upgradeSpent,expansionSpent,projectLoanBD:round(o.bankLoanIssued-loanBefore),reason,coinPending:deferCoin};
  }
@@ -1616,7 +1616,7 @@ class EconomySim {
   if(quote.mode==='listed')this.listingsSold++;
   else this.unlistedOffersAccepted++;
   this.groupsDirty=true;
-  this.log(buyer.name+' mua '+(quote.mode==='listed'?'niêm yết':'theo đề nghị 15%')+' nhà đất #'+p.id+' từ '+(seller?.name||'Ngân hàng thanh lý')+': giá '+displayNumber(quote.base,2,2)+' + thuế '+displayNumber(quote.tax,2,2)+' BD.','event');
+  this.log(buyer.name+' mua '+(quote.mode==='listed'?'niêm yết':'theo đề nghị 15%')+' nhà đất #'+p.id+' từ '+(seller?.name||'Ngân hàng thanh lý')+': giá '+displayNumber(quote.base,2,2)+' BD + thuế '+displayNumber(quote.tax,2,2)+' BD.','event');
   return {ok:true,property:p,paid:quote.total,price:quote.base,tax:quote.tax,mode:quote.mode};
  }
  buyListing(buyerOrId,propertyId){

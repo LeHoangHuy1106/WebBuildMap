@@ -10,14 +10,30 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
  const legacyLoanTerm=300;
  const loanTerm=config.bankLoanTermGameDays??100;
  let fingerprint=2166136261;
- // Keep the existing save key and apply the bank term change as a journal event.
- for(const ch of JSON.stringify(config,(key,value)=>key==='cryptoOpeningReserveRatio'?undefined:key==='bankLoanTermGameDays'?legacyLoanTerm:value)) fingerprint=Math.imul(fingerprint^ch.charCodeAt(0),16777619);
+ // Restore the fields used to key older saves. The new reference prices yield the same BD values.
+ const legacyPricing=config.fxVNDPerBD===26000&&config.landBaseVNDPerM2ByLevel.every((price,index)=>price===(50+5*index)*26000)
+  ?{
+   fxVNDPerBD:25980,
+   landBaseVNDPerM2ByLevel:[1299000,1428900,1558800,1688700,1818600],
+   landPriceModelStatus:'Giá game mốc Lv1 đúng 5.000 BD/ô 100 m² (1.299.000 VND/m² khi tỷ giá 25.980); Lv5 7.000 BD/ô (mức thử). Biến động mạnh theo đất được mua, không theo mật độ dân số. KHÔNG phải bảng giá nhà nước.'
+  }:{};
+ for(const ch of JSON.stringify(config,(key,value)=>key==='cryptoOpeningReserveRatio'?undefined:key==='bankLoanTermGameDays'?legacyLoanTerm:legacyPricing[key]??value)) fingerprint=Math.imul(fingerprint^ch.charCodeAt(0),16777619);
  const key=baseKey+'/'+(fingerprint>>>0).toString(36);
  const profileKey=baseKey+'/profile';
- const bd = new Intl.NumberFormat('en-US', {minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
- const numberFormat = new Intl.NumberFormat('en-US', {maximumFractionDigits:8,useGrouping:'always'});
- const num = value => numberFormat.format(value);
- const money = value => bd.format(Number(value || 0)) + ' BD';
+ const currencyLabels={BD:'BD · Đồng game',USD:'USD · Đô la Mỹ',VND:'VND · Đồng Việt Nam'};
+ const exchangeRates={BD:1,USD:1,VND:config.fxVNDPerBD};
+ let currency='BD';
+ const currencyKey='khoi-nghiep/display-currency';
+ try{
+  const storedCurrency=storage?.getItem(currencyKey);
+  if(Object.hasOwn(exchangeRates,storedCurrency))currency=storedCurrency;
+ }catch{}
+ const numericFormat=(minimumFractionDigits,maximumFractionDigits)=>new Intl.NumberFormat('en-US',{minimumFractionDigits,maximumFractionDigits,useGrouping:'always'});
+ const bd=numericFormat(2,2), vnd=numericFormat(0,0), numberFormat=numericFormat(0,8);
+ const num=value=>numberFormat.format(value);
+ const money=value=>(currency==='VND'?vnd:bd).format(Number(value||0)*exchangeRates[currency])+' '+currency;
+ const moneyText=(text='')=>currency==='BD'?text:String(text??'')
+  .replace(/(-?\d[\d,]*(?:\.\d+)?) BD\b/g,(_,value)=>money(Number(value.replaceAll(',',''))));
  const sectors = window.ECON_CONFIG.sectors;
  const referenceCatalog = window.KHOI_NGHIEP_CATALOG_V64;
  const kinds = {retail:'Bán lẻ',food:'Ăn uống',service:'Dịch vụ',realestate:'Nhà đất',agriculture:'Nông nghiệp',industry:'Sản xuất'};
@@ -62,12 +78,17 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
  };
  const field = (label, input) => {const node = el('label', label); node.append(input); return node;};
  const input = (type, value, options = {}) => Object.assign(el('input'), {type, value, ...options});
- const amountInput = (initial, {min=0,max=Infinity,digits=2}={}) => {
-  const node=input('text',initial===''?'':num(initial),{inputMode:digits?'decimal':'numeric',required:true});
-  const read=(precision=digits,minimum=min) => {
-   const value=window.ECON_PARSE_AMOUNT(node.value,precision);
-   const valid=Number.isFinite(value)&&value>=minimum&&value<=max;
-   node.setCustomValidity(valid?'':precision?'Nhập số hợp lệ, ví dụ 1,234.50.':'Nhập số nguyên trong giới hạn cho phép.');
+ const amountInput=(initial,{min=0,max=Infinity,digits=2,monetary=false}={})=>{
+  const node=input('text',initial===''?'':num(initial*(monetary?exchangeRates[currency]:1)),{inputMode:digits&&!(monetary&&currency==='VND')?'decimal':'numeric',required:true});
+  const read=(precision=digits,minimum=min,asMoney=monetary)=>{
+   const rate=asMoney?exchangeRates[currency]:1;
+   const inVND=asMoney&&currency==='VND';
+   const raw=window.ECON_PARSE_AMOUNT(node.value,inVND?0:precision);
+   const step=rate/10**precision;
+   const onStep=!inVND||Number.isInteger(raw/step);
+   const value=raw/rate;
+   const valid=Number.isFinite(value)&&value>=minimum&&value<=max&&onStep;
+   node.setCustomValidity(valid?'':inVND?'Nhập số tiền hợp lệ theo bội số '+num(step)+' VND.':precision?'Nhập số hợp lệ, ví dụ 1,234.50.':'Nhập số nguyên trong giới hạn cho phép.');
    return valid?value:NaN;
   };
   return {node,read};
@@ -197,7 +218,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    if(previous){save={profile:previous,ticks:0,commands:[],initialLoanTerm:loanTerm,revisedLandScarcity:true};previousProfile=true;}
   }
  } catch { save = null; }
- const status = (text, isError = false) => {msg.textContent = text;msg.classList.toggle('is-error', isError);};
+ const status = (text, isError = false) => {msg.textContent = moneyText(text);msg.classList.toggle('is-error', isError);};
  const persist = () => {
   try { if (!storage) throw Error(); storage.setItem(key, JSON.stringify(save)); storage.setItem(profileKey,JSON.stringify(save.profile)); }
   catch { status('Không ghi được bản lưu trên thiết bị này.'); }
@@ -205,6 +226,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
  const update = () => {
   if (!run) return;
   characterName.textContent=run.player.name;
+  hud.dataset.currency=currency;
   cash.textContent = money(run.player.cash);
   coins.textContent = num(run.coin);
   const gameMinute=window.playWorldMinute?.()??0;
@@ -259,7 +281,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    icon.setAttribute('aria-hidden','true');
    toast.append(icon);
   }else toast.append(art('ticket'));
-  toast.append(el('strong',text));
+  toast.append(el('strong',moneyText(text)));
   toast.addEventListener('animationend',()=>toast.remove(),{once:true});
   lotteryToast.replaceChildren(toast);
  };
@@ -425,7 +447,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
     break;
    }
    case 'settings':
-    body.append(illustratedBox('Mô phỏng','market','Chạy nhanh từng Phase của nền kinh tế.',simulationShortcut),
+    body.append(renderCurrencySettings(),illustratedBox('Mô phỏng','market','Chạy nhanh từng Phase của nền kinh tế.',simulationShortcut),
      illustratedBox('Bản lưu trên thiết bị','settings','',el('p','Tiến độ được lưu trên trình duyệt này. Đồng hồ chạy khi View đang hiển thị.'),
      Object.assign(el('a','Mở Simulator v64'),{href:'view/economy-v64/index.html',target:'_blank',rel:'noopener'}),
      button('Tải bản lưu JSON',() => {
@@ -439,6 +461,34 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    case 'home': renderAccount(world,player); break;
   }
   update();
+ }
+
+ function renderCurrencySettings(){
+  const choices=select(Object.entries(currencyLabels));
+  const source=select(Object.entries(currencyLabels));
+  choices.value=currency;
+  choices.onchange=()=>{
+   currency=choices.value;
+   try{storage?.setItem(currencyKey,currency);}catch{}
+   render();
+  };
+  const amount=input('text','1',{inputMode:'decimal'});
+  const conversion=el('div',null,'play-currency-values');
+  conversion.setAttribute('aria-live','polite');
+  const convert=()=>{
+   const value=window.ECON_PARSE_AMOUNT(amount.value);
+   if(!Number.isFinite(value)){conversion.replaceChildren();return;}
+   const base=value/exchangeRates[source.value];
+   conversion.replaceChildren(...Object.entries(exchangeRates).map(([unit,rate])=>el('strong',num(base*rate)+' '+unit)));
+  };
+  source.onchange=amount.oninput=convert;
+  convert();
+  const calculator=el('div',null,'play-currency-calculator');
+  calculator.append(group(field('Số tiền quy đổi',amount),field('Đơn vị nguồn',source)),conversion);
+  const panel=illustratedBox('Tiền tệ','bank','1 BD = 1 USD = '+num(exchangeRates.VND)+' VND',
+   field('Hiển thị tiền bằng',choices),calculator);
+  panel.classList.add('play-currency-settings');
+  return panel;
  }
 
  function renderAccount(world,player) {
@@ -511,7 +561,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
      ticker,num(quantity),money(value)
     ]))]:[]),group(button('Quản lý đất',()=>openAssetPage('mine')),button('Cửa hàng',()=>show('business'))));
    const logs=world.logs.filter(entry=>entry.type==='user'||entry.message.startsWith(player.name+' ')).slice(0,8);
-   journal.replaceChildren(el('h3','Nhật ký tài khoản'),...(logs.length?logs.map(entry=>el('p',entry.message)):[el('p','Chưa có giao dịch.')]));
+   journal.replaceChildren(el('h3','Nhật ký tài khoản'),...(logs.length?logs.map(entry=>el('p',moneyText(entry.message))):[el('p','Chưa có giao dịch.')]));
   };
  }
 
@@ -605,8 +655,8 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
   return {card,balance};
  }
  function startingLoanForm() {
-  const {node:amount,read}=amountInput(PLAY_ECONOMY.startingLoanMax,{min:1,max:PLAY_ECONOMY.startingLoanMax,digits:0});
-  return group(field('Số BD vay', amount), button('Xác nhận vay khởi đầu', () => {
+  const {node:amount,read}=amountInput(PLAY_ECONOMY.startingLoanMax,{min:1,max:PLAY_ECONOMY.startingLoanMax,digits:0,monetary:true});
+  return group(field('Số tiền vay ('+currency+')',amount), button('Xác nhận vay khởi đầu', () => {
    if (stale) {status('Tải lại tab này để tiếp tục.'); return;}
    const value=read();
    if (!amount.reportValidity()) return;
@@ -619,8 +669,8 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
  function renderFunding() {
   title.textContent = 'Chọn cách kiếm vốn';
   body.append(identityCard(), illustratedBox('Vay vốn ngân hàng','bank','Vay khởi đầu tối đa ' + money(PLAY_ECONOMY.startingLoanMax) + ', lãi 5% mỗi 30 ngày game.',
-   startingLoanForm()), illustratedBox('Tự kiếm tiền','jobs','Bắt đầu với 0 BD. Nghề kiếm tiền sẽ được mở ở bản sau.',
-   button('Bắt đầu với 0 BD', () => {if (stale) return; transact('funding','earn'); startClock(); show('jobs');})));
+   startingLoanForm()), illustratedBox('Tự kiếm tiền','jobs','Nghề kiếm tiền sẽ được mở ở bản sau.',
+   button('Bắt đầu với '+money(0), () => {if (stale) return; transact('funding','earn'); startClock(); show('jobs');})));
  }
  let bankSection=null,bankSort='latest';
  const bankLoanLabels={startup:'Vay khởi đầu',in_game:'Thế chấp',unsecured:'Tín chấp'};
@@ -751,7 +801,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
   const borrowHeading=el('div');
   borrowHeading.append(el('p','Ngân hàng Khởi Nghiệp'),borrowTitle);
   sheetHeader.append(art('bank'),borrowHeading,closeSheet);
-  const {node:amount,read:readAmount}=amountInput(1000,{min:1});
+  const {node:amount,read:readAmount}=amountInput(1000,{min:1,monetary:true});
   const collateralFields=el('fieldset',null,'bank-collateral-fields');
   collateralFields.append(el('legend','Tài sản bảo đảm'));
   const collateralChoices=el('div',null,'bank-collateral-choices');
@@ -767,7 +817,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
   });
   const submit=Object.assign(el('button','Xem hợp đồng vay','play-primary'),{type:'submit'});
   const form=el('form',null,'bank-borrow-form');
-  ask.append(el('h4','Thông tin khoản vay'),field('Số tiền muốn vay (BD)',amount),financials,quote,viewDebt,submit);
+  ask.append(el('h4','Thông tin khoản vay'),field('Số tiền muốn vay ('+currency+')',amount),financials,quote,viewDebt,submit);
   form.append(collateralFields,ask);
   borrowSheet.append(sheetHeader,form);
   dashboard.append(summary,serviceMenu,section,savings);
@@ -804,7 +854,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    ]:[];
    rows.push(['Có thể vay lúc này',money(q.max)],['Lãi suất',percent(q.interestRatio)+' / '+(config.bankMonthGameDays||30)+' ngày game']);
    financials.replaceChildren(...rows.flatMap(([label,value])=>[el('dt',label),el('dd',value)]));
-   let notice=q.reason;
+   let notice=moneyText(q.reason||'');
    if(secured&&q.securedBlockedByDebt)notice+=' Dư nợ gốc hiện tại '+money(player.bankDebt)+'.';
    if(secured&&q.totalLimit>0&&requested>q.totalLimit){
     notice+=' Số tiền nhập vượt hạn mức theo tài sản '+money(q.totalLimit)+'.';
@@ -1035,11 +1085,12 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
 
  function showRestock(lot,sector,product,index) {
   const icon = playProductArt(sector,product);
-  const amount = input('number',10,{min:1,max:5000,required:true});
+  const {node:amount,read:readQuantity}=amountInput(10,{min:1,max:5000,digits:0});
   const quote = el('p');
   const refresh = () => {
-   if (amount.validity.valid) quote.textContent = 'Tổng tiền nhập ' + money(run.world.invoice(Number(amount.value)*product.costBD).total);
-   else quote.textContent = 'Nhập số lượng từ 1 đến 5.000.';
+   const count=readQuantity();
+   if (Number.isFinite(count)) quote.textContent = 'Tổng tiền nhập ' + money(run.world.invoice(count*product.costBD).total);
+   else quote.textContent = 'Nhập số lượng từ 1 đến 5,000.';
   };
   amount.oninput = refresh; refresh();
   title.textContent = 'Nhập hàng';
@@ -1047,7 +1098,8 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
   back.setAttribute('aria-label','Quay lại');
   body.replaceChildren(illustratedBox(product.name,icon,'Giá nhập ' + money(product.costBD) + '/đơn vị',field('Số lượng',amount),quote,
    group(button('Quay lại',render),button('Xác nhận nhập',() => {
-    if (amount.reportValidity()) transact('restock',lot.id,index,Number(amount.value));
+    const count=readQuantity();
+    if (amount.reportValidity()) transact('restock',lot.id,index,count);
    },'play-primary'))));
   body.scrollTop = 0;
   live = () => {};
@@ -1087,7 +1139,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    status('Cần giấy phép ngành của cơ sở trước khi mua.',true);return;
   }
   confirmAction('Mua bất động sản','deed','Lô ('+(lot.x+layout.minX)+', '+(lot.y+layout.minY)+')',
-   [['Giá rao',money(price.base)],['Thuế',money(price.tax)],['Tổng BD',money(price.total)],['Phí thao tác',PLAY_ECONOMY.coinCost.listing+' Coin']],
+   [['Giá rao',money(price.base)],['Thuế',money(price.tax)],['Tổng thanh toán',money(price.total)],['Phí thao tác',PLAY_ECONOMY.coinCost.listing+' Coin']],
    'listing',lot.id);
  }
 
@@ -1124,7 +1176,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
     if(!lot){
      const bill=world.invoice(world.tilePrice(selectedPlot).price);
      detail.append(button('Mua ô này',()=>confirmAction('Xác nhận mua đất','deed',NAMES[id]+' '+pos,
-      [['Giá đất',money(bill.base)],['Thuế',money(bill.tax)],['Tổng BD',money(bill.total)],['Phí thao tác',PLAY_ECONOMY.coinCost.land+' Coin']],
+      [['Giá đất',money(bill.base)],['Thuế',money(bill.tax)],['Tổng thanh toán',money(bill.total)],['Phí thao tác',PLAY_ECONOMY.coinCost.land+' Coin']],
       'land',id,tile.index),'play-primary'));
     }else if(lot.ownerId===run.player.id){
      detail.append(button('Quản lý đất của bạn',()=>openAssetPage('mine')));
@@ -1274,7 +1326,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
   reportDetails('Lịch sử đầu tư công',history);
   reportDetails('Tín dụng và đối soát ngân sách',credit);
   let previousTick=-1;
-  live=()=>{if(previousTick===run.ticks)return;previousTick=run.ticks;const g=world.governmentAudit();values.replaceChildren(el('h3','Thu và chi ngân sách'),table(['Nguồn thu','Tổng BD'],[['Thuế',g.taxRevenue],['Bán đất',g.originalLandSalesRevenue],['Lãi vay',g.bankInterestRevenue],['Xổ số',g.lotteryRevenue]].map(([k,v])=>[k,money(v)])),el('p','Vốn khởi tạo dành cho sàn · '+money(g.cryptoOpeningCapitalBD)),el('strong','Số dư ngân khố · '+money(g.cash)));
+  live=()=>{if(previousTick===run.ticks)return;previousTick=run.ticks;const g=world.governmentAudit();values.replaceChildren(el('h3','Thu và chi ngân sách'),table(['Nguồn thu','Tổng ('+currency+')'],[['Thuế',g.taxRevenue],['Bán đất',g.originalLandSalesRevenue],['Lãi vay',g.bankInterestRevenue],['Xổ số',g.lotteryRevenue]].map(([k,v])=>[k,money(v)])),el('p','Vốn khởi tạo dành cho sàn · '+money(g.cryptoOpeningCapitalBD)),el('strong','Số dư ngân khố · '+money(g.cash)));
    reserves.replaceChildren(el('h3','Phân bổ ngân khố'),table(['Quỹ vốn','Vận hành','Tiền số'],[[money(g.capitalReserve),money(g.operationsReserve),money(g.cryptoReserve)]]),el('p','Kỳ nâng cấp hạ tầng tiếp theo · Ngày '+(g.nextUpgradeDay+1)),el('p',g.publicLevels.map((v,i)=>'L'+(i+1)+' · '+v+' ô').join('   /   ')));
    history.replaceChildren(el('p','Đợt L'+g.waveFromLevel+' → L'+g.waveToLevel+' · Còn '+num(g.waveRemaining)+' ô · Tối đa '+num(g.maximumTilesPerCycle)+' ô mỗi kỳ.'),
     g.history.length?table(['Ngày','Số ô đã nâng','Chi phí','Quỹ còn'],g.history.slice(0,15).map(row=>[
@@ -1317,7 +1369,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
   const badge=el('span',num(active)+' / '+num(pools.length)+' mã niêm yết','crypto-overview-status');
   heading.append(el('h3','Tổng quan tiền số'),el('p','Ngày '+num(world.day+1)+' · Phiên '+num(world.phase)),badge);
   const reserve=el('div',null,'crypto-overview-reserve');
-  reserve.append(art('coins'),el('span','Thanh khoản BD trong AMM'),el('strong',money(reserveBD)));
+  reserve.append(art('coins'),el('span','Thanh khoản '+currency+' trong AMM'),el('strong',money(reserveBD)));
   summary.append(heading,reserve);
 
   function metrics(rows){
@@ -1360,11 +1412,11 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    panel('Hoạt động NPC · Phiên gần nhất','jobs',metrics([
     ['NPC đã xét giao dịch',num(world.cryptoPhaseReviews??0)+' / '+num(world.npcCount)],
     ['Lệnh mua',num(world.cryptoPhaseBuyCount??0)],
-    ['BD đã mua',money(world.cryptoPhaseBuyBD??0)],
+    [currency+' đã mua',money(world.cryptoPhaseBuyBD??0)],
     ['NPC đang giữ Coin',num(world.owners.filter(owner=>!owner.isUser&&owner.cryptoHoldings.some(qty=>qty>0)).length)]
    ])));
   const auditPanel=panel('Đối soát sàn','ledger',metrics([
-   ['Chênh lệch BD',money(audit.bdDelta)],['Chênh lệch Coin lớn nhất',num(audit.maxCoinDelta)]
+   ['Chênh lệch '+currency,money(audit.bdDelta)],['Chênh lệch Coin lớn nhất',num(audit.maxCoinDelta)]
   ]));
   auditPanel.classList.add('crypto-overview-audit');
   overview.replaceChildren(summary,cards,auditPanel);
@@ -1459,9 +1511,9 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
   body.append(bar,...sections.map(([, ,section])=>section),terminal,sheet);
   showCryptoPage(cryptoPage);
 
-  const priceNumber=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:8,useGrouping:'always'});
+  const priceNumber=numericFormat(currency==='VND'?0:2,8);
   const qty=num;
-  const price=value=>priceNumber.format(value)+' BD';
+  const price=value=>priceNumber.format(value*exchangeRates[currency])+' '+currency;
   const percent=new Intl.NumberFormat('en-US',{style:'percent',signDisplay:'exceptZero',minimumFractionDigits:2,maximumFractionDigits:2});
   const change=(current,baseline)=>current!=null&&baseline>0?current/baseline-1:null;
   function changeLabel(value){
@@ -1512,7 +1564,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    ctx.font='18px system-ui';ctx.lineWidth=1;ctx.strokeStyle='#b6a77538';ctx.fillStyle='#dfd1a6';
    for(let i=0;i<=4;i++){
     const y=top+(bottom-top)*i/4;
-    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText((high-(high-low)*i/4).toLocaleString('en-US',{useGrouping:'always',minimumFractionDigits:2,maximumFractionDigits:Math.max(2,Math.min(8,Math.ceil(-Math.log10(pad))+2))}),8,y+5,left-17);
+    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(((high-(high-low)*i/4)*exchangeRates[currency]).toLocaleString('en-US',{useGrouping:'always',minimumFractionDigits:currency==='VND'?0:2,maximumFractionDigits:Math.max(2,Math.min(8,Math.ceil(-Math.log10(pad*exchangeRates[currency]))+2))}),8,y+5,left-17);
    }
    ctx.fillText(label(series[0]),left,286);
    if(series.length>1){ctx.textAlign='right';ctx.fillText(label(latest),right,286);ctx.textAlign='left';}
@@ -1551,8 +1603,8 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
 
   const {node:value,read:readOrder}=amountInput('');
   let presetAmount=null;
-  const orderAmount=()=>cryptoSide==='buy'?readOrder(2,.01):presetAmount??readOrder(20,0);
-  const valueField=field('Số BD chi',value);
+  const orderAmount=()=>cryptoSide==='buy'?readOrder(2,.01,true):presetAmount??readOrder(20,0);
+  const valueField=field('Số tiền chi',value);
   const orderNote=el('p',null,'crypto-order-quote'), wallet=el('p',null,'crypto-order-wallet');
   const action=button('Xem lệnh mua',preview,'play-primary');
   const form=el('form',null,'crypto-order-form');
@@ -1582,7 +1634,8 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    const i=poolIndex(), pool=world.crypto.pools[i], buying=cryptoSide==='buy';
    order.dataset.side=buying?'buy':'sell';
    sideButtons.forEach((btn,index)=>btn.setAttribute('aria-pressed',String(index===(buying?0:1))));
-   label.textContent=buying?'Số BD mua trước VAT':'Số '+pool.ticker+' bán · có thể nhập tùy chỉnh';
+   value.inputMode=buying&&currency==='VND'?'numeric':'decimal';
+   label.textContent=buying?'Số tiền mua trước VAT ('+currency+')':'Số '+pool.ticker+' bán · có thể nhập tùy chỉnh';
    sellSizes.hidden=buying;
    for(const option of sellSizes.children)option.disabled=player.cryptoHoldings[i]<=0;
    wallet.textContent='Khả dụng '+money(player.cash)+' · Đang giữ '+qty(player.cryptoHoldings[i])+' '+pool.ticker;
@@ -1592,7 +1645,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    orderNote.textContent=pool.launchDay==null?'Có thể đặt lệnh khi mã được niêm yết.':!value.value?'Nhập số lượng để xem giá khớp dự kiến.':
     result.ok?(buying?'Tổng trả '+money(result.settlement)+' · Dự kiến nhận '+qty(result.qty)+' '+pool.ticker:
      'Thực thu dự kiến '+money(result.settlement))+' · VAT '+money(result.tax):
-    result.reason;
+    moneyText(result.reason||'');
   }
   function preview(){
    const amount=orderAmount();
@@ -1640,8 +1693,8 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
      pool.lastTradeDay==null?'—':'Ngày '+(pool.lastTradeDay+1)+' · Phiên '+pool.lastTradePhase];
    });
    const columns=liquidity?['Mã','Tổng cung','Vốn hóa lưu hành','Định giá toàn cung','Vốn ban đầu','Bổ sung thanh khoản',
-    'BD trong AMM','Coin trong AMM','Coin còn khóa','Coin nhà đầu tư','Ngày niêm yết']:
-    ['Mã','Giá (BD)','Phiên','Hôm nay','Hôm qua','7 ngày','Lệnh mua / bán','Khối lượng mua / bán','Giao dịch cuối'];
+    currency+' trong AMM','Coin trong AMM','Coin còn khóa','Coin nhà đầu tư','Ngày niêm yết']:
+    ['Mã','Giá ('+currency+')','Phiên','Hôm nay','Hôm qua','7 ngày','Lệnh mua / bán','Khối lượng mua / bán','Giao dịch cuối'];
    marketScroll.replaceChildren(table(columns,rows));
   }
   function refreshPortfolio(){
@@ -1717,7 +1770,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    const previous=button('Trang trước',()=>{historyPage--;refreshTradeHistory();});
    const next=button('Trang sau',()=>{historyPage++;refreshTradeHistory();});
    previous.disabled=historyPage===0;next.disabled=historyPage+1>=pages;
-   const scroll=walletLedger(['Thời điểm','Mã','Lệnh','Số Coin','Giá khớp TB','VAT','BD thanh toán / thực thu'],rows);
+   const scroll=walletLedger(['Thời điểm','Mã','Lệnh','Số Coin','Giá khớp TB','VAT',currency+' thanh toán / thực thu'],rows);
    tradeHistory.replaceChildren(scroll,group(previous,el('span','Trang '+(historyPage+1)+' / '+pages),next));
   }
   const refresh=()=>{
@@ -1728,7 +1781,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
    const quote=el('div',null,'crypto-heading-quote');
    quote.append(el('strong',pool.price==null?'Chờ niêm yết':price(pool.price)),changeLabel(change(pool.price,pool.previous)));
    const identity=el('div',null,'crypto-identity');
-   const name=el('div');name.append(el('small',pool.ticker+' / BD'),el('h3',pool.name));
+   const name=el('div');name.append(el('small',pool.ticker+' / '+currency),el('h3',pool.name));
    identity.append(coinEmblem(pool.ticker),name);
    header.replaceChildren(identity,quote);
    dossier.replaceChildren(el('h3','Hồ sơ '+pool.ticker),el('small','DỰ ÁN HƯ CẤU · '+type),el('strong',issuer),el('p',story),
@@ -1772,7 +1825,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
   const updates=[];
   const ownership=lots.map(lot=>lot.id+':'+lot.status).join(',');
   for (const lot of lots) {
-   const {node:price,read:readPrice}=amountInput(lot.askingPrice||Math.max(1,Math.round(world.propertyValue(lot)*100)/100),{min:.01});
+   const {node:price,read:readPrice}=amountInput(lot.askingPrice||Math.max(1,Math.round(world.propertyValue(lot)*100)/100),{min:.01,monetary:true});
    const facts=el('div');
    const refreshFacts=()=>facts.replaceChildren(landFacts(world,world.landGrid.tile(lot.tileIndex),lot,false));
    refreshFacts();
@@ -1790,7 +1843,7 @@ function openEconomyGameplay(character,appearance,activityFraction,atmospherePan
      })));
     } else controls.push(button('Đăng ký ngành để xây',() => {businessPage='licenses';show('business');}));
    }
-   controls.push(group(field('Giá rao bán', price),button(lot.status==='for_sale'?'Cập nhật giá rao':'Rao bán',()=>{
+   controls.push(group(field('Giá rao bán ('+currency+')',price),button(lot.status==='for_sale'?'Cập nhật giá rao':'Rao bán',()=>{
     const requested=readPrice();
     if(price.reportValidity())transact('list',lot.id,requested);
    })));

@@ -1487,3 +1487,17 @@
 @media(prefers-reduced-motion:reduce){
  .lottery-toast-card{animation-name:lottery-toast-fade}
 }
+
+.play-body>.play-currency-settings{display:grid;gap:14px}
+.play-currency-calculator{
+ display:grid;gap:12px;padding:12px;border:1px solid #cdbb91;border-radius:9px;background:#fbf0d6;
+}
+.play-currency-calculator>.play-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.play-currency-calculator label{min-width:0}
+.play-currency-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.play-currency-values strong{
+ padding:8px 4px;border-radius:6px;background:#dfe9d9;text-align:center;overflow-wrap:anywhere;
+}
+@media(max-width:480px){
+ .wm54-play-only .play-wallet[data-currency="VND"] .cash strong{font-size:clamp(11px,3.1vw,15px)}
+}
