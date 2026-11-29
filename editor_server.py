@@ -1,6 +1,6 @@
 """Thất Nghiệp Về Quê World Map Builder v37 local editor backend.
 Run: python editor_server.py  (127.0.0.1:8054)
-Only the three whitelisted Data JSON names may be saved.
+Only whitelisted Data JSON files may be saved.
 """
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -16,7 +16,7 @@ from threading import Timer
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'Data'
-ALLOWED = {'Asset_setup.json', 'Map_setup.json', 'House_setup.json'}
+ALLOWED = {'Asset_setup.json', 'Map_setup.json', 'House_setup.json', 'Room_setup.json'}
 MAX_BYTES = 24_000_000
 SCAN_LOCK=Lock()
 PUBLIC=False
@@ -50,7 +50,7 @@ class Handler(SimpleHTTPRequestHandler):
         if PUBLIC:
             if endpoint=='/':
                 self.send_response(302);self.send_header('Location','/view/');self.end_headers();return
-            allowed_scripts={'/map_edit_stroke.js','/supplemental_tiles.js','/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/main_appearance.js','/contact_zones.js','/view/index.html','/view/gameplay.css','/view/town-layout.js','/view/economy-v64/index.html','/view/economy-v64/styles.css','/view/economy-v64/ui.js','/view/economy-v64/game-config.js','/view/economy-v64/config.js','/view/economy-v64/land_grid.js','/view/economy-v64/engine.js','/view/gameplay-core.js','/view/gameplay-ui.js','/view/catalog-v64.js','/view/catalog-art.js','/view/economy-v70/config.js','/view/economy-v70/land_grid.js','/view/economy-v70/engine.js','/api/state'}
+            allowed_scripts={'/map_edit_stroke.js','/supplemental_tiles.js','/asset_manifest.js','/asset_manifest.json','/construction_extension.js','/deco_editor.js','/asset_settings.js','/deco_lights.js','/deco_mesh.js','/v29_data.js','/wm38_ground.js','/wm30_menu.js','/wm45_library.js','/game_sim.js','/main_character_settings.js','/main_appearance.js','/contact_zones.js','/view/index.html','/view/gameplay.css','/view/bank-interior.js','/view/room-layout.js','/view/room-layout.css','/Asset/Sprites/Rooms/Bank/catalog.json','/view/town-layout.js','/view/economy-v64/index.html','/view/economy-v64/styles.css','/view/economy-v64/ui.js','/view/economy-v64/game-config.js','/view/economy-v64/config.js','/view/economy-v64/land_grid.js','/view/economy-v64/engine.js','/view/gameplay-core.js','/view/gameplay-ui.js','/view/catalog-v64.js','/view/catalog-art.js','/view/economy-v70/config.js','/view/economy-v70/land_grid.js','/view/economy-v70/engine.js','/api/state'}
             decoded=unquote(endpoint)
             allowed_data=decoded in {'/Data/'+f for f in ALLOWED}
             allowed_image=decoded.startswith(('/Asset/Sprites/', '/view/art/')) and '..' not in decoded.split('/') and Path(decoded).suffix.lower() in {'.png','.jpg','.jpeg','.webp'}
@@ -87,7 +87,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not 0<size<=MAX_BYTES: return self.respond(413,{'ok':False,'error':'JSON vượt giới hạn'})
             request=json.loads(self.rfile.read(size).decode('utf-8'))
             name=request.get('name')
-            if name not in ALLOWED: return self.respond(400,{'ok':False,'error':'Chỉ cho phép 3 file JSON trong Data/'})
+            if name not in ALLOWED: return self.respond(400,{'ok':False,'error':'Tệp JSON này không nằm trong danh sách được phép lưu'})
             payload=request.get('value')
             if not isinstance(payload,dict):return self.respond(400,{'ok':False,'error':'JSON phải là object'})
             DATA.mkdir(parents=True,exist_ok=True)

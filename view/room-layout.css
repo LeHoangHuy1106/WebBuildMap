@@ -1,0 +1,27 @@
+.room-layout-map{position:relative;isolation:isolate;aspect-ratio:16/9;background:#e7aa91}
+.room-layout-floor{
+ position:absolute;inset:auto 0 0;
+ background:
+  linear-gradient(90deg,#754c3b 0 1.3%,#cb956c 1.3% 1.7%,transparent 1.7% 98.3%,#cb956c 98.3% 98.7%,#754c3b 98.7%),
+  linear-gradient(0deg,#663c2d 0 3%,#9c6143 3% 6%,#dfad7b 6% 6.7%,transparent 6.7%),
+  url("/Asset/Sprites/Rooms/Bank/up_013.png") 0 0/50% auto repeat;
+}
+.room-layout-map .room-layout-object{
+ position:absolute;transform:translate(-50%,-100%);display:block;margin:0;padding:0;min-height:0;
+ box-sizing:border-box;border:0;border-radius:0;background:none;color:inherit;
+}
+.room-layout-object img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.room-layout-map button.room-layout-object:is(:hover,:focus-visible){outline:2px solid #ffe3a1;outline-offset:3px}
+.room-layout-map .room-layout-object.room-layout-door{
+ display:grid;place-items:center;border:clamp(3px,.45vw,7px) solid #6f3d29;
+ border-radius:48% 48% 8% 8% / 35% 35% 8% 8%;
+ background:radial-gradient(ellipse at 50% 110%,#d7bb78,#524732 48%,#2d2b24 83%);
+ box-shadow:inset 0 0 0 2px #e5b46f,0 3px 0 #351f16;text-align:center;
+}
+.room-layout-door-arrow{color:#f9e9ac;font-weight:850;font-size:clamp(19px,3vw,55px);text-shadow:0 2px 2px #241b11}
+.room-layout-object-label{
+ position:absolute;left:50%;top:100%;transform:translate(-50%,3px);display:block;
+ padding:3px 6px;border:1px solid #ac854e;border-radius:5px;white-space:nowrap;
+ background:#254937;color:#fff3cf;font:750 clamp(10px,.8vw,15px)/1.15 "Segoe UI",sans-serif;pointer-events:none;
+}
+.room-layout-door .room-layout-object-label{top:auto;bottom:9%;transform:translateX(-50%)}

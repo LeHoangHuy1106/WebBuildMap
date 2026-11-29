@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><base href="../"><link rel="stylesheet" href="view/gameplay.css?v=currency"><script>try{window.wmPlayStorage=window.localStorage}catch{}</script><script>window.WM45_VIEW=true;window.WM54_PLAY_ONLY=new URLSearchParams(location.search).get('play')==='1';if(window.WM54_PLAY_ONLY)document.documentElement.classList.add('wm54-play-only');(()=>{const data=new Map();try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear()}})}catch(e){console.warn('Viewer storage isolation unavailable',e)}})();</script>
+<head><base href="../"><link rel="stylesheet" href="view/gameplay.css?v=bank-gold"><link rel="stylesheet" href="view/room-layout.css?v=1"><script>try{window.wmPlayStorage=window.localStorage}catch{}</script><script>window.WM45_VIEW=true;window.WM54_PLAY_ONLY=new URLSearchParams(location.search).get('play')==='1';if(window.WM54_PLAY_ONLY)document.documentElement.classList.add('wm54-play-only');(()=>{const data=new Map();try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear()}})}catch(e){console.warn('Viewer storage isolation unavailable',e)}})();</script>
 
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Thất Nghiệp Về Quê • World Map Builder</title>
@@ -2721,12 +2721,12 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
 <script src="wm30_menu.js"></script>
 <script src="wm45_library.js?v=71"></script>
 <script src="main_character_settings.js?v=66"></script>
-<script src="game_sim.js?v=66"></script>
+<script src="game_sim.js?v=bank-room-map"></script>
 <script src="main_appearance.js?v=1"></script>
 <script src="contact_zones.js?v=63"></script>
 <script>
  async function loadGameplayEconomy() {
-  for (const path of ['economy-v64/config.js?v=currency','economy-v64/game-config.js','economy-v64/land_grid.js?v=currency','economy-v64/engine.js?v=currency','town-layout.js','gameplay-core.js?v=currency','catalog-v64.js','catalog-art.js','gameplay-ui.js?v=currency']) {
+  for (const path of ['economy-v64/config.js?v=currency','economy-v64/game-config.js','economy-v64/land_grid.js?v=currency','economy-v64/engine.js?v=crypto-phases','town-layout.js','gameplay-core.js?v=currency','catalog-v64.js','catalog-art.js','room-layout.js?v=2','bank-interior.js?v=edit-room','gameplay-ui.js?v=bank-gold']) {
    await new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.onload = resolve;
@@ -2735,6 +2735,7 @@ installAssetBrowser();initialLoad();initBikes();initTrafficLights();updateSimUI(
     document.head.append(script);
    });
   }
+  if(PLAY_BANK_INTERIOR_ENABLED)await RoomLayouts.prepare();
  }
 </script>
 <script>

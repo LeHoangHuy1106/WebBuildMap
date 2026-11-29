@@ -1,0 +1,207 @@
+{
+  "up_001": {
+    "label": "Tường ngân hàng",
+    "width": 796,
+    "height": 314
+  },
+  "up_002": {
+    "label": "Biển ngân hàng",
+    "width": 432,
+    "height": 200
+  },
+  "up_003": {
+    "label": "Bảng giao dịch",
+    "width": 202,
+    "height": 156
+  },
+  "up_004": {
+    "label": "Bảng thông báo",
+    "width": 199,
+    "height": 117
+  },
+  "up_005": {
+    "label": "Đèn treo",
+    "width": 195,
+    "height": 76
+  },
+  "up_006": {
+    "label": "Biển tiền gửi",
+    "width": 143,
+    "height": 96
+  },
+  "up_007": {
+    "label": "Biển vay vốn",
+    "width": 144,
+    "height": 96
+  },
+  "up_008": {
+    "label": "Biển hợp đồng",
+    "width": 145,
+    "height": 96
+  },
+  "up_009": {
+    "label": "Biển tiết kiệm",
+    "width": 144,
+    "height": 96
+  },
+  "up_010": {
+    "label": "Giấy chứng nhận",
+    "width": 82,
+    "height": 92
+  },
+  "up_011": {
+    "label": "Đồng hồ",
+    "width": 86,
+    "height": 87
+  },
+  "up_012": {
+    "label": "Quạt tường",
+    "width": 93,
+    "height": 102
+  },
+  "up_013": {
+    "label": "Gạch sàn",
+    "width": 794,
+    "height": 143
+  },
+  "up_014": {
+    "label": "Quầy giao dịch 1",
+    "width": 224,
+    "height": 234
+  },
+  "up_017": {
+    "label": "Quầy giao dịch 2",
+    "width": 227,
+    "height": 234
+  },
+  "up_023": {
+    "label": "Quầy giao dịch 3",
+    "width": 226,
+    "height": 234
+  },
+  "up_028": {
+    "label": "Quầy giao dịch 4",
+    "width": 226,
+    "height": 234
+  },
+  "up_031": {
+    "label": "Giao dịch viên 1",
+    "width": 141,
+    "height": 183
+  },
+  "up_034": {
+    "label": "Giao dịch viên 2",
+    "width": 124,
+    "height": 181
+  },
+  "up_035": {
+    "label": "Giao dịch viên 3",
+    "width": 130,
+    "height": 170
+  },
+  "up_036": {
+    "label": "Giao dịch viên 4",
+    "width": 131,
+    "height": 181
+  },
+  "up_037": {
+    "label": "Nẹp tường xanh",
+    "width": 472,
+    "height": 31
+  },
+  "up_038": {
+    "label": "Máy giao dịch tự động",
+    "width": 112,
+    "height": 183
+  },
+  "up_039": {
+    "label": "Kệ tờ rơi",
+    "width": 98,
+    "height": 174
+  },
+  "up_040": {
+    "label": "Máy nước",
+    "width": 68,
+    "height": 172
+  },
+  "up_041": {
+    "label": "Thùng rác",
+    "width": 59,
+    "height": 79
+  },
+  "up_042": {
+    "label": "Cây lá lớn",
+    "width": 128,
+    "height": 166
+  },
+  "up_043": {
+    "label": "Cây cảnh",
+    "width": 87,
+    "height": 134
+  },
+  "up_044": {
+    "label": "Chậu hoa",
+    "width": 89,
+    "height": 108
+  },
+  "up_045": {
+    "label": "Cột gỗ trái",
+    "width": 37,
+    "height": 259
+  },
+  "up_046": {
+    "label": "Cột gỗ phải",
+    "width": 37,
+    "height": 259
+  },
+  "up_047": {
+    "label": "Ghế ba chỗ",
+    "width": 270,
+    "height": 98
+  },
+  "up_048": {
+    "label": "Nẹp gỗ",
+    "width": 471,
+    "height": 40
+  },
+  "up_049": {
+    "label": "Ghế hai chỗ",
+    "width": 168,
+    "height": 97
+  },
+  "up_050": {
+    "label": "Biểu tượng ngân hàng",
+    "width": 64,
+    "height": 56
+  },
+  "up_051": {
+    "label": "Vách gỗ",
+    "width": 318,
+    "height": 89
+  },
+  "up_052": {
+    "label": "Biểu tượng tiền gửi",
+    "width": 64,
+    "height": 65
+  },
+  "up_053": {
+    "label": "Biểu tượng vay vốn",
+    "width": 77,
+    "height": 62
+  },
+  "up_054": {
+    "label": "Biểu tượng hợp đồng",
+    "width": 77,
+    "height": 83
+  },
+  "up_055": {
+    "label": "Bảng trống",
+    "width": 108,
+    "height": 71
+  },
+  "up_056": {
+    "label": "Khung trống",
+    "width": 89,
+    "height": 83
+  }
+}

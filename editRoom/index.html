@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Chỉnh bố cục phòng · Khởi Nghiệp</title>
+ <link rel="stylesheet" href="/view/room-layout.css?v=1">
+ <link rel="stylesheet" href="/editRoom/editor.css?v=1">
+ <script defer src="/view/room-layout.js?v=2"></script>
+ <script defer src="/editRoom/editor.js?v=1"></script>
+</head>
+<body>
+ <header class="toolbar">
+  <div class="title"><img src="/view/art/bank.webp" alt=""><h1>Chỉnh bố cục phòng</h1></div>
+  <div class="room-tools">
+   <label>Phòng <select id="rooms"></select></label>
+   <button id="new-room" type="button">Thêm phòng</button>
+  </div>
+  <div class="file-tools">
+   <button id="import" type="button">Nhập JSON</button><input id="file" type="file" accept=".json,application/json" hidden>
+   <button id="export" type="button">Xuất JSON</button>
+   <a href="/view/?play=1&ui=edit-room" target="_blank" rel="noopener">Mở game</a>
+   <button id="save" class="primary" type="button">Lưu bố cục</button>
+  </div>
+ </header>
+ <main class="workspace">
+  <aside class="panel palette">
+   <h2>Bộ sprite</h2>
+   <label for="search">Tìm sprite</label><input id="search" type="search" placeholder="Ghế, máy giao dịch…">
+   <div id="assets" class="assets"></div>
+  </aside>
+  <section class="stage-panel">
+   <div class="stage-tools">
+    <h2 id="room-title"></h2>
+    <div>
+     <button id="undo" type="button" title="Hoàn tác (Ctrl+Z)">Hoàn tác</button>
+     <label>Zoom <input id="zoom" type="range" min="100" max="250" value="100" step="10"></label>
+     <button id="fit" type="button">Vừa khung</button>
+     <label><input id="grid" type="checkbox"> Lưới</label>
+    </div>
+   </div>
+   <div id="viewport" class="viewport">
+    <div id="scene" class="room-layout-map" role="group" aria-label="Bản đồ phòng"></div>
+   </div>
+   <p>Chọn hoặc kéo vật thể trên bản đồ. Phím mũi tên dịch vật thể, phím Delete xóa vật thể đang chọn.</p>
+   <p id="status" role="status"></p>
+  </section>
+  <aside class="panel inspector">
+   <h2>Thuộc tính</h2>
+   <details>
+    <summary>Thông tin phòng</summary>
+    <div id="room-fields" class="form-grid"></div>
+   </details>
+   <label for="objects">Vật thể trong phòng</label><select id="objects"></select>
+   <p id="empty">Chọn một vật thể để chỉnh vị trí, kích thước và hành động.</p>
+   <div id="object-fields" class="form-grid"></div>
+   <div class="selection-tools">
+    <button id="duplicate" type="button" disabled>Nhân đôi</button>
+    <button id="remove" type="button" disabled>Xóa vật thể</button>
+   </div>
+  </aside>
+ </main>
+ <dialog id="create-room">
+  <form method="dialog" id="create-form">
+   <h2>Thêm phòng</h2>
+   <label>Tên phòng <input id="room-name" maxlength="90" required></label>
+   <label><input id="copy-room" type="checkbox"> Sao chép bố cục phòng hiện tại</label>
+   <div class="selection-tools"><button type="button" id="cancel-create">Hủy</button><button class="primary">Tạo phòng</button></div>
+  </form>
+ </dialog>
+</body>
+</html>

@@ -197,7 +197,7 @@ class EconomySim {
    const quantity=Math.min(p.lockedCoin,bd/price);
    g.cash=round(g.cash-bd);g.cryptoReserve=round(g.cryptoReserve-bd);g.cryptoFundingBD=round(g.cryptoFundingBD+bd);
    p.seedBD=round(p.seedBD+bd);p.reserveBD=round(p.reserveBD+bd);p.reserveCoin+=quantity;p.lockedCoin=Math.max(0,p.lockedCoin-quantity);
-   if(initial){p.initialSeedBD=bd;p.launchDay=this.day;p.price=p.previous=p.openingPrice;p.history=[{day:this.day,price:p.price}];}
+   if(initial){p.initialSeedBD=bd;p.launchDay=this.day;p.launchPhase=this.phase;p.price=p.previous=p.openingPrice;p.history=[{day:this.day,price:p.price}];}
    else {p.topupBD=round(p.topupBD+bd);/* matched liquidity preserves spot price; K increases */p.price=p.reserveBD/p.reserveCoin;this.cryptoHistoryPoint(p);}
    entries.push({ticker:p.ticker,bd,qty:quantity,initial});
   }
@@ -213,9 +213,18 @@ class EconomySim {
    this.cryptoHistoryPoint(p);
   }
  }
- cryptoHistoryPoint(p){
+ cryptoHistoryPoint(p,tradeBD=0){
   const last=p.history.at(-1);
-  if(last?.day===this.day)last.price=p.price;else appendHistory(p.history,{day:this.day,price:p.price});
+  if(last?.day===this.day){
+   last.open??=last.price;
+   last.high=Math.max(last.high??last.price,p.price);
+   last.low=Math.min(last.low??last.price,p.price);
+   last.price=p.price;
+   last.volumeBD=(last.volumeBD??0)+tradeBD;
+  }else{
+   const open=last?.price??p.price;
+   appendHistory(p.history,{day:this.day,price:p.price,open,high:Math.max(open,p.price),low:Math.min(open,p.price),volumeBD:tradeBD});
+  }
  }
  cryptoValue(o){return round(o.cryptoHoldings.reduce((s,q,i)=>s+q*(this.crypto.pools[i].price??0),0));}
  cryptoSellQuote(o,i,qty){
@@ -259,14 +268,27 @@ class EconomySim {
   return this.cryptoFinish(o,p,'sell',q.qty,q.bd);
  }
  cryptoFinish(o,p,side,qty,bd){
-  p.price=p.reserveBD/p.reserveCoin;this.cryptoHistoryPoint(p);
+  const open=p.price;
+  p.price=p.reserveBD/p.reserveCoin;this.cryptoHistoryPoint(p,bd);
   const trade={day:this.day,phase:this.phase,ownerId:o.id,ticker:p.ticker,side,qty,bd,price:p.price};
   prependHistory(this.crypto.trades,trade);
   if(o.isUser)this.crypto.userTrades.push(trade);
   if(side==='buy'){p.dayBuyCount++;p.dayBuyBD=round(p.dayBuyBD+bd);}
   else {p.daySellCount++;p.daySellBD=round(p.daySellBD+bd);}
   p.lastTradeDay=this.day;p.lastTradePhase=this.phase;
-  appendHistory(p.tradeHistory,{day:this.day,phase:this.phase,price:p.price});
+  appendHistory(p.tradeHistory,{day:this.day,phase:this.phase,price:p.price,open,bd});
+  const phases=p.phaseHistory??=[];
+  const last=phases.at(-1);
+  if(last?.day===this.day&&last.phase===this.phase){
+   last.price=p.price;
+   last.high=Math.max(last.high,p.price);
+   last.low=Math.min(last.low,p.price);
+   last.volumeBD+=bd;
+  }else{
+   phases.push({day:this.day,phase:this.phase,price:p.price,open,
+    high:Math.max(open,p.price),low:Math.min(open,p.price),volumeBD:bd});
+   if(phases.length>100)phases.shift();
+  }
   return {ok:true,...trade};
  }
  // Sell only enough to cover a real cash requirement. At insolvency even dust is returned.

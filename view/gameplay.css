@@ -1020,73 +1020,145 @@
 .play-modal.play-phone.play-bank-screen header :is(.play-phone-back,.play-phone-close):hover{background:#426552}
 .play-bank-screen .play-body{flex:1;min-height:0;background:radial-gradient(ellipse at 40% 0,#ede8cc,#d6e3d5)}
 .play-phone.play-bank-screen[data-screen="bank"] .play-body{grid-template-columns:minmax(0,1fr)}
-.bank-dashboard{display:grid;gap:20px;width:min(100%,1480px);margin-inline:auto}
+.play-bank-screen[data-screen="bank"] .play-phone-screen{
+ background:
+  linear-gradient(180deg,#36201017,transparent 23%,transparent 70%,#40251240),
+  url("art/bank-lobby.webp") center / cover no-repeat,#805439;
+}
+.play-modal.play-phone[data-screen="bank"] .play-phone-screen>header{
+ min-height:clamp(78px,8vw,116px);padding:8px clamp(12px,2vw,30px);
+ grid-template-columns:clamp(44px,6vw,86px) minmax(0,1fr) clamp(44px,6vw,86px);
+ background:linear-gradient(#201b1673,transparent);border:0;
+}
+.play-modal.play-phone[data-screen="bank"] .play-phone-screen>header h2{
+ position:relative;display:flex;align-items:center;justify-content:center;justify-self:center;gap:clamp(7px,1vw,16px);
+ width:min(100%,610px);margin:0;padding:5px clamp(6px,1.8vw,26px);
+ border:clamp(3px,.38vw,6px) solid #ecc17a;border-radius:clamp(12px,1.6vw,26px);
+ box-shadow:0 0 0 2px #50301c,0 4px 0 7px #95552e,0 5px 0 9px #59321f,inset 0 3px 5px #ccda9c35;
+ background:radial-gradient(ellipse at 48% 0,#28604b,#133c2f 75%);color:#fff0d4;
+ text-shadow:0 3px 0 #34251b,0 4px 4px #17291f;white-space:nowrap;
+ font:850 clamp(18px,3.05vw,56px)/1.08 "Segoe UI",sans-serif;
+}
+.play-modal.play-phone[data-screen="bank"] header h2 .play-art{
+ width:clamp(30px,4.65vw,82px);height:auto;aspect-ratio:1;object-fit:contain;
+ filter:drop-shadow(0 2px 2px #071d12a8);
+}
+.play-modal.play-phone[data-screen="bank"] .play-phone-screen>header :is(.play-phone-back,.play-phone-close){
+ width:100%;height:clamp(42px,4.4vw,66px);padding:0;border:2px solid #f4c77c;
+ border-radius:13px;background:linear-gradient(#3b6e51,#193b2c);
+ color:#ffecbb;box-shadow:inset 0 0 0 2px #9b7148,0 3px 0 2px #452917;
+ text-shadow:0 2px 1px #452917;font-size:clamp(20px,2.4vw,39px);line-height:1;
+}
+.play-modal.play-phone[data-screen="bank"] .play-phone-screen>header .play-phone-close{
+ width:clamp(42px,4.4vw,66px);justify-self:end;
+}
+.play-modal.play-phone[data-screen="bank"] .play-phone-screen>header button:hover{background:linear-gradient(#4d8461,#254d3a)}
+.play-modal.play-phone.play-bank-screen[data-screen="bank"] .play-body{
+ align-content:start;background:none;padding:clamp(14px,2vw,32px) clamp(14px,2.8vw,44px) 26px;
+}
+.bank-dashboard{
+ display:grid;gap:clamp(13px,1.6vw,28px);min-width:0;
+ width:min(100%,clamp(950px,70vw,1360px));margin-inline:auto;
+ padding:clamp(14px,2.1vw,38px);border:clamp(5px,.65vw,10px) solid #19513f;
+ border-radius:clamp(20px,2.6vw,42px);outline:2px solid #efc985;
+ background:radial-gradient(ellipse at 50% 30%,#fff0d7,#efd1a9);
+ box-shadow:inset 0 0 0 2px #fff3d7,inset 0 0 0 5px #ba8756,0 0 0 5px #8d512d,0 8px 0 7px #513019,0 21px 38px #41281475;
+}
 .bank-dashboard>[hidden]{display:none}
 .bank-lobby-summary{
- display:grid;grid-template-columns:minmax(0,530px) minmax(0,430px);align-items:stretch;justify-content:center;
- gap:clamp(16px,4vw,52px);padding:clamp(14px,2.6vw,32px);
- border:1px solid #b9c3a1;border-radius:16px;
- background:radial-gradient(ellipse at 22% 0,#f9f4df,#e4eadb 74%);
+ display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch;
+ gap:clamp(12px,1.75vw,30px);padding-inline:clamp(0px,1.05vw,20px);
 }
-.bank-metrics{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.bank-lobby-summary .town-bank-card{
+ max-width:none;min-width:0;min-height:clamp(198px,17vw,325px);aspect-ratio:auto;
+ justify-content:flex-start;gap:clamp(5px,.65vw,11px);padding:clamp(14px,2vw,34px);
+ border:2px solid #103b29;border-radius:clamp(14px,1.6vw,26px);color:#fff1cf;
+ background:
+  radial-gradient(ellipse at 111% 111%,#126b4f 0 23%,transparent 23.4%),
+  radial-gradient(ellipse at 105% 117%,#43995a 0 32%,transparent 32.4%),
+  radial-gradient(ellipse at 90% 8%,#257e61,transparent 57%),
+  linear-gradient(133deg,#134c3d,#093a2d);
+ box-shadow:inset 0 2px 3px #a0d37c,inset 0 -3px 0 #092c2180,0 4px 0 #aa765050;
+}
+.bank-lobby-summary .town-bank-card h3{
+ position:relative;z-index:1;padding-right:14%;color:inherit;
+ font-size:clamp(18px,2.15vw,38px);line-height:1.12;text-shadow:0 2px 2px #153529;
+}
+.bank-lobby-summary .town-bank-card img{width:clamp(43px,5vw,88px);top:6%;right:5%}
+.bank-lobby-summary .town-card-chip{
+ width:clamp(30px,3.2vw,56px);margin-block:clamp(2px,.55vw,10px);
+ border:1px solid #9c5e19;box-shadow:inset 0 1px 2px #fff6b2,0 2px 1px #073b2c;
+ background:repeating-linear-gradient(0deg,#b97f34 0 1px,transparent 1px 34%),linear-gradient(135deg,#fff0a4,#e3a23c);
+}
+.play-modal .bank-lobby-summary .town-bank-card small{color:#c3e0bb;font-size:clamp(10px,1vw,16px);letter-spacing:.04em}
+.bank-lobby-summary .town-bank-card strong{
+ color:#ffe89c;text-shadow:0 3px 1px #362e18;font-size:clamp(25px,3vw,54px);overflow-wrap:anywhere;
+}
+.bank-lobby-summary .town-bank-card p{margin-top:auto;font-size:clamp(13px,1.25vw,23px);font-weight:750;overflow-wrap:anywhere}
+.bank-metrics{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.15vw,19px)}
 .bank-metrics>div{
- min-width:0;display:grid;align-content:center;gap:8px;
- padding:clamp(12px,2vw,22px);border:1px solid #c8bb95;border-radius:10px;background:#fbf5e5;color:#244739;
+ min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(7px,1.35vw,24px);
+ padding:clamp(10px,1.6vw,28px);border:2px solid #b99069;border-radius:clamp(10px,1.5vw,25px);
+ background:linear-gradient(145deg,#fff5e2,#f5dcba);color:#173f31;
+ box-shadow:inset 0 2px 1px #fffdf3,0 4px 0 #ac815966;
 }
-.bank-metrics .play-art-label{padding:0;background:none}
-.bank-metrics .play-art{width:32px;height:32px}
-.bank-metrics>div>strong{font-size:clamp(17px,2.5vw,32px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.bank-services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bank-metrics .play-art{width:clamp(34px,4.8vw,84px);height:auto;aspect-ratio:1;object-fit:contain}
+.bank-metric-copy{display:grid;gap:5px;font-size:clamp(14px,1.5vw,25px);font-weight:800;min-width:0}
+.bank-metric-copy>strong{font-size:clamp(17px,2.2vw,39px);line-height:1.06;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bank-services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1vw,17px)}
 .play-bank-screen .bank-services button.bank-service{
- position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px;
- min-width:0;min-height:124px;padding:15px clamp(12px,1.8vw,27px);text-align:left;
- border:1px solid #c6ad76;border-radius:13px;background:linear-gradient(145deg,#fff8e6,#f1e3c2);
- color:#24493a;box-shadow:0 4px 10px #3a4c3020;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:5px clamp(5px,.8vw,12px);
+ min-width:0;min-height:clamp(124px,10.5vw,185px);padding:clamp(9px,1.2vw,20px);
+ border:2px solid #b18a61;border-radius:clamp(12px,1.55vw,27px);text-align:left;
+ background:linear-gradient(155deg,#fff8e9,#f6dcba);color:#143e30;
+ box-shadow:inset 0 2px 1px #fffdf4,0 5px 0 #9c704b80;transition:transform 140ms ease,background 140ms ease;
 }
 .bank-service .play-art{
- width:clamp(42px,3.6vw,62px);height:auto;aspect-ratio:1;padding:8px;
- border:1px solid #ddc891;border-radius:13px;background:#f9edcc;
+ grid-column:1/-1;justify-self:center;width:clamp(42px,5vw,83px);height:auto;aspect-ratio:1;
+ object-fit:contain;filter:drop-shadow(0 3px 1px #784c3b45);
 }
 .bank-service-copy{min-width:0;display:grid;justify-items:start;gap:5px}
-.bank-service-copy strong{font-size:clamp(17px,1.4vw,25px);line-height:1.15}
-.bank-service-copy small{font-size:14px;color:#4c5f50}
-.bank-service-arrow{font-size:29px;line-height:1;color:#755d36}
-.play-bank-screen .bank-services button.bank-service:enabled:hover{
- border-color:#668268;background:linear-gradient(145deg,#f9f7e4,#dce8d6);
-}
-.play-bank-screen .bank-services button.bank-service:disabled{
- opacity:1;cursor:default;background:#efece0;border-color:#c8c3af;color:#45554b;
-}
+.bank-service-copy strong{font-size:clamp(15px,1.55vw,27px);line-height:1.1}
+.play-modal .bank-service-copy small{font-size:clamp(12px,1.02vw,17px);line-height:1.2;color:#55493a}
+.bank-service-arrow{align-self:start;color:#22503d;font-size:clamp(23px,2vw,34px);line-height:.9}
+.play-bank-screen .bank-services button.bank-service:enabled:hover{transform:translateY(-2px);background:linear-gradient(155deg,#fff9e7,#f8e8b7);border-color:#65856a}
+.play-bank-screen .bank-services button.bank-service:enabled:active{transform:translateY(3px)}
+.play-bank-screen .bank-services button.bank-service:disabled{opacity:1;cursor:default;color:#355042}
 .bank-service:disabled .bank-service-arrow{visibility:hidden}
-.bank-service-copy .bank-maintenance-badge{
- padding:3px 8px;border:1px solid #d3ad5e;border-radius:5px;background:#fae7b3;color:#664616;font-weight:750;
+.play-modal .bank-service-copy .bank-maintenance-badge{
+ padding:3px 8px;border:1px solid #bb842d;border-radius:6px;background:#ffd677;color:#5d3415;font-weight:800;
 }
 .bank-savings-panel{display:grid;justify-items:center;gap:8px;text-align:center;padding-block:25px}
 .bank-savings-panel .play-art{width:42px;height:42px}
 .bank-savings-panel :is(h3,p){margin:0}
-@media(max-width:1150px){
+@media(min-width:1200px){
+ .bank-dashboard{transform:translateX(1vw)}
+}
+@media(max-width:930px){
  .bank-services{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:850px){
- .play-bank-screen .bank-services button.bank-service{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;text-align:center}
- .bank-service-copy{justify-items:center}
- .bank-service-arrow{display:none}
-}
 @media(max-width:700px){
+ .play-modal.play-phone[data-screen="bank"] .play-phone-screen>header{
+  min-height:64px;padding-inline:10px;grid-template-columns:42px minmax(0,1fr) 42px;gap:10px;
+ }
+ .play-modal.play-phone[data-screen="bank"] .play-phone-screen>header h2{width:min(100%,270px)}
+ .bank-lobby-summary{grid-template-columns:minmax(0,1fr);gap:10px;padding-inline:0}
+ .bank-metrics{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+ .bank-metrics>div{padding:7px;gap:4px}
+ .bank-metrics .play-art{width:clamp(20px,5vw,32px)}
+ .bank-metric-copy{font-size:12px}
+ .bank-metric-copy>strong{font-size:clamp(13px,3.2vw,20px)}
+ .bank-contract-panel>.bank-toolbar>select{width:100%}
  .bank-services{grid-template-columns:minmax(0,1fr);gap:10px}
  .play-bank-screen .bank-services button.bank-service{
-  grid-template-columns:auto minmax(0,1fr) auto;justify-items:stretch;gap:12px;
-  min-height:76px;padding:10px 14px;text-align:left;
+  grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;
+  min-height:66px;padding:8px 11px;
  }
- .bank-service-copy{justify-items:start}
- .bank-service-copy strong{font-size:18px}
- .bank-service-arrow{display:block}
- .bank-lobby-summary{grid-template-columns:minmax(0,440px);gap:12px;padding:12px}
- .bank-metrics{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:8px}
- .bank-metrics>div{display:grid;gap:6px;padding:8px}
- .bank-metrics .play-art{width:24px;height:24px}
- .bank-contract-panel>.bank-toolbar>select{width:100%}
+ .bank-service .play-art{grid-column:auto;width:42px}
+ .bank-service-copy strong{font-size:16px}
+ .bank-service-arrow{align-self:center}
 }
+@media(prefers-reduced-motion:reduce){.play-bank-screen .bank-services button.bank-service{transition:none}}
 .bank-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .bank-toolbar select{width:auto;max-width:100%}
 .bank-contracts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
@@ -1500,4 +1572,531 @@
 }
 @media(max-width:480px){
  .wm54-play-only .play-wallet[data-currency="VND"] .cash strong{font-size:clamp(11px,3.1vw,15px)}
+}
+
+.play-modal.play-phone[data-screen="bank"] .play-phone-screen>header{
+ grid-template-columns:minmax(100px,1fr) minmax(0,610px) minmax(100px,1fr);
+}
+.play-modal.play-phone[data-screen="bank"] header .play-phone-back{max-width:86px}
+.play-bank-screen.play-bank-interior[data-screen="bank"] .play-phone-screen{
+ background:radial-gradient(ellipse at 50% 5%,#45614d,#1e352a 75%);
+}
+.play-modal.play-phone.play-bank-screen.play-bank-interior[data-screen="bank"] .play-body{
+ position:absolute;inset:0;display:block;padding:0;overflow:hidden;
+}
+.play-modal.play-phone.play-bank-interior[data-screen="bank"] .play-phone-screen>header{display:none}
+.play-bank-interior .play-message{
+ position:absolute;z-index:4;inset:calc(var(--play-top,14px) + var(--play-wallet-height,68px) + 10px) 12px auto;max-width:620px;margin-inline:auto;text-align:center;
+}
+.bank-interior{position:relative;width:100%;height:100%;min-width:0}
+.bank-interior:focus{outline:none}
+.bank-interior-viewport{
+ position:absolute;inset:0;overflow:auto;touch-action:pan-x pan-y;
+ scrollbar-width:none;overscroll-behavior:contain;background:#8a5133;
+}
+.bank-interior-scene{width:max(114%,202dvh)}
+.bank-interior-player{
+ position:absolute;width:8.2%;height:auto;
+ transform:translate(-50%,-92.708%);pointer-events:none;
+}
+.bank-interior-target{
+ position:absolute;width:22px;height:10px;border:2px solid #fff2aa;border-radius:50%;
+ transform:translate(-50%,-50%);background:#2d665866;pointer-events:none;
+}
+.play-bank-screen .bank-counter-sheet{width:min(735px,calc(100% - 22px))}
+.bank-counter-body{padding:clamp(12px,2vw,22px)}
+.bank-counter-body .bank-contract-panel{margin:0;box-shadow:none}
+.play-bank-screen .bank-counter-contracts{width:min(1080px,calc(100% - 22px))}
+.bank-counter-dashboard{width:100%;transform:none;padding:clamp(10px,1.6vw,22px);border-width:5px}
+.bank-counter-dashboard .bank-lobby-summary{padding-inline:0}
+.bank-counter-dashboard .town-bank-card{min-height:180px;padding:clamp(12px,1.5vw,24px);gap:7px}
+.bank-counter-dashboard .town-bank-card h3{font-size:clamp(17px,1.9vw,30px)}
+.bank-counter-dashboard .town-bank-card>strong{font-size:clamp(23px,2.9vw,44px)}
+.bank-counter-dashboard .town-card-chip{width:clamp(30px,3vw,44px);margin-block:4px}
+.play-modal.play-bank-interior .play-wallet-value small{color:#e1dec1}
+.bank-counter-dashboard .bank-metrics .play-art{width:clamp(22px,3.7vw,54px)}
+.bank-counter-account{
+ display:grid;gap:7px;padding:16px;border:1px solid #c4ae7b;border-radius:10px;
+ background:linear-gradient(135deg,#f9efdb,#f1e2c3);color:#254637;
+}
+.bank-counter-account strong{font-size:clamp(23px,4vw,36px);overflow-wrap:anywhere}
+.bank-counter-loans{display:grid;gap:9px}
+.play-bank-screen .bank-counter-loans button{min-height:45px}
+@media(max-width:700px){
+ .play-modal.play-phone[data-screen="bank"] .play-phone-screen>header{
+  grid-template-columns:42px minmax(0,1fr) minmax(80px,auto);
+ }
+
+
+}
+
+/* Sàn Tiền số */
+.play-crypto-screen {
+ --exchange-ink:#12372a;
+ --exchange-green:linear-gradient(155deg,#24694e,#0c392f 80%);
+ --exchange-paper:linear-gradient(145deg,#fff3d8,#f3dfb9);
+ --exchange-trim:#eab962;
+ --exchange-edge:inset 0 0 0 2px #fff3c974,0 3px 0 #58381f70;
+}
+.play-modal.play-phone.play-crypto-screen .play-phone-screen {
+ background:#10362f;
+}
+.play-modal.play-phone.play-crypto-screen[data-screen="crypto"]:not([data-crypto-page="portfolio"]) .play-phone-screen {
+ background:linear-gradient(#39291020,#42290815),url("art/bank-lobby.webp") center/cover no-repeat;
+}
+.play-modal.play-phone.play-crypto-screen header {
+ background:linear-gradient(#11322699,#10281b36);border:0;box-shadow:none;
+ grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;
+}
+.play-modal.play-phone.play-crypto-screen header h2,
+.play-modal.play-phone.play-crypto-screen header :is(.play-phone-back,.play-phone-close) {
+ background:var(--exchange-green);border:2px solid var(--exchange-trim);
+ color:#fff2cb;box-shadow:inset 0 0 0 2px #488469,0 3px 0 #814721,0 5px 10px #25160e75;
+}
+.play-modal.play-phone.play-crypto-screen header h2 {
+ font-family:inherit;font-weight:850;border-radius:16px;text-shadow:0 2px 2px #10241c;
+}
+.play-modal.play-phone.play-crypto-screen header h2::before {content:none}
+.play-crypto-screen header h2 .play-art {width:1.35em;height:1.35em}
+.play-modal.play-phone.play-crypto-screen header :is(.play-phone-back,.play-phone-close) {
+ width:49px;height:49px;border-radius:13px;font-size:25px;
+}
+.play-phone.play-crypto-screen[data-screen="crypto"] .play-body {background:transparent;padding:12px clamp(9px,3vw,58px) 26px}
+.play-crypto-screen .crypto-shell {
+ display:grid;gap:10px;width:min(100%,1560px);min-width:0;margin:0 auto;padding:9px;
+ color:#fff2cc;background:var(--exchange-green);border:3px solid var(--exchange-trim);border-radius:24px;
+ box-shadow:inset 0 0 0 3px #0b382b,inset 0 0 0 5px #4b8865,0 5px 0 #523219,0 12px 30px #291b1457;
+}
+.play-crypto-screen .crypto-shell>[hidden] {display:none}
+.play-crypto-screen .crypto-topbar {
+ width:100%;margin:0;padding:7px 10px;background:#103a2b70;border:1px solid #80aa75;
+ border-radius:14px;box-shadow:inset 0 2px #b8d9a336;
+}
+.play-crypto-screen .crypto-actions button {
+ background:var(--exchange-green);border:1px solid #89a36d;border-radius:10px;
+ color:#fff3cd;text-shadow:0 1px #102219;box-shadow:inset 0 0 0 2px #9fc38630,0 2px 0 #081e16;
+}
+.play-crypto-screen .crypto-actions button[aria-pressed="true"],
+.play-crypto-screen .crypto-chart-entry button:not(.play-primary) {
+ background:linear-gradient(#fff3c5,#f3c674);border-color:#f5c469;color:#3d2a13;
+ text-shadow:none;box-shadow:inset 0 0 0 2px #fff9d7,0 2px 0 #8e6132;
+}
+.play-crypto-screen .crypto-available {background:var(--exchange-green);border:2px solid var(--exchange-trim);box-shadow:inset 0 0 0 2px #abc89855}
+.play-crypto-screen .crypto-available strong {color:#fff2cc}
+.play-crypto-screen :is(.crypto-market-report,.crypto-wallet-page,.crypto-overview,.crypto-watchlist,.crypto-chart-card) {
+ color:var(--exchange-ink);background:var(--exchange-paper);border:2px solid #d4a56b;
+ border-radius:17px;box-shadow:var(--exchange-edge);
+}
+.play-crypto-screen :is(.crypto-market-report,.crypto-wallet-page,.crypto-overview) {width:100%;margin:0;padding:clamp(10px,1.4vw,22px)}
+.play-crypto-screen :is(.crypto-market-heading,.crypto-wallet-heading,.crypto-watchlist) h3 {
+ display:flex;align-items:center;gap:9px;margin:0;color:var(--exchange-ink);font-weight:850;
+}
+.play-crypto-screen :is(.crypto-market-heading,.crypto-wallet-heading,.crypto-watchlist) h3 .play-art {width:1.45em;height:1.45em}
+.play-crypto-screen .crypto-wallet-heading h3 {
+ padding:7px 14px;color:#fff1c9;background:var(--exchange-green);border:2px solid var(--exchange-trim);
+ border-radius:12px;box-shadow:inset 0 0 0 2px #49846a,0 2px 0 #895a2d;
+}
+.play-crypto-screen :is(.crypto-market-scroll,.crypto-wallet-ledger,.crypto-dossier .play-table) {
+ border:1px solid #bd8d45;border-radius:12px;background:#fff1d4;
+}
+.play-crypto-screen .crypto-market-scroll {max-height:min(62dvh,610px)}
+.play-crypto-screen :is(.crypto-market-scroll,.crypto-wallet-ledger,.crypto-dossier) .play-table th {
+ background:#1a513a;color:#fff2cd;
+}
+.play-crypto-screen .play-body :is(.crypto-market-scroll,.crypto-portfolio-scroll) .play-table {font-size:clamp(12px,1vw,16px)}
+.play-crypto-screen :is(.crypto-market-scroll,.crypto-portfolio-scroll) :is(th,td) {padding:8px 10px}
+.play-crypto-screen .crypto-market-scroll .crypto-position-symbol {background:#255f42;border-color:#397958;color:#fff3d0}
+.play-crypto-screen .crypto-overview-hero {
+ position:relative;overflow:hidden;min-height:172px;padding-left:clamp(137px,15vw,230px);
+ background:radial-gradient(ellipse at bottom right,#52a06271,transparent 48%),var(--exchange-green);
+ border:2px solid var(--exchange-trim);box-shadow:var(--exchange-edge);
+}
+.crypto-overview-teller {position:absolute;left:3%;bottom:-9px;width:clamp(105px,13vw,200px);height:99%;object-fit:contain;object-position:bottom}
+.play-crypto-screen .crypto-overview-heading h3 {font-weight:850}
+.play-crypto-screen .crypto-overview-reserve {border:2px solid var(--exchange-trim);background:#0e3b2d8c}
+.play-crypto-screen .crypto-overview-reserve strong {font-size:clamp(22px,2.8vw,46px)}
+.play-crypto-screen .crypto-overview-card {background:var(--exchange-paper);box-shadow:var(--exchange-edge);border-color:#c69d6b}
+.play-crypto-screen .crypto-wallet-value {background:var(--exchange-green);border:2px solid var(--exchange-trim);box-shadow:inset 0 0 0 2px #81ad79,0 3px 0 #9d713b}
+.play-crypto-screen .crypto-wallet-stats {gap:9px;border:0;background:none;overflow:visible}
+.play-crypto-screen .crypto-wallet-stat {
+ border:1px solid #d2a66c;border-radius:12px;background:var(--exchange-paper);box-shadow:var(--exchange-edge);
+}
+.play-crypto-screen .crypto-wallet-tabs button[aria-pressed="true"] {
+ background:var(--exchange-green);border-color:var(--exchange-trim);box-shadow:0 2px 0 #926834;
+}
+.play-crypto-screen .crypto-terminal {width:100%;margin:0;gap:10px}
+.play-crypto-screen .crypto-watchlist {min-width:0;align-content:start;padding:12px}
+.play-crypto-screen .crypto-symbols {scrollbar-color:#c89351 #fff0d0}
+.play-phone.play-crypto-screen .crypto-symbol {min-height:46px}
+.play-phone.play-crypto-screen .crypto-symbol[aria-pressed="true"] {
+ background:var(--exchange-green);color:#fff2cd;border-color:#bda85f;box-shadow:inset 0 0 0 2px #74a67c88;
+}
+.play-crypto-screen .crypto-symbol[aria-pressed="true"] small {color:#f8e4b9}
+.play-crypto-screen .crypto-symbol .crypto-move {background:#ffefca;border-radius:5px;padding-inline:4px}
+.crypto-symbol .crypto-watch-quote {font-size:12px}
+.play-crypto-screen .crypto-detail-back {min-height:34px;background:var(--exchange-green);color:#fff2cd;border-color:var(--exchange-trim)}
+.play-crypto-screen .crypto-chart-card {padding:9px}
+.play-crypto-screen .crypto-chart-heading {
+ padding:8px 12px;background:var(--exchange-green);color:#fff2cc;border-radius:10px;min-width:0;
+}
+.play-crypto-screen .crypto-chart-heading h3 {font-size:clamp(18px,2vw,31px);color:inherit}
+.crypto-chart-layout {display:grid;grid-template-columns:minmax(0,2.2fr) minmax(220px,1fr);gap:9px}
+.crypto-chart-plot {min-width:0;background:var(--exchange-green);border:1px solid #508264;border-radius:11px;padding:9px}
+.crypto-chart-plot select {max-width:100%;margin-bottom:5px}
+.crypto-coin-facts {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;margin:0;padding:9px 11px;gap:0 8px;
+ background:#fff1d6;border:1px solid #d5a773;border-radius:11px;
+}
+.crypto-coin-facts :is(dt,dd) {margin:0;padding:7px 0;border-bottom:1px solid #ddc29c}
+.crypto-coin-facts dt {display:flex;align-items:center;gap:5px}
+.crypto-coin-facts dd {text-align:right;align-content:center;font-weight:750;font-variant-numeric:tabular-nums}
+.crypto-coin-facts .play-art,.crypto-chart-entry .play-art {width:24px;height:24px}
+.play-crypto-screen .crypto-detail-quotes {max-height:230px}
+.play-crypto-screen .crypto-chart-entry button {display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.play-crypto-screen .crypto-chart-entry button.play-primary {
+ background:var(--exchange-green);color:#fff2cc;border:2px solid var(--exchange-trim);box-shadow:inset 0 0 0 2px #67a17b8c,0 2px 0 #8e6132;
+}
+.play-crypto-screen[data-screen="crypto"] .play-body>.crypto-sheet {
+ background:var(--exchange-green);border:3px solid var(--exchange-trim);border-radius:18px;
+ box-shadow:inset 0 0 0 2px #8cae78,0 9px 40px #081811ad;padding:8px;
+}
+.play-crypto-screen .crypto-sheet::backdrop {background:#0a231dcc;backdrop-filter:blur(4px)}
+.play-crypto-screen .crypto-sheet-header {background:transparent;color:#fff2cc}
+.play-crypto-screen .crypto-sheet-header h3 {font-size:clamp(20px,2.3vw,32px);margin-inline:auto;color:inherit}
+.play-crypto-screen .crypto-sheet>.play-box {width:100%;border:1px solid #deb779;border-radius:12px;background:var(--exchange-paper)}
+.crypto-project-profile {display:flex;gap:14px;align-items:center}
+.crypto-project-profile .crypto-emblem {width:clamp(48px,7vw,88px);height:clamp(48px,7vw,88px);border-radius:17px}
+.crypto-project-profile h4 {margin:3px 0;font-size:clamp(20px,2.4vw,33px);line-height:1.15;color:var(--exchange-ink)}
+.crypto-dossier .play-table {overflow:hidden;margin-top:7px}
+.play-modal.play-crypto-screen.play-receipt-review .play-body {background:radial-gradient(ellipse at top,#215a42,#0c3129 70%)}
+.play-crypto-screen.play-receipt-review .play-payment-desk {
+ width:min(100%,1140px);padding:clamp(12px,2vw,28px);border:3px solid var(--exchange-trim);
+ border-radius:23px;background:var(--exchange-green);box-shadow:inset 0 0 0 3px #529072,0 12px 34px #071c18;
+}
+.play-crypto-screen.play-receipt-review .play-payment-receipt {
+ min-height:0;background:var(--exchange-paper);border:2px solid #e7ba70;color:var(--exchange-ink);
+}
+.play-crypto-screen.play-receipt-review .play-payment-receipt h3 {color:var(--exchange-ink);text-align:center}
+.play-crypto-screen.play-receipt-review .play-payment-receipt>small {text-align:center;font-weight:800}
+.play-crypto-screen.play-receipt-review .play-payment-total {
+ border:3px solid var(--exchange-trim);background:var(--exchange-green);box-shadow:inset 0 0 0 3px #4d8e6f,0 5px 0 #8c5626;
+}
+.play-crypto-screen.play-receipt-review .play-payment-total button.play-primary {background:linear-gradient(#ffe8a1,#fac04b);color:#42290e}
+
+@media(max-width:1000px) {
+ .crypto-chart-layout {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px) {
+ .play-modal.play-phone.play-crypto-screen header {grid-template-columns:39px minmax(0,1fr) 39px;padding:7px 10px}
+ .play-modal.play-phone.play-crypto-screen header :is(.play-phone-back,.play-phone-close) {width:38px;height:38px}
+ .play-crypto-screen .crypto-shell {padding:5px;border-width:2px;border-radius:15px}
+ .play-crypto-screen .crypto-terminal {grid-template-columns:minmax(0,1fr)}
+ .play-crypto-screen .crypto-overview-hero {min-height:0;padding:13px}
+ .play-crypto-screen .crypto-overview-heading {padding-left:78px;min-height:80px}
+ .crypto-overview-teller {width:76px;height:94px;left:4px;top:4px;bottom:auto}
+ .play-crypto-screen .crypto-wallet-value>strong {font-size:30px}
+ .play-crypto-screen .crypto-wallet-stat+.crypto-wallet-stat {border-color:#d2a66c}
+ .play-crypto-screen .crypto-market-scroll {max-height:66dvh}
+ .play-crypto-screen .crypto-detail-quotes {max-height:185px}
+ .play-crypto-screen .crypto-chart-entry {display:grid;grid-template-columns:1fr 1fr}
+ .play-crypto-screen .crypto-chart-entry button {padding-inline:5px}
+}
+
+.play-crypto-screen .crypto-chart-entry {justify-content:center}
+.play-crypto-screen .crypto-chart-heading {align-items:center}
+.play-crypto-screen .crypto-heading-quote>strong {color:#fff2cc;overflow-wrap:anywhere}
+.play-crypto-screen small.crypto-rank {
+ display:inline-block;padding:2px 6px;border:1px solid #7ea374;border-radius:5px;
+ color:#fff3d0;background:#b9d29524;letter-spacing:0;
+}
+.play-crypto-screen .crypto-symbols {max-height:clamp(225px,52dvh,510px)}
+.play-phone.play-crypto-screen .crypto-market-scroll .crypto-position-symbol {min-height:34px}
+.play-crypto-screen .crypto-dossier .play-table :is(th,td) {padding:9px 12px}
+.play-crypto-screen .crypto-dossier .play-table td:last-child {font-weight:750}
+.play-modal.play-phone.play-crypto-screen[data-screen="review"] header h2 {background:linear-gradient(#966030,#5d381e)}
+@media(max-width:720px) {
+ .play-crypto-screen .crypto-symbols {max-height:140px}
+ .crypto-coin-facts {grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+ .crypto-coin-facts dd {overflow-wrap:anywhere}
+}
+
+/* Cong ty Xo so */
+.play-modal.play-phone[data-screen="lottery"] {
+ --lottery-green:linear-gradient(150deg,#185d42,#07382e 78%);
+ --lottery-paper:linear-gradient(150deg,#fff5df,#f4dcb3);
+ --lottery-gold:#ecaf39;
+ --lottery-light:#fff0bd;
+ --lottery-rim:inset 0 0 0 2px #704323,inset 0 0 0 4px #fff5ce,0 3px 0 #986020,0 7px 14px #00150f99;
+ background:#062b24;
+}
+.play-modal.play-phone[data-screen="lottery"] header {
+ min-height:78px;padding:8px clamp(12px,2vw,36px);grid-template-columns:56px minmax(0,1fr) 56px;
+ background:var(--lottery-green);border-bottom:3px solid var(--lottery-gold);
+ box-shadow:inset 0 -1px #fff1a0,0 3px #041c18;
+}
+.play-modal.play-phone[data-screen="lottery"] header h2,
+.lottery-history-heading h3 {
+ display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,14px);
+ width:fit-content;max-width:100%;justify-self:center;padding:5px clamp(10px,2vw,30px);
+ border:3px solid var(--lottery-gold);border-radius:22px;background:var(--lottery-green);
+ color:var(--lottery-light);box-shadow:var(--lottery-rim);text-shadow:0 2px 2px #08271e;
+}
+.play-modal.play-phone[data-screen="lottery"] header h2 {font-weight:850;font-size:clamp(20px,2.65vw,42px)}
+.play-modal[data-screen="lottery"] header h2 .play-art {width:1.45em;height:1.12em;object-fit:contain;flex:none}
+.play-modal.play-phone[data-screen="lottery"] header :is(.play-phone-back,.play-phone-close) {
+ width:50px;height:50px;border:2px solid var(--lottery-gold);border-radius:12px;
+ background:var(--lottery-green);color:var(--lottery-light);
+ box-shadow:inset 0 0 0 2px #85a47655,0 3px #051c17;font-weight:800;
+}
+.play-modal.play-phone[data-screen="lottery"] header :is(.play-phone-back,.play-phone-close):hover {filter:brightness(1.2)}
+.play-modal[data-screen="lottery"] .play-body {
+ padding:clamp(12px,1.6vw,28px);background:radial-gradient(ellipse at top,#15513c,#072c25 72%);
+}
+.lottery-page {width:100%;max-width:none;margin:0}
+.lottery-counter {align-items:stretch}
+.lottery-ticket,.lottery-result,.lottery-history {
+ border:3px solid var(--lottery-gold);border-radius:20px;box-shadow:var(--lottery-rim);
+}
+.lottery-ticket,.lottery-history {background:var(--lottery-paper);color:#132f26}
+.lottery-ticket {gap:clamp(12px,1.3vw,22px)}
+.lottery-result {
+ background:radial-gradient(ellipse at 85% 10%,#73a84b28,transparent 55%),var(--lottery-green);
+ box-shadow:inset 0 0 0 2px #472b16,inset 0 0 0 4px #84ad6580,0 3px 0 #986020,0 7px 14px #00150f99;
+}
+.lottery-ticket-heading .play-art {width:clamp(46px,5.6vw,90px)}
+.lottery-ticket-heading h3,.lottery-history-heading h3,.lottery-result h3 {font-size:clamp(19px,2.3vw,36px)}
+.lottery-result h3 {display:flex;align-items:center;gap:8px;color:var(--lottery-light);text-shadow:0 2px #09231a}
+.lottery-result h3 .play-art,.lottery-history-heading h3 .play-art {width:1.25em;height:1.25em;flex:none}
+.lottery-result-summary {gap:clamp(9px,1.1vw,18px)}
+.lottery-result-main small {font-size:clamp(13px,1.15vw,18px);font-weight:650}
+.lottery-picks {gap:clamp(12px,1.7vw,26px)}
+.play-modal .lottery-pair .lottery-ball {width:clamp(38px,5.7vw,96px)}
+.lottery-ball>span {font-size:clamp(23px,3.3vw,53px)}
+.play-modal[data-screen="lottery"] :is(.lottery-reset,.lottery-entry>.play-row button,.lottery-tabs button,.lottery-pagination button) {
+ border:1px solid #af792e;border-radius:10px;background:var(--lottery-paper);color:#32251b;
+ box-shadow:inset 0 0 0 2px #fff9e8,0 2px #b07d3d;font-weight:800;
+}
+.play-modal[data-screen="lottery"] :is(.lottery-entry .play-primary,.lottery-tabs button[aria-pressed="true"]) {
+ border:2px solid var(--lottery-gold);background:var(--lottery-green);color:var(--lottery-light);
+ box-shadow:inset 0 0 0 2px #8cba7580,0 2px #8d602b;
+}
+.play-modal[data-screen="lottery"] :is(.lottery-entry>.play-row button,.lottery-tabs button):enabled:hover {filter:brightness(1.13)}
+.play-modal[data-screen="lottery"] .lottery-entry>.play-row button {min-height:clamp(44px,3.5vw,60px);font-size:clamp(13px,1.45vw,23px)}
+.lottery-countdown {background:linear-gradient(#fff5c9,#f4d58e);border-color:#c68e34;color:#422a1d}
+.lottery-winning strong,.lottery-code {
+ background:linear-gradient(#fff6cf,#ffdc8b);border:1px solid var(--lottery-gold);color:#462a15;
+ box-shadow:inset 0 0 0 1px #fff9e3;
+}
+.lottery-winning strong {font-size:clamp(16px,2vw,30px);padding:clamp(5px,.65vw,10px);border-width:2px;border-radius:10px}
+.lottery-pools {border-color:#dfae53;border-radius:12px;background:#092e2377}
+.lottery-pools>div+div {border-color:#dfae53}
+.lottery-pools strong {font-size:clamp(14px,1.75vw,27px);text-shadow:0 1px 2px #061e17}
+.lottery-prize-label {display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:700}
+.lottery-medal {
+ display:grid;place-items:center;width:1.45em;height:1.45em;flex:none;border-radius:50%;
+ background:linear-gradient(#fff5c1,#ffaf29);border:1px solid #9d5914;color:#57371b;
+ font-style:normal;font-weight:850;box-shadow:0 1px 2px #051e16;
+}
+.lottery-medal[data-rank="2"] {background:linear-gradient(#f5f8fb,#b1bfca);border-color:#687681;color:#222f37}
+.lottery-medal[data-rank="3"] {background:linear-gradient(#ffdd94,#df8847);border-color:#a0542d}
+.lottery-tabs {padding:0;gap:5px;background:none}
+.lottery-table-wrap {border:2px solid #d7a14c;border-radius:14px;background:#fff4dd}
+.lottery-table-wrap th {background:var(--lottery-green);color:var(--lottery-light)}
+.lottery-table-wrap :is(th,td):nth-child(n+3):not(:last-child) {text-align:center}
+.lottery-table-wrap td:last-child {font-weight:800}
+
+@media(max-width:900px) {
+ .lottery-counter {grid-template-columns:minmax(0,1fr)}
+ .play-modal .lottery-pair .lottery-ball {width:clamp(34px,10vw,66px)}
+}
+@media(max-width:600px) {
+ .play-modal.play-phone[data-screen="lottery"] header {
+  min-height:58px;padding:6px 9px;grid-template-columns:36px minmax(0,1fr) 36px;gap:5px;
+ }
+ .play-modal.play-phone[data-screen="lottery"] header h2 {font-size:clamp(16px,5vw,23px);white-space:nowrap}
+ .play-modal.play-phone[data-screen="lottery"] header :is(.play-phone-back,.play-phone-close) {width:36px;height:36px}
+ .lottery-ticket,.lottery-result,.lottery-history {padding:12px;border-width:2px;border-radius:14px}
+ .lottery-ball>span {font-size:clamp(18px,6vw,28px)}
+ .lottery-picks {gap:10px}
+ .lottery-history-heading h3 {padding-inline:11px}
+ .lottery-prize-label {font-size:12px}
+ .lottery-winning strong {border-radius:7px}
+}
+
+/* Bank lobby, loan sheets and payment receipts */
+.play-bank-screen {
+ --bank-green:linear-gradient(155deg,#196849,#073b2c 80%);
+ --bank-ink:#123a2d;
+ --bank-gold:#e8af4d;
+ --bank-paper:linear-gradient(145deg,#fff8e5,#f4dfb8);
+ --bank-rim:inset 0 0 0 2px #93603c,inset 0 0 0 4px #fff2cb,0 4px 0 #9a632e,0 9px 20px #271b1455;
+}
+.play-modal.play-phone.play-bank-screen .play-phone-screen>header h2,
+.play-modal.play-phone.play-bank-screen .play-phone-screen>header :is(.play-phone-back,.play-phone-close) {
+ background:var(--bank-green);border:2px solid var(--bank-gold);color:#fff0c9;
+ box-shadow:inset 0 0 0 2px #8bab70,inset 0 0 0 3px #114634,0 3px 0 #915a2b,0 5px 12px #17291f77;
+}
+.play-modal.play-phone.play-bank-screen[data-screen="bank"] .play-phone-screen>header h2 {width:min(100%,460px)}
+.play-bank-screen .bank-dashboard {
+ width:min(100%,1120px);transform:none;border-color:#13563f;background:var(--bank-paper);
+ outline-color:var(--bank-gold);box-shadow:inset 0 0 0 2px #ffe897,inset 0 0 0 5px #ca9252,0 0 0 4px #c88a43,0 11px 26px #2f2115b3;
+}
+.play-bank-screen .bank-lobby-summary {padding-inline:0}
+.play-bank-screen .bank-lobby-summary .town-bank-card {
+ min-height:clamp(200px,15vw,280px);border-color:var(--bank-gold);
+ box-shadow:inset 0 0 0 2px #89ac66,inset 0 0 0 4px #154d39,0 4px 0 #a7753c;
+}
+.play-bank-screen .bank-metrics>div,.play-bank-screen .bank-services button.bank-service {
+ background:var(--bank-paper);border-color:#c79b64;box-shadow:inset 0 0 0 2px #fff9ed,0 4px #ac815966;
+}
+.play-bank-screen .bank-contract-panel {
+ padding:0;border:0;background:transparent;box-shadow:none;gap:10px;
+}
+.play-bank-screen .bank-contract-panel>.bank-toolbar {padding:0 0 8px;border-color:#cfac74}
+.play-bank-screen .bank-toolbar h3 {
+ display:flex;align-items:center;gap:9px;padding:5px clamp(10px,1.3vw,20px);border-radius:14px;
+ background:var(--bank-green);color:#fff1d1;border:2px solid var(--bank-gold);
+ box-shadow:inset 0 0 0 2px #7eaa7580,0 3px #966031;font-size:clamp(18px,2vw,28px);font-weight:850;
+}
+.bank-toolbar h3 .play-art {width:1.25em;height:1.25em}
+.play-bank-screen .bank-toolbar select {border-color:#86a178;background:#fff4da;color:var(--bank-ink);font-weight:750}
+.play-bank-screen .bank-contracts {
+ padding:12px;border:1px solid #cfa978;border-radius:17px;
+ background:radial-gradient(ellipse at bottom right,#e6b96d40,transparent 60%),#fff6df;
+ box-shadow:inset 0 0 0 2px #fffaf0;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));
+}
+.play-bank-screen .bank-contract {
+ border-radius:15px;border:1px solid #d8aa66;clip-path:none;background:var(--bank-paper);
+ box-shadow:inset 0 0 0 2px #fff9e7,0 3px #b38856;
+}
+.bank-contract::after {display:none}
+.play-bank-screen .bank-contract[data-status="overdue"] {border-inline-start:4px solid #ab4f41}
+.play-bank-screen .bank-contract[data-status="liquidated"] {border-inline-start:4px solid #a47e48}
+.play-bank-screen .bank-contract button.bank-contract-open,
+.play-bank-screen.play-receipt-review .play-payment-total button.play-primary {
+ background:linear-gradient(#ffefb5,#ffc84d);border-color:#bb7e28;color:#462b13;
+ box-shadow:inset 0 0 0 2px #fff7c6,0 3px 0 #9d6528;font-weight:800;
+}
+.play-bank-screen :is(.bank-borrow-sheet,.bank-contract-sheet) {
+ background:var(--bank-paper);color:var(--bank-ink);border:3px solid var(--bank-gold);border-radius:23px;
+ box-shadow:inset 0 0 0 2px #1d624a,0 5px 0 #725021,0 19px 56px #091e14a0;
+}
+.play-bank-screen :is(.bank-borrow-sheet,.bank-contract-sheet)::backdrop {background:#0b2016b8}
+.play-bank-screen .bank-document-heading {
+ padding:12px clamp(12px,2vw,25px);grid-template-columns:54px minmax(0,1fr) 44px;
+ background:var(--bank-green);color:#fff1d0;border-bottom:3px solid var(--bank-gold);
+ box-shadow:inset 0 0 0 2px #80b47a80,0 3px 0 #86582d;
+}
+.play-bank-screen .bank-document-heading h3 {font-size:clamp(21px,2.7vw,40px);font-weight:850;text-shadow:0 2px 2px #102b1d}
+.play-bank-screen .bank-document-heading p {color:#f6dda7;font-weight:700}
+.play-bank-screen .bank-document-heading .play-art {width:100%;height:auto;aspect-ratio:1}
+.play-bank-screen .bank-document-heading button.bank-contract-close {
+ background:var(--bank-green);color:#fff2cd;border:2px solid var(--bank-gold);
+ box-shadow:inset 0 0 0 2px #8db67580,0 2px 0 #624426;font-weight:850;border-radius:12px;
+}
+.play-bank-screen .bank-document-body {background:var(--bank-paper);gap:14px}
+.play-bank-screen .bank-document-reference {color:var(--bank-ink);font-size:clamp(15px,1.4vw,20px)}
+.bank-document-terms-column {display:grid;gap:12px;min-width:0}
+.play-bank-screen .bank-subheading {
+ display:flex;align-items:center;gap:7px;margin:0 0 6px;padding:5px 8px;border-radius:9px;
+ background:#e9c88a52;color:var(--bank-ink);font-size:clamp(16px,1.45vw,22px);
+}
+.bank-subheading .play-art,.play-bank-screen .play-payment-receipt dt .play-art {width:1.35em;height:1.35em;flex:none}
+.bank-contract-status {border:1px solid #9ab97c;border-radius:9px;color:#174d34}
+.bank-contract-status[data-status="overdue"] {border-color:#d2a08d}
+.bank-contract-status[data-status="liquidated"] {border-color:#cdb088}
+.play-bank-screen .bank-document-payment {background:linear-gradient(145deg,#f5f5de,#e9efce);border-radius:13px}
+.play-bank-screen .bank-document-payment .bank-subheading {background:transparent;padding:0}
+.play-bank-screen .bank-document-date {margin:8px 0;padding:5px 9px;background:#d6e8bd;border-radius:7px}
+.play-bank-screen .bank-document-footer {background:#f3e4bf}
+.play-bank-screen :is(.bank-payment-actions button,.bank-document-footer button) {
+ background:#fff5df;border:1px solid #c59b5d;color:var(--bank-ink);box-shadow:0 2px 0 #c39c65;
+}
+.play-bank-screen :is(.bank-payment-actions .play-primary,.bank-borrow-fields .play-primary) {
+ background:var(--bank-green);border:2px solid var(--bank-gold);color:#fff2d1;
+ box-shadow:inset 0 0 0 2px #85aa7570,0 2px 0 #895d31;
+}
+.play-bank-screen .bank-borrow-fields button:disabled {
+ background:#a8b4a1;border-color:#869785;color:#1e392d;box-shadow:none;opacity:1;
+}
+.bank-borrow-form {align-items:stretch;gap:clamp(10px,1.4vw,20px)}
+.play-bank-screen :is(.bank-collateral-fields,.bank-borrow-ask) {
+ display:grid;grid-template-rows:auto minmax(0,1fr);align-content:start;gap:0;padding:0;
+ border:1px solid #caad76;border-radius:16px;overflow:hidden;background:#fff6e2;box-shadow:0 3px 0 #d8b787;
+}
+.play-bank-screen .bank-collateral-fields[hidden] {display:none}
+.play-bank-screen .bank-borrow-form .bank-subheading {
+ margin:0;padding:10px 12px;border-radius:0;border-bottom:2px solid var(--bank-gold);
+ background:var(--bank-green);color:#fff0cb;
+}
+.bank-borrow-form :is(.bank-collateral-choices,.bank-borrow-fields) {padding:12px}
+.bank-collateral-choices {align-content:start}
+.bank-collateral-unavailable .bank-collateral-choices {align-content:center;max-height:none}
+.bank-collateral-empty {
+ display:grid;justify-items:center;text-align:center;gap:8px;padding:clamp(8px,1.5vw,18px);color:#3c4b34;
+}
+.bank-collateral-empty .play-art {width:clamp(56px,7.5vw,122px);height:auto;opacity:.55}
+.bank-collateral-empty p {width:100%;padding:12px;border-radius:14px;background:#eedcb249}
+.bank-borrow-fields {display:grid;align-content:start;gap:10px;min-width:0}
+.bank-borrow-financials {grid-template-columns:minmax(0,1fr) minmax(0,auto);background:#eaf0d8}
+.bank-borrow-financials dd {overflow-wrap:anywhere}
+.bank-borrow-quote {display:flex;align-items:flex-start;gap:7px;background:#ffe6c3;border-color:#e3af62}
+.bank-borrow-warning {display:grid;place-items:center;width:1.35em;height:1.35em;flex:none;border-radius:50%;background:#eaa344;color:#3b220c;font-weight:850}
+.play-modal.play-phone.play-bank-screen.play-receipt-review header {
+ background:var(--bank-green);min-height:80px;border-color:var(--bank-gold);grid-template-columns:48px minmax(0,1fr) 48px;
+}
+.play-modal.play-phone.play-bank-screen.play-receipt-review header h2 {
+ display:flex;align-items:center;justify-self:center;justify-content:center;gap:8px;padding:7px 14px;
+ border-radius:17px;font-size:clamp(20px,2.8vw,43px);font-weight:850;line-height:1.12;
+}
+.play-bank-screen.play-receipt-review header h2 .play-art {width:1.1em;height:1.1em;flex:none}
+.play-modal.play-bank-screen.play-receipt-review[data-screen="review"] .play-body {
+ background:radial-gradient(ellipse at top,#1b5438,#062c23 72%);
+}
+.play-bank-screen.play-receipt-review .play-payment-desk {
+ width:min(100%,1210px);padding:clamp(11px,2.25vw,34px);border:3px solid var(--bank-gold);
+ border-radius:24px;background:var(--bank-green);box-shadow:inset 0 0 0 3px #629459,0 12px 32px #061e19;
+}
+.play-bank-screen.play-receipt-review .play-payment-receipt {
+ min-height:0;border-color:#d3a85f;border-radius:14px 14px 0 0;background:var(--bank-paper);color:var(--bank-ink);
+}
+.play-bank-screen .play-payment-receipt :is(h3,small) {text-align:center;color:var(--bank-ink)}
+.play-bank-screen .play-payment-receipt dt {display:flex;align-items:center;gap:7px}
+.play-bank-screen .play-payment-total {
+ background:radial-gradient(ellipse at top,#4a8f3f88,transparent 60%),var(--bank-green);
+ border:3px solid var(--bank-gold);box-shadow:inset 0 0 0 2px #76a96a,0 4px 0 #75501f;
+}
+.play-bank-screen .play-payment-total h3 {color:#fff0c9}
+@media(min-width:1024px) {
+ .play-bank-screen.play-receipt-review .play-payment-desk {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2vw,36px)}
+ .play-bank-screen.play-receipt-review .play-payment-receipt {min-height:410px}
+ .play-bank-screen .play-payment-total>strong {font-size:clamp(34px,4vw,61px)}
+}
+@media(max-width:700px) {
+ .play-bank-screen .bank-contracts {padding:7px}
+ .play-bank-screen .bank-document-heading {grid-template-columns:36px minmax(0,1fr) 36px;gap:6px}
+ .play-bank-screen .bank-document-heading button.bank-contract-close {width:36px;height:36px}
+ .bank-collateral-empty .play-art {width:48px}
+ .bank-collateral-empty {gap:4px;padding:6px}
+ .bank-collateral-empty p {padding:7px}
+ .play-modal.play-phone.play-bank-screen.play-receipt-review header {min-height:62px;padding:6px 8px;grid-template-columns:36px minmax(0,1fr) 36px}
+ .play-modal.play-phone.play-bank-screen.play-receipt-review header h2 {font-size:clamp(15px,4vw,20px);padding:5px 7px}
+ .play-modal.play-phone.play-bank-screen.play-receipt-review header :is(.play-phone-back,.play-phone-close) {width:36px;height:36px}
+ .play-bank-screen .play-payment-receipt .play-breakdown {grid-template-columns:minmax(0,1fr) auto}
+}
+
+.play-bank-screen .bank-contract>.play-row {flex-wrap:nowrap}
+.play-bank-screen .bank-contract-status {flex:none}
+.play-bank-screen .bank-payment-actions {align-items:stretch}
+.play-bank-screen .bank-payment-actions button {height:100%}
+@media(min-width:1000px) {
+ .play-modal.play-phone.play-bank-screen[data-screen="bank"] .play-phone-screen>header {min-height:98px}
+ .play-modal.play-phone.play-bank-screen[data-screen="bank"] .play-body {padding-block-start:19px}
+ .play-bank-screen .bank-dashboard {padding:clamp(20px,1.8vw,30px);gap:clamp(14px,1.2vw,22px)}
+ .play-bank-screen .bank-lobby-summary .town-bank-card {padding:20px clamp(20px,2vw,32px);min-height:clamp(200px,15vw,254px);gap:7px}
+ .play-bank-screen .bank-lobby-summary .town-card-chip {margin-block:3px}
+ .play-bank-screen .bank-contracts {grid-template-columns:repeat(auto-fill,minmax(min(100%,365px),1fr))}
+}
+@media(max-width:380px) {
+ .play-bank-screen .bank-contract>.play-row {flex-wrap:wrap}
 }

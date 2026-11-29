@@ -1,0 +1,64 @@
+:root{color-scheme:dark;font:15px/1.4 "Segoe UI",sans-serif;background:#141d19;color:#f1ecd8;--panel:#202d26;--line:#45584d;--muted:#b9c6ba;--gold:#e8c484}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0}
+button,a,input,select{font:inherit}
+button,a[href],input,select{border:1px solid var(--line);border-radius:7px;background:#28382e;color:inherit;padding:7px 9px}
+button,a[href]{cursor:pointer;font-weight:650}
+a[href]{text-decoration:none}
+button:hover:not(:disabled),a[href]:hover{border-color:var(--gold)}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid #f5c977;outline-offset:2px}
+.primary{background:#e6c387;color:#242416;border-color:#e6c387}
+.toolbar,.title,.room-tools,.file-tools,.stage-tools,.stage-tools>div,.selection-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.toolbar{padding:12px clamp(12px,2vw,26px);border-bottom:1px solid var(--line);background:#202e26;justify-content:space-between}
+.title img{width:34px;height:34px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(17px,2vw,24px)}
+h2{font-size:16px}
+label{font-size:13px;color:var(--muted)}
+.room-tools label,.stage-tools label{display:flex;align-items:center;gap:6px}
+.workspace{display:grid;grid-template-columns:minmax(175px,218px) minmax(0,1fr) minmax(230px,275px);gap:12px;padding:12px;align-items:start}
+.panel,.stage-panel{padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0}
+.panel,.stage-panel{display:grid;gap:10px}
+.palette{max-height:calc(100dvh - 88px);grid-template-rows:auto auto auto minmax(0,1fr)}
+.assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;gap:6px;align-content:start}
+.asset{display:grid;align-content:start;justify-items:center;min-width:0;min-height:84px;padding:4px;font-size:11px;line-height:1.15;text-align:center}
+.asset img{width:100%;height:47px;object-fit:contain;pointer-events:none}
+.stage-tools{justify-content:space-between}
+.stage-tools input[type=range]{width:76px;padding:0}
+.viewport{overflow:auto;overflow-anchor:none;scrollbar-gutter:stable;max-height:calc(100dvh - 165px);border:1px solid #685442;border-radius:8px;background:#111914}
+#scene{width:100%;min-width:300px;overflow:hidden;touch-action:none;user-select:none}
+#scene .room-layout-object{cursor:grab}
+#scene .room-layout-object.selected{outline:2px solid #fff5c2;outline-offset:2px}
+#scene.dragging,#scene.dragging .room-layout-object{cursor:grabbing}
+#scene .room-layout-object.editor-dragging-object{
+ z-index:2400!important;will-change:transform;
+ transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) translate(-50%,-100%);
+}
+.stage-panel>p{font-size:13px;color:var(--muted)}
+#status{min-height:19px;color:#c3e5bd}
+#status.error{color:#ffc39a}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.form-grid label{display:grid;gap:3px;min-width:0}
+.form-grid label.full{grid-column:1/-1}
+.form-grid input,.form-grid select{width:100%;min-width:0}
+.inspector details{border-bottom:1px solid var(--line);padding-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+details .form-grid{margin-top:8px}
+#empty{font-size:13px;color:var(--muted)}
+.editor-marker{position:absolute;pointer-events:none;z-index:2500}
+.editor-spawn,.editor-approach{transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;border:2px solid #fff}
+.editor-spawn{background:#3375a7}.editor-approach{background:#347345}
+.editor-collision{background:#ae463a44;border:1px dashed #783023}
+.editor-grid{inset:0;background:linear-gradient(#ffffff32 1px,transparent 1px) 0 0/100% calc(100% / 18),linear-gradient(90deg,#ffffff32 1px,transparent 1px) 0 0/calc(100% / 32) 100%;pointer-events:none;z-index:2500}
+dialog{width:min(390px,calc(100% - 24px));padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit}
+dialog::backdrop{background:#111b17b8}
+dialog form,dialog label:not(:has([type=checkbox])){display:grid;gap:10px}
+@media(max-width:1050px){.workspace{grid-template-columns:155px minmax(0,1fr) 205px}}
+@media(max-width:760px){
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .stage-panel{grid-area:1/1/2/-1}
+ .viewport{max-height:55dvh}
+ .palette{max-height:65dvh}
+}

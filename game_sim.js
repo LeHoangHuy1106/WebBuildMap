@@ -26,20 +26,20 @@ const wm46Game = {
   }
   cam.x=this.x;cam.y=this.y-this.visualHeight()*.5;
  },
- frame(){
+ frame(animation=this){
   if(!this.character)return null;
-  const id=this.facing;
+  const id=animation.facing;
   const direction=wm48WalkFacing(id),diagonal=direction.includes('_');
-  const diagonalIdle=diagonal&&!this.moving?this.imgs.idle[direction]:null;
-  const track=diagonalIdle||(this.moving||diagonal?(this.imgs[direction]||this.imgs.down):
+  const diagonalIdle=diagonal&&!animation.moving?this.imgs.idle[direction]:null;
+  const track=diagonalIdle||(animation.moving||diagonal?(this.imgs[direction]||this.imgs.down):
    (this.imgs.idle[id]||this.imgs.idle.down));
-  const step=this.moving?this.animTime*this.walkFps:this.elapsed*this.idleFps;
-  const source=Array.isArray(track)?track[diagonal&&!this.moving&&!diagonalIdle?1:wm48WalkIndex(step,track.length,diagonal)]:track;
+  const step=animation.moving?animation.animTime*this.walkFps:animation.elapsed*this.idleFps;
+  const source=Array.isArray(track)?track[diagonal&&!animation.moving&&!diagonalIdle?1:wm48WalkIndex(step,track.length,diagonal)]:track;
   if(window.WM54_PLAY_ONLY){
    const image=wm54RequestSprite(source,-2);
    if(Array.isArray(track))for(const path of track)wm54RequestSprite(path,-1);
-   if(image?.naturalWidth)this.lastSprite=image;
-   return this.lastSprite||null;
+   if(image?.naturalWidth)animation.lastSprite=image;
+   return animation.lastSprite||null;
   }
   return source||null;
  },
@@ -53,7 +53,7 @@ const wm46Game = {
   }else wm48DrawMainArt(ctx,img,s.x-w*.5,s.y-h,w,h,this.appearance);
   ctx.restore();
  },
- flipSprite(){return wm48MirroredFacing(this.facing)&&(this.moving||this.facing.includes('_')||!!this.character?.mirrorIdleLeft);},
+ flipSprite(animation=this){return wm48MirroredFacing(animation.facing)&&(animation.moving||animation.facing.includes('_')||!!this.character?.mirrorIdleLeft);},
  drawFeet(g){
   if(this.shadow?.enabled===false)return;
   const s=toScreen(this.x,this.y);
